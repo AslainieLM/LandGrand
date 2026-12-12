@@ -73,7 +73,7 @@ namespace LandGrand.Play // Level play scripts live here
             menus.Begin(this); // Hidden menus and their buttons
             timer.Begin(this); // Shows 2:00
             wind.Begin(this); // Calm until a gust zone pushes
-            StartBanner(); // The level name slides in; the clock waits for it (D-055)
+            StartBanner(); // The level name shows; the clock waits for it (D-055)
         }
 
         bool PartsBuilt() // True when the scene has every part and each part has its pieces
@@ -188,6 +188,6 @@ namespace LandGrand.Play // Level play scripts live here
 
         internal void Say(string text) => ShowGuide(text); // Shows a short guide message, for the parts
 
-        internal void GoTo(string scene) => Leave(scene); // Fades out and opens another scene, for the parts
+        internal void GoTo(string scene) => Leave(scene); // Opens another scene, for the parts
     }
 }

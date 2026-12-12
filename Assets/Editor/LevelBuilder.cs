@@ -81,6 +81,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         var background = new GameObject("Background").transform; // Holds the moving mountain layers
         background.SetParent(ppc.transform, false); // Rides on the camera
         background.localPosition = new Vector3(0f, 0f, 10f); // In front of the camera's near edge
+        background.gameObject.AddComponent<LandGrand.ScreenCover>(); // Covers taller tablets too
         for (int i = 0; i < Layers.Length; i++) // Each mountain layer, far to near
         {
             var layerSprite = K.Sprite(SpriteFolder + art.Backdrop, Layers[i].name, art.BackdropScript); // This theme's layer art (D-063)
@@ -154,7 +155,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         explorer.flipFrames = Enumerable.Range(0, 4).Select(i => S($"Flip/flip_{i:00}")).ToArray(); // Somersault for the double jump
         explorer.dustFrames = Enumerable.Range(0, 3).Select(i => Spr($"Dust/dust_{i:00}")).ToArray(); // Dust puff for the double jump
 
-        BuildVents(layout, geometry.transform); // Steam vents with their puffs (Easy 2)
+        BuildVents(layout, art, geometry.transform); // Draws each theme vent and its steam
         BuildProps(level, pits, geometry.transform, explorer); // Decoration only: lava cracks, wisps, snow, the eagle
 
         var spots = new List<PickupSpot>(); // The collectibles placed in the level
@@ -179,9 +180,10 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
 
         var controls = M.Rect("Touch Controls", root, K.CanvasCenter, K.CanvasCenter); // Holder for the on-screen buttons
         var input = new GameObject("Controls").AddComponent<LevelInput>(); // Joins touch and keyboard
-        input.left = Hold("Left", controls, "btn_left", new Vector2(34f, 240f)); // Bottom-left: walk left
-        input.right = Hold("Right", controls, "btn_right", new Vector2(80f, 240f)); // Next to it: walk right
-        input.jump = Hold("Jump", controls, "btn_jump", new Vector2(444f, 238f)); // Bottom-right: jump
+        var walkDock = K.Dock("Walk Dock", controls, -1, -1); // Moves the walk buttons to the bottom-left corner of the phone
+        input.left = Hold("Left", walkDock, "btn_left", new Vector2(34f, 240f)); // Bottom-left: walk left
+        input.right = Hold("Right", walkDock, "btn_right", new Vector2(80f, 240f)); // Next to it: walk right
+        input.jump = Hold("Jump", K.Dock("Jump Dock", controls, 1, -1), "btn_jump", new Vector2(444f, 238f)); // Bottom-right: jump
         explorer.input = input; // The explorer reads these controls
 
         var controller = new GameObject("Level Controller").AddComponent<LevelController>(); // The level brain
@@ -222,7 +224,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         hazards.checkpointFlags = checkpoints; // One flag picture per checkpoint
         hazards.checkpointOnSprite = S("checkpoint_on"); // The raised flag
         var flash = M.Rect("Hazard Flash", root, K.CanvasCenter, K.CanvasCenter); // Full-screen red flash when the explorer is sent back
-        flash.sizeDelta = new Vector2(480f, 270f); // Covers the screen
+        K.CoverScreen(flash); // Covers the screen
         hazards.hazardFlash = flash.gameObject.AddComponent<Image>(); // The flash picture
         hazards.hazardFlash.color = new Color(0.9f, 0.1f, 0.1f, 0f); // See-through until needed
         hazards.hazardFlash.raycastTarget = false; // Never blocks taps
@@ -291,18 +293,18 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         } // Ends one column
     } // Ends the updraft build
 
-    static void BuildVents(LevelLayout layout, Transform parent) // Each steam vent: its rim in the ground, a warning wisp and a puff above it (D-055)
+    static void BuildVents(LevelLayout layout, ThemeArt art, Transform parent) // Each steam vent: its rim in the ground, a warning wisp and a puff above it (D-055)
     {
         if (layout.Vents.Count == 0) return; // Most levels have none
-        var warnFrames = Enumerable.Range(0, 2).Select(i => S($"Props/steam_warn_{i:00}")).ToArray(); // The small warning wisp
-        var puffFrames = Enumerable.Range(0, 4).Select(i => S($"Props/steam_{i:00}")).ToArray(); // The tall puff
+        var warnFrames = Enumerable.Range(0, 2).Select(i => K.Sprite(SpriteFolder, $"{art.UsedVentWarnFrames}_{i:00}", art.VentWarnFramesScript ?? ArtScript)).ToArray(); // Loads this theme's small warning wisp
+        var puffFrames = Enumerable.Range(0, 4).Select(i => K.Sprite(SpriteFolder, $"{art.UsedVentSteamFrames}_{i:00}", art.VentSteamFramesScript ?? ArtScript)).ToArray(); // Loads the tall steam puff
         for (int i = 0; i < layout.Vents.Count; i++) // Each vent
         {
             var vent = layout.Vents[i]; // Its data
             float mid = vent.CenterX; // Its middle across
             var view = new GameObject("Steam Vent " + (i + 1)).AddComponent<SteamVentView>(); // Draws its cycle
             view.transform.SetParent(parent, false); // Keep it under the level
-            var rim = M.Renderer("Vent", S("vent"), 7, view.transform); // The vent in the ground, in front of the ground top
+            var rim = M.Renderer("Vent", K.Sprite(SpriteFolder, art.UsedVentRim, art.VentRimScript ?? ArtScript), 7, view.transform); // Places the theme rim on the ground
             rim.transform.position = LevelGeometry.ToWorld(mid, -4f); // Its 8-pixel height ends at the ground line
             view.warn = M.Renderer("Warning", null, 19, view.transform); // The wisp, just behind the explorer
             view.warn.transform.position = LevelGeometry.ToWorld(mid, 8f); // Its 16-pixel height starts at the ground line
@@ -321,7 +323,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         flip.loop = true; // Never stops
     }
 
-    static LevelBanner BuildBanner(Transform root, TMPro.TMP_FontAsset font) // The level start banner: a plate with the level name, hidden above the screen until it slides in (D-055)
+    static LevelBanner BuildBanner(Transform root, TMPro.TMP_FontAsset font) // The level start banner: a plate with the level name, shown for a moment when the level opens (D-055, D-080)
     {
         var c = K.CanvasCenter; // Middle of the screen
         var holder = M.Rect("Level Banner", root, c, c); // Holder; the banner script shows and hides it
@@ -329,12 +331,10 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         var plate = M.Picture("Plate", holder, S("banner_plate"), at, c); // The 208x32 cream plate
         plate.raycastTarget = false; // Never blocks taps
         var name = M.Label("Name", plate.transform, font, "", at, at, new Vector2(196f, 22f), Clay, TMPro.TextAlignmentOptions.Midline); // The level name in the pixel font at 22 px (D-050)
-        var banner = holder.gameObject.AddComponent<LevelBanner>(); // Slides it in and out
+        var banner = holder.gameObject.AddComponent<LevelBanner>(); // Shows it, then hides it
         banner.plate = plate.rectTransform; // The plate to move
         banner.label = name; // The name label
         banner.shownY = plate.rectTransform.anchoredPosition.y; // Its resting height
-        banner.hiddenY = banner.shownY + 160f; // Above the top of the screen
-        plate.rectTransform.anchoredPosition = new Vector2(plate.rectTransform.anchoredPosition.x, banner.hiddenY); // Start hidden, so it never flashes
         holder.gameObject.SetActive(false); // Hidden until the level starts
         return banner; // The controller plays it
     }
@@ -343,14 +343,14 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
     {
         var c = K.CanvasCenter; // Middle of the screen
         var counterAt = new Vector2(84f, 30f); // Middle of the top-left panel: 6 pixels from the left and top edges (decisions D-049, D-050)
-        var counter = M.Panel("Counter", root, counterAt, new Vector2(156f, 46f)); // Cream panel at the top left, x 6 to 162 (6 pixels before the trail bar), wide enough for "Mountains Normal 3"; two 22-pixel lines: the level name, then the count
+        var counter = M.Panel("Counter", K.Dock("Counter Dock", root, -1, 1), counterAt, new Vector2(156f, 46f)); // Cream panel at the top left, x 6 to 162 (6 pixels before the trail bar), wide enough for "Mountains Normal 3"; two 22-pixel lines: the level name, then the count
         collector.levelNameLabel = M.Label("Level Name", counter, font, level.Episode + " " + level.Difficulty + " " + level.Number, new Vector2(14f + 70f, 19f), counterAt, new Vector2(140f, 22f), Clay, TMPro.TextAlignmentOptions.MidlineLeft); // Which level this is, for example "Mountains Easy 2"
         M.Picture("Gem", counter, S("icon_gem"), new Vector2(20f, 41f), counterAt); // Collectible icon, under the name
         collector.counterLabel = M.Label("Count", counter, font, "0/" + level.Pickups.Count, new Vector2(30f + 20f, 41f), counterAt, new Vector2(40f, 22f), K.Ink, TMPro.TextAlignmentOptions.MidlineLeft); // The 0/5 count, right of the gem
 
-        counter.SetAsFirstSibling(); // Draw the counter behind the Result Screen and the pop-up
+        counter.parent.SetAsFirstSibling(); // Draw the counter behind the Result Screen and the pop-up
         var find = M.Rect("Find Item", root, c, c); // Holder of the whole pop-up, hidden at the start
-        find.sizeDelta = new Vector2(480f, 270f); // Covers the screen
+        K.CoverScreen(find); // Covers the screen
         var dim = find.gameObject.AddComponent<Image>(); // Dark backdrop
         dim.color = new Color(0f, 0f, 0f, 0.55f); // See-through black
         dim.raycastTarget = true; // Blocks taps on the controls while the pop-up is open
@@ -378,13 +378,13 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
     static void BuildTimerAndMenus(LevelData level, LevelTimer timer, LevelMenus menus, TrailProgressBar bar, Transform root, TMPro.TMP_FontAsset font) // Makes the countdown, the pause button and the two hidden menus
     {
         var c = K.CanvasCenter; // Middle of the screen
-        var timerPanel = M.Panel("Timer", root, new Vector2(240f, 18f), new Vector2(56f, 22f)); // Small cream panel at the top centre
+        var timerPanel = M.Panel("Timer", K.Dock("Timer Dock", root, 0, 1), new Vector2(240f, 18f), new Vector2(56f, 22f)); // Small cream panel at the top centre
         int limit = level.TimeLimitSeconds; // The countdown's start
         timer.label = M.Label("Time", timerPanel, font, (limit / 60) + ":" + (limit % 60).ToString("00"), new Vector2(240f, 18f), new Vector2(240f, 18f), new Vector2(52f, 16f), K.Ink, TMPro.TextAlignmentOptions.Midline); // The countdown
-        menus.pauseButton = SpriteButton("Pause", root, "btn_pause", new Vector2(462f, 19f), c); // Pause button, top right, 6 pixels from the right and top edges
+        menus.pauseButton = SpriteButton("Pause", K.Dock("Pause Dock", root, 1, 1), "btn_pause", new Vector2(462f, 19f), c); // Pause button, top right, 6 pixels from the right and top edges
         BuildProgress(level, bar, root); // The trail bar under the countdown
-        timerPanel.SetAsFirstSibling(); // Draw the countdown behind the pop-up and the result panel
-        menus.pauseButton.transform.SetAsFirstSibling(); // Same for the pause button
+        timerPanel.parent.SetAsFirstSibling(); // Draw the countdown behind the pop-up and the result panel
+        menus.pauseButton.transform.parent.SetAsFirstSibling(); // Same for the pause button
 
         // Pause and Time's up use icon buttons with a small name under each, like the Main Menu's Settings, Tutorial and Exit (D-057).
         // Panel y 80 to 190: heading at 100, icons at 136 (y 121 to 151), names at 164.
@@ -411,7 +411,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
     static void BuildProgress(LevelData level, TrailProgressBar bar, Transform root) // Makes the trail bar: start on the left, the checkpoint flag, the goal flag on the right, and the explorer marker (decision D-049)
     {
         var c = K.CanvasCenter; // Middle of the screen
-        var holder = M.Rect("Trail Progress", root, c, c); // Holder of the bar's parts, filling the screen's middle
+        var holder = K.Dock("Trail Progress", root, 0, 1); // Holder of the bar's parts, filling the screen's middle
         M.Picture("Track", holder, S("progress_track"), new Vector2(240f, 39f), c); // Empty bar from x 168 to 311, rows 36 to 41, just under the countdown
         float left = 169f, width = 142f; // The groove inside the frame: its left edge and width in screen pixels
         var fill = M.Picture("Fill", holder, S("progress_fill"), new Vector2(left, 39f), c); // Walked part of the bar
@@ -437,7 +437,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
     {
         var c = K.CanvasCenter; // Middle of the screen
         var holder = M.Rect(name, root, c, c); // Holder of the whole menu, hidden at the start
-        holder.sizeDelta = new Vector2(480f, 270f); // Covers the screen
+        K.CoverScreen(holder); // Covers the screen
         var dim = holder.gameObject.AddComponent<Image>(); // Dark backdrop
         dim.color = new Color(0f, 0f, 0f, 0.55f); // See-through black
         dim.raycastTarget = true; // Blocks taps on the controls behind the menu

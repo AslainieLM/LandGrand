@@ -1,15 +1,14 @@
-using System.Collections; // Gives access to IEnumerator for the fade-out
 using UnityEngine; // Gives access to Unity basics such as MonoBehaviour and AudioSource
 
 namespace LandGrand.StartScreen
 {
     /// <summary>
     /// Plays the start-screen music and the wind-and-birds ambience as two seamless loops.
-    /// Both fade in when the screen opens and can fade out before the next scene loads.
+    /// Both start softly when the screen opens and stop when the next screen opens (D-080).
     /// </summary>
     public class StartScreenMusic : MonoBehaviour
     {
-        public AudioClip music; // The Quest music loop
+        public AudioClip music; // The music loop
         public AudioClip ambience; // The wind-and-birds loop
         [Range(0f, 1f)] public float musicVolume = 0.55f; // Base music loudness
         [Range(0f, 1f)] public float ambienceVolume = 0.35f; // Base ambience loudness
@@ -58,16 +57,6 @@ namespace LandGrand.StartScreen
             float setting = GameSettings.MusicVolume * duck; // The player's music volume from Settings (0 to 1), lowered while the game is paused
             musicSource.volume = musicVolume * fade * setting; // Music loudness: base level, fade, and the player's setting
             ambienceSource.volume = ambienceVolume * fade * setting; // Wind-and-birds loudness: base level, fade, and the player's setting
-        }
-
-        /// <summary>Fades both loops to silence over the given time. Wait on the returned routine to know when it is done.</summary>
-        public IEnumerator FadeOut(float seconds) // Fades out; the caller can wait for it
-        {
-            fadeTarget = 0f; // Fade down to silence
-            fadeRate = seconds > 0f ? 1f / seconds : float.MaxValue; // Speed of the fade-out
-            while (fade > 0f) yield return null; // Wait frame by frame until silent
-            musicSource.Stop(); // Stop the music
-            ambienceSource.Stop(); // Stop the ambience
         }
     }
 }

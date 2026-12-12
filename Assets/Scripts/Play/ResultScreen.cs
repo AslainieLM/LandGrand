@@ -55,7 +55,7 @@ namespace LandGrand.Play // Level play scripts live here
             panel.SetActive(false); // No result yet
             nextButton.onClick.AddListener(Next); // Next goes to the next available level
             replayButton.onClick.AddListener(() => level.GoTo(level.lessonScene)); // Replay starts again from the lesson
-            mapButton.onClick.AddListener(() => level.GoTo(level.mapScene)); // Back to the Landform Map
+            mapButton.onClick.AddListener(BackToMap); // Goes back through the last description on the first full clear
         }
 
         internal void Show() // The level is cleared: fill the panel, then show it
@@ -122,6 +122,20 @@ namespace LandGrand.Play // Level play scripts live here
                 yield return new WaitForSecondsRealtime(badgeShowSeconds); // Then the next one
             }
         }
+
+        void BackToMap() // Follows the map button route from the result
+        { // Opens the map route
+            var progress = GameProgress.Current; // Reads the clear recorded for this result
+            if (CompletionRoute.OpensFinalDescription(level.Run.Level, progress.IsGameComplete, GameSettings.CompletionSeen) // Checks the approved first-clear route
+                && Application.CanStreamedLevelBeLoaded("LandformDescription")) // Keeps the map route if the description is unavailable
+            { // Opens the final review
+                GameSession.Episode = level.episode; // Reviews the last landform
+                GameSession.DescriptionFromBook = false; // Uses the finishing route
+                level.GoTo("LandformDescription"); // Opens the review before the ending
+                return; // The review opens instead of the map
+            } // Ends the final review
+            level.GoTo(level.mapScene); // Keeps the usual map route
+        } // Ends the map route
 
         void Next() // The Next button: the next level, the next landform, or back to the trail when nothing open follows (D-059, LG-32)
         {

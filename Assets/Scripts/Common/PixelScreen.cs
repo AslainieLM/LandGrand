@@ -10,7 +10,7 @@ namespace LandGrand // Game code lives here
     /// <summary>
     /// Shared behaviour of the menu-style screens after the Main Menu (map, difficulty cards, level trail):
     /// a click on every tap, a short guide message, Back (and Android Back) going one step back,
-    /// and leaving through the screen fade while the music fades out.
+    /// and opening the next screen at once (D-080).
     /// </summary>
     public abstract class PixelScreen : MonoBehaviour // Base for the map and selection screens
     {
@@ -21,7 +21,6 @@ namespace LandGrand // Game code lives here
 
         [Header("Sound")] // Inspector heading for the sound settings
         public StartScreenMusic music; // Background music and ambience
-        public float musicFadeOutSeconds = 0.6f; // How long the music takes to fade before leaving
         public AudioClip clickSound; // Short sound played by every tap
         public CanvasGroup ui; // Whole screen UI; used to stop taps while leaving
 
@@ -56,7 +55,7 @@ namespace LandGrand // Game code lives here
 
         protected virtual void Update() // Runs every frame: watches for the Android Back button
         {
-            if (Leaving || ScreenFader.IsBusy) return; // Ignore Back while leaving or fading
+            if (Leaving || SceneSwitch.IsBusy) return; // Ignore Back while leaving or loading
             var keyboard = Keyboard.current; // The keyboard; on Android it carries the Back button
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return; // Do nothing unless Back (or Escape) was just pressed
             PlayClick(); // Back makes the same click as a button
@@ -70,14 +69,13 @@ namespace LandGrand // Game code lives here
             else ShowGuide("Coming soon"); // Not built yet: stay here
         }
 
-        /// <summary>Fades out and opens another scene. Only the first call counts.</summary>
+        /// <summary>Opens another scene. Only the first call counts.</summary>
         protected void Leave(string scene) // Leaves this screen
         {
             if (Leaving) return; // Leave only once
             Leaving = true; // Stop more taps and Back presses
             ui.interactable = false; // Make every button stop reacting
-            if (music != null) StartCoroutine(music.FadeOut(musicFadeOutSeconds)); // Music fades while the screen darkens
-            ScreenFader.LoadScene(scene, musicFadeOutSeconds); // Darken, open the scene, then fade it in
+            SceneSwitch.LoadScene(scene); // Open the scene
         }
 
         /// <summary>Shows a guide message for a short time. A new message restarts the timer.</summary>
