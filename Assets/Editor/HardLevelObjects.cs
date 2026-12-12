@@ -59,7 +59,7 @@ public static partial class LevelBuilder // Builds the new objects from any leve
         string iceTile = art.UsedIceTop; // The theme's ice tile, or the Mountains Hard ice (D-071)
         string iceScript = art.IceTopScript ?? HardArtScript; // The script that draws that tile
         var strips = layout.IceZones.Select(ice => (x: ice.X, w: ice.Width, name: "Ice Top", tile: iceTile, script: iceScript)) // Each ice strip
-            .Concat(layout.SandZones.Select(s => (x: s.X, w: s.Width, name: "Soft Sand Top", tile: "soft_top", script: HillsArtScript))) // Each soft sand strip
+            .Concat(layout.SandZones.Select(s => (x: s.X, w: s.Width, name: "Soft Sand Top", tile: art.UsedSandTop, script: art.SandTopScript ?? HillsArtScript))) // Each soft sand strip uses the theme tile or the old sand
             .Concat(layout.Currents.Select(c => (x: c.X, w: c.Width, name: "Current Top", tile: "current_top", script: K.HillsNormalArtScript))) // Each river strip
             .Concat(layout.MudZones.Select(m => (x: m.X, w: m.Width, name: "Mud Top", tile: "mud_top", script: K.HillsHardArtScript))) // Each mud strip
             .OrderBy(strip => strip.x); // Checks strips from left to right

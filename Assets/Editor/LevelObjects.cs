@@ -25,7 +25,7 @@ public static partial class LevelBuilder // Builds objects from shared level dat
         for (int i = 0; i < data.Layout.MovingPlatforms.Count; i++) // Each moving crossing
         { // Opens the platform build
             var platform = data.Layout.MovingPlatforms[i]; // Reads the route for this platform
-            if (platform.IsVertical) // This route is a balloon basket
+            if (platform.IsVertical && art.PlatformSprite == null) // Vertical routes without slab artwork use the balloon
             { // Opens the basket build
                 solids.Add(BuildBalloon(platform, i, geometry.transform, controller)); // Adds the moving basket top to the shapes
                 continue; // The horizontal slab build does not apply
@@ -33,10 +33,15 @@ public static partial class LevelBuilder // Builds objects from shared level dat
             var view = new GameObject("Moving Platform").AddComponent<MovingPlatformView>(); // Owns the moving solid
             view.transform.SetParent(geometry.transform, false); // Keeps it with the level
             view.x0 = platform.X0; view.x1 = platform.X1; view.top = platform.Top; // Exact travel endpoints
-            var sprite = art.PlatformSprite == null ? S("platform") : ThemeSprite(art, art.PlatformSprite); // Uses the standard slab or the theme picture
+            view.rise = platform.HighTop - platform.Top; view.phase = platform.Phase; // Sets the lift height and its timing
+            string spriteName = art.PlatformSprite ?? "platform"; // Uses the theme picture or the standard slab
+            string spriteScript = art.PlatformSprite == null ? ArtScript : (art.ArtScript ?? ArtScript); // Names the generator of the selected picture
+            var sprite = PixelSceneKit.Sprite(SpriteFolder, spriteName, spriteScript) // Loads the selected picture
+                ?? throw new System.InvalidOperationException($"Missing platform picture {spriteName}. Run python {spriteScript}."); // Stops before reading a missing sprite
             view.art = M.Renderer("Art", sprite, 6, view.transform); // Draws it at the same depth as a ledge
             view.artAbove = art.PlatformArtAbove; // Places the standing row at the solid top
-            view.art.transform.position = LevelGeometry.ToWorld(platform.X0 + 24f, view.ArtCenterY); // Sets the deck at the solid top
+            float liftAtStart = platform.IsVertical ? Mathf.Round(platform.TopAt(0f)) - platform.Top : 0f; // Only lifts start at a different height
+            view.art.transform.position = LevelGeometry.ToWorld(platform.X0 + 24f, view.ArtCenterY + liftAtStart); // Starts the deck at its first phase height
             if (art.PlatformCable != null) // This platform hangs from a cable
             { // Opens the cable build
                 var cable = ThemeSprite(art, art.PlatformCable) // Loads the strip from the theme's art
@@ -78,12 +83,14 @@ public static partial class LevelBuilder // Builds objects from shared level dat
             view.transform.SetParent(geometry.transform, false); // Keeps it with the level
             view.x = wind.X; view.width = wind.Width; view.offset = wind.Offset; // Exact zone and timing
             view.explorer = explorer; view.level = controller; // Distance and sound player
-            view.frames = Enumerable.Range(0, 4).Select(i => S($"Props/gust_{i:00}")).ToArray(); // Streak animation
-            view.gustSound = NormalSound("sfx_gust.wav"); // Warning sound
+            view.frames = Enumerable.Range(0, 4).Select(i => PixelSceneKit.Sprite(SpriteFolder, $"{art.UsedGustFrames}_{i:00}", art.GustFramesScript ?? ArtScript)).ToArray(); // Loads this theme's gust streaks
+            view.gustSound = NormalSound(art.UsedGustSound, art.GustSoundScript ?? NormalAudioScript); // Loads the theme sound or the old gust sound
             view.streaks = Enumerable.Range(0, 6).Select(i => M.Renderer("Streak " + i, null, 22, view.transform)).ToArray(); // Six streaks in front of the explorer
         } // Ends the gust build
     } // Ends the object build
-    static AudioClip NormalSound(string name, string script = "Tools/Audio/make_normal_audio.py") // Loads a Normal effect with a clear missing-file error
+    const string NormalAudioScript = "Tools/Audio/make_normal_audio.py"; // Makes the original gust and Normal sounds
+
+    static AudioClip NormalSound(string name, string script = NormalAudioScript) // Loads a Normal effect with a clear missing-file error
     { // Starts the sound lookup
         var clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/" + name); // Loads the existing recording
         if (clip == null) Debug.LogError("Missing Assets/Audio/" + name + ". Run: python " + script); // Names the repair command

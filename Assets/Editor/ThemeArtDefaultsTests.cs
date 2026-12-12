@@ -15,6 +15,38 @@ public class ThemeArtDefaultsTests // Checks the optional roller, bat and ice ar
         CollectionAssert.AreEqual(new[] { "log", "log_warn", "sfx_log_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "ice_top" }, LevelBuilder.ObjectArtNames(LevelTheme.GlacierHorn)); // An ice trail keeps the ice art
     } // Ends the check
 
+    [TestCase(1, "Hill Fort Gate")] // The Deccan goal
+    [TestCase(2, "Highland Village")] // The Ethiopian Highlands goal
+    [TestCase(3, "Rock Art Shelter")] // The Tassili goal
+    [TestCase(4, "Cliff Palace Ladder")] // The Mesa Verde goal
+    [TestCase(5, "Research Station")] // The Antarctic goal
+    [TestCase(6, "Cave House")] // The Loess Plateau goal
+    [TestCase(7, "Summit Camp")] // The Tibetan Plateau goal
+    public void PlateausHardTrailsUseTheirNamedGoals(int number, string goal) // Checks the goal text selected by level data
+    { // Opens the goal check
+        var level = LevelCatalog.Find(Episode.Plateaus, Difficulty.Hard, number); // Reads the Hard trail's theme
+        Assert.AreEqual(goal, LevelBuilder.ThemeGoalName(level.Layout.Theme)); // Checks the goal object name the level builder uses
+    } // Ends the goal check
+
+    [Test] // Every theme before Plateaus Hard keeps the old names
+    public void OlderThemesKeepTheirVentGustAndSandDefaults() // Preserves the original art and sound
+    { // Opens the art check
+        var themes = System.Enum.GetValues(typeof(LevelTheme)).Cast<LevelTheme>().Where(theme => theme < LevelTheme.DeccanTraps); // Checks all previously built themes
+        var expected = new[] { "vent", "Props/steam", "Props/steam_warn", "Props/gust", "sfx_gust.wav", "soft_top" }; // The art and sound from before Plateaus Hard
+        foreach (var theme in themes) // Reads each theme's resolved names
+            CollectionAssert.AreEqual(expected, LevelBuilder.VentGustAndSandArtNames(theme), theme.ToString()); // Expects only the original names
+    } // Ends the art check
+
+    [TestCase(LevelTheme.DeccanTraps, "vent_hotspring", "Props/hotspring_steam", "Props/hotspring_steam_warn", "Props/gust", "sfx_gust.wav", "soft_top")] // Uses a hot-spring rim and steam
+    [TestCase(LevelTheme.SandstoneArches, "vent", "Props/steam", "Props/steam_warn", "Props/gust_sand", "sfx_gust_strong.wav", "soft_top")] // Uses sand streaks and the strong gust
+    [TestCase(LevelTheme.IcePlateau, "vent", "Props/steam", "Props/steam_warn", "Props/gust_snow", "sfx_gust_strong.wav", "soft_top")] // Uses snow streaks and the strong gust
+    [TestCase(LevelTheme.LoessTerraces, "vent", "Props/steam", "Props/steam_warn", "Props/gust", "sfx_gust.wav", "loess_soft_top")] // Uses loess on soft ground
+    [TestCase(LevelTheme.RoofOfWorld, "vent", "Props/steam", "Props/steam_warn", "Props/gust_snow", "sfx_gust_strong.wav", "soft_top")] // Reuses the ice plateau gust
+    public void PlateausHardThemesUseTheirNamedVentGustAndSandArt(LevelTheme theme, params string[] expected) // Checks the theme art table
+    { // Opens the art check
+        CollectionAssert.AreEqual(expected, LevelBuilder.VentGustAndSandArtNames(theme)); // Reads the names the builder will use
+    } // Ends the art check
+
     [Test] // New fields must leave older platforms alone
     public void OlderThemesKeepTheirPlatformArtDefaults() // Checks all the themes before Plateaus Normal
     { // Opens the default check

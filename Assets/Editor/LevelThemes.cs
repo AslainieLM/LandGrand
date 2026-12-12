@@ -36,6 +36,7 @@ public static partial class LevelBuilder // The theme half of the level builder
         public string RollerArtScript; // Script that draws the roller frames; null uses the Hills Hard art script
         public string RollerSound; // File of the rolling loop; null uses "sfx_log_roll.wav"
         public string RollerSoundScript; // Script that makes the rolling loop; null uses the Hills Hard audio script
+        public bool ClearPropHerdLoops; // Gives decoration extra space around a ground herd
         public string BatFrames; // Prefix of the bat or herd frames; null uses "bat"
         public int BatFrameCount; // Number of those frames; 0 uses 3
         public string BatArtScript; // Script that draws those frames; null uses the Hills Normal art script
@@ -45,6 +46,18 @@ public static partial class LevelBuilder // The theme half of the level builder
         public bool BatArtFacesLeft; // True when the frames face left, so the flip is reversed
         public string IceTop; // Top tile of icy ground; null uses "ice_top"
         public string IceTopScript; // Script that draws that tile; null uses the Hard art script
+        public string VentRim; // The vent rim picture, or null for vent
+        public string VentRimScript; // Names the generator for vent rim picture
+        public string VentSteamFrames; // The prefix of the vent puff frames, or null for Props/steam
+        public string VentSteamFramesScript; // Names the generator for prefix of the vent puff frames
+        public string VentWarnFrames; // The prefix of the vent warning frames, or null for Props/steam_warn
+        public string VentWarnFramesScript; // Names the generator for prefix of the vent warning frames
+        public string GustFrames; // The prefix of the gust streak frames, or null for Props/gust
+        public string GustFramesScript; // Names the generator for prefix of the gust streak frames
+        public string GustSound; // The gust sound file, or null for sfx_gust.wav
+        public string GustSoundScript; // Names the generator for gust sound file
+        public string SandTop; // The soft sand top tile, or null for soft_top
+        public string SandTopScript; // Names the generator for soft sand top tile
         public string UsedRollerFrames => RollerFrames ?? DefaultRollerFrames; // Roll frames after the default
         public string UsedRollerWarnFrames => RollerWarnFrames ?? DefaultRollerWarnFrames; // Warning frames after the default
         public string UsedRollerSound => RollerSound ?? DefaultRollerSound; // Rolling loop after the default
@@ -52,6 +65,12 @@ public static partial class LevelBuilder // The theme half of the level builder
         public int UsedBatFrameCount => BatFrameCount > 0 ? BatFrameCount : DefaultBatFrameCount; // Frame count after the default
         public string UsedBatSound => BatSound ?? DefaultBatSound; // Touch sound after the default
         public string UsedIceTop => IceTop ?? DefaultIceTop; // Ice tile after the default
+        public string UsedVentRim => VentRim ?? "vent"; // Gives vent rim picture after the default
+        public string UsedVentSteamFrames => VentSteamFrames ?? "Props/steam"; // Gives prefix of the vent puff frames after the default
+        public string UsedVentWarnFrames => VentWarnFrames ?? "Props/steam_warn"; // Gives prefix of the vent warning frames after the default
+        public string UsedGustFrames => GustFrames ?? "Props/gust"; // Gives prefix of the gust streak frames after the default
+        public string UsedGustSound => GustSound ?? "sfx_gust.wav"; // Gives gust sound file after the default
+        public string UsedSandTop => SandTop ?? "soft_top"; // Gives soft sand top tile after the default
     }
 
     const string DefaultRollerFrames = "log"; // The Hills Hard log frames
@@ -80,6 +99,14 @@ public static partial class LevelBuilder // The theme half of the level builder
             art.UsedBatFrames, art.UsedBatFrameCount.ToString(), art.UsedBatSound, art.BatArtLift.ToString(), art.BatArtFacesLeft.ToString(), // Bat art and sound
             art.UsedIceTop }; // Ice tile
     } // Ends the lookup
+
+    internal static string[] VentGustAndSandArtNames(LevelTheme theme) // Gives the current art names for the builder tests
+    { // Opens the lookup
+        var art = ArtFor(theme); // Reads this theme's art
+        return new[] { art.UsedVentRim, art.UsedVentSteamFrames, art.UsedVentWarnFrames, art.UsedGustFrames, art.UsedGustSound, art.UsedSandTop }; // Uses the same defaults as the builders
+    } // Ends the lookup
+
+    internal static string ThemeGoalName(LevelTheme theme) => ArtFor(theme).GoalName; // Gives the object name tested against the authored goal
 
     internal static (int Above, string Cable) PlatformArtSettings(LevelTheme theme) // Reads the platform art settings for a theme
     { // Opens the lookup
@@ -291,6 +318,13 @@ public static partial class LevelBuilder // The theme half of the level builder
         [LevelTheme.CanyonRim] = PlateausNormalTheme(LevelTheme.CanyonRim, "canyon", "Canyon Lookout", "canyon_lookout", CanyonRimProps), // Grand Canyon
         [LevelTheme.TepuiTop] = PlateausNormalTheme(LevelTheme.TepuiTop, "tepui", "Explorer Camp", "explorer_camp", TepuiTopProps), // Mount Roraima
         [LevelTheme.SaltFlat] = SaltFlatArt(), // Salar de Uyuni
+        [LevelTheme.DeccanTraps] = DeccanTrapsArt(), // Deccan Plateau
+        [LevelTheme.SimienHighlands] = SimienHighlandsArt(), // Ethiopian Highlands
+        [LevelTheme.SandstoneArches] = SandstoneArchesArt(), // Tassili n'Ajjer
+        [LevelTheme.CliffDwellings] = PlateausHardTheme(LevelTheme.CliffDwellings, "mesaverde", "Cliff Palace Ladder", "cliff_palace_ladder", CliffDwellingsProps, "sandstone_slab"), // Mesa Verde
+        [LevelTheme.IcePlateau] = IcePlateauArt(), // Antarctic Plateau
+        [LevelTheme.LoessTerraces] = LoessTerracesArt(), // Loess Plateau
+        [LevelTheme.RoofOfWorld] = RoofOfWorldArt(), // Tibetan Plateau
     };
 
     static ThemeArt ArtFor(LevelTheme theme) // The art of a theme, or a clear error when the theme has no entry yet
@@ -811,6 +845,7 @@ public static partial class LevelBuilder // The theme half of the level builder
         return PropFits(level, x, halfWidth) // Pits, pickups, flags, boulders and the rest
             && !layout.Ledges.Any(l => Overlaps(l.X, l.X + l.Width)) // No prop under a ledge
             && !layout.SandZones.Any(s => Overlaps(s.X, s.X + (clearFullZones ? s.Width : Mathf.Min(16f, s.Width)))) // Respects the trail cover needed for soft sand
+            && (!ArtFor(layout.Theme).ClearPropHerdLoops || !layout.Bats.Any(b => Overlaps(b.Center.X - b.RadiusX - Bat.Width / 2f, b.Center.X + b.RadiusX + Bat.Width / 2f))) // Keeps the full herd loop and its touch margin clear
             && !layout.Pools.Any(p => Overlaps(p.X, p.X + p.Width)) // Keeps safe water clear as well as water pits
             && !layout.MudZones.Any(m => Overlaps(m.X, m.X + m.Width)) // Leaves the whole mud stretch visible
             && !layout.Logs.Any(l => Overlaps(Mathf.Min(l.Spawn, l.End) - 8f, Mathf.Max(l.Spawn, l.End) + 8f)) // Keeps the log route and its edges clear

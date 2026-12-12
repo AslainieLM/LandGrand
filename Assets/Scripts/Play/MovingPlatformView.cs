@@ -6,6 +6,7 @@ namespace LandGrand.Play // Level play parts
     public class MovingPlatformView : DynamicSolid // Draws a moving solid
     { // Opens the view
         public float x0, x1, top; // Saved layout placement
+        public float rise, phase; // A zero rise keeps the existing sideways route
         public SpriteRenderer art; // Platform picture
         public int artAbove; // Rows of the picture that sit above the solid top
         public AudioClip landSound; // A soft sound when the explorer lands
@@ -32,15 +33,19 @@ namespace LandGrand.Play // Level play parts
         void Begin() // Reads the saved placement
         { // Starts the platform
             landing = default; // Starts with no rider
-            rule = new MovingPlatform(x0, x1, top); // Builds the rule
-            bounds = new Rect(rule.LeftAt(LevelClock.Now), top - 10f, MovingPlatform.Width, 10f); // Places the slab
+            rule = rise > 0f ? MovingPlatform.Vertical(x0, top, top + rise, phase) : new MovingPlatform(x0, x1, top); // Reads a lift or a sideways route
+            float now = LevelClock.Now; // Uses the shared time for both axes
+            bounds = new Rect(rule.LeftAt(now), rule.TopAt(now) - 10f, MovingPlatform.Width, 10f); // Places the slab
             PreviousBounds = bounds; // No movement on the first frame
         } // Ends setup
         void Update() // Moves on the shared level clock
         { // Starts the frame
             PreviousBounds = bounds; // Keeps the old position for carrying
-            bounds.x = rule.LeftAt(LevelClock.Now); // Reads the exact travel rule
-            art.transform.position = LevelGeometry.ToWorld(Mathf.Round(bounds.center.x), ArtCenterY); // Moves the picture with its deck at the solid top
+            float now = LevelClock.Now; // Reads the level clock once
+            bounds.x = rule.LeftAt(now); // Moves along the trail when the route has two ends
+            bounds.y = rule.TopAt(now) - bounds.height; // Moves up and down when the route has a rise
+            float risePixels = rise > 0f ? Mathf.Round(bounds.yMax) - top : 0f; // Draws a lift on whole pixels and keeps the old slab height
+            art.transform.position = LevelGeometry.ToWorld(Mathf.Round(bounds.center.x), ArtCenterY + risePixels); // Keeps the deck at its solid top
         } // Ends the frame
         void LateUpdate() // Checks support after the explorer moves
         { // Starts the landing check
