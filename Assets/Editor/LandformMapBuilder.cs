@@ -54,8 +54,8 @@ public static class LandformMapBuilder // Makes the Landform Map scene
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single); // Start from an empty scene
         var ppc = K.Camera(); // The same 480x270 pixel-perfect view as the other screens
 
-        // The map picture: all four regions in one connected 480x270 image.
-        M.Renderer("Map", S("map"), 0, null).transform.position = M.Px(240f, 135f); // Fills the screen
+        // The map picture: all four regions in one connected image. It is 672x360 (make_wide_backdrops.py), so it fills any phone or tablet.
+        M.Renderer("Map", S("map_wide"), 0, null).transform.position = M.Px(240f, 135f); // Fills the screen
 
         // Mountains life: blowing snow, a drifting cloud and a circling eagle (shown only while Mountains is unlocked).
         var life = K.MountainsLife(out _, out _, out _); // Default places fit the Mountains region of the map
@@ -69,7 +69,7 @@ public static class LandformMapBuilder // Makes the Landform Map scene
         for (int i = 0; i < Regions.Length; i++) // Tap areas first, so labels draw on top of them
         {
             var r = Regions[i]; // This region's layout
-            var locked = M.Picture("Region " + r.name, root, S("Locked/locked_" + r.name), K.CanvasCenter, K.CanvasCenter); // Grey copy of the region over the whole screen
+            var locked = M.Picture("Region " + r.name, root, S("Locked/locked_" + r.name + "_wide"), K.CanvasCenter, K.CanvasCenter); // Grey copy of the region over the whole screen
             locked.raycastTarget = true; // It catches taps; the controller limits that to the region's own pixels
             var button = locked.gameObject.AddComponent<Button>(); // Makes the region tappable
             button.transition = Selectable.Transition.None; // The colour shows locked or unlocked, so taps must not change it
@@ -94,6 +94,7 @@ public static class LandformMapBuilder // Makes the Landform Map scene
 
         // Controller: connects everything. The guide panel and Back icon are made here, last, so they draw on top.
         var controller = new GameObject("Landform Map").AddComponent<LandformMapController>(); // The map brain
+        BuildChampion(controller, root, font); // Adds the flag and ribbon behind the guide
         K.Wire(controller, root, font, music, group); // Guide panel, music, click and canvas group
         controller.regions = regions; // The four regions
         controller.unlockSound = DescriptionArt.Sound("sfx_unlock"); // The map unlock sound
@@ -105,6 +106,25 @@ public static class LandformMapBuilder // Makes the Landform Map scene
         K.AddSceneAfter(ScenePath, MainMenuPath); // Put it in the build list so Play can open it
         Debug.Log($"Landform Map built: {ScenePath}. Open StartScreen, press Play, and tap Play on the Main Menu."); // Tell the user it worked
     }
+
+    static void BuildChampion(LandformMapController controller, Transform root, TMP_FontAsset font) // Makes the two completion decorations
+    { // Opens the champion art
+        var standing = K.Sprite(SpriteFolder, "Plateaus/champion_flag_0", K.PlateausHardArtScript); // Loads the first flag pose
+        var waving = K.Sprite(SpriteFolder, "Plateaus/champion_flag_1", K.PlateausHardArtScript); // Loads the second flag pose
+        var flag = M.Renderer("Champion Flag", standing, 20, null); // Draws above the Plateaus map life
+        flag.transform.position = M.Px(414.5f, 153f); // Stands the flag on the large mesa at y 158
+        var wave = flag.gameObject.AddComponent<SpriteFlipbook>(); // Switches the two poses
+        wave.frames = new[] { standing, waving }; // Connects both flag pictures
+        wave.framesPerSecond = 3f; // Waves gently above the plateau
+        controller.championFlag = flag.gameObject; // Connects the flag visibility
+        controller.championFlag.SetActive(false); // Hidden before the game is complete
+
+        var ribbonAt = new Vector2(240f, 19f); // Sits at the top of the map above the regions
+        var ribbon = M.Picture("Champion Ribbon", root, K.Sprite(SpriteFolder, "Labels/champion_ribbon", K.PlateausHardArtScript), ribbonAt, K.CanvasCenter); // Draws the supplied ribbon
+        M.Label("Label", ribbon.transform, font, "All landforms explored!", ribbonAt, ribbonAt, new Vector2(168f, 22f), K.Ink, TextAlignmentOptions.Midline); // Shows the completion words
+        controller.championRibbon = ribbon.gameObject; // Connects the ribbon visibility
+        controller.championRibbon.SetActive(false); // Hidden before the game is complete
+    } // Ends the champion art
 
     static Sprite S(string path) => K.Sprite(SpriteFolder, path, "Tools/Art/make_landform_map_art.py"); // Loads one Landform Map sprite
 

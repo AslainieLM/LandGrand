@@ -27,6 +27,8 @@ namespace LandGrand.LandformMap // Landform Map scripts live here
             public TMP_Text stars; // Star progress, for example "0/45"
         }
 
+        public GameObject championFlag; // The flag on the last plateau
+        public GameObject championRibbon; // The completion line on the map
         public Region[] regions; // The four regions
         public AudioClip unlockSound; // Plays once when a region opens
         bool unlocking; // Blocks taps while an unlock animation plays
@@ -54,6 +56,8 @@ namespace LandGrand.LandformMap // Landform Map scripts live here
                 var tapped = region; // Copy for the button listener below
                 region.button.onClick.AddListener(() => Choose(tapped, open)); // Tapping the region runs Choose()
             }
+            if (championFlag != null) championFlag.SetActive(progress.IsGameComplete); // Shows the flag only after a full clear
+            if (championRibbon != null) championRibbon.SetActive(progress.IsGameComplete); // Shows the ribbon only after a full clear
             StartCoroutine(PlayUnseenUnlocks(progress)); // Plays any just opened regions before accepting taps
         }
 
@@ -65,7 +69,7 @@ namespace LandGrand.LandformMap // Landform Map scripts live here
                 if (region.unlock == null || !progress.ShouldAnimateUnlock(region.episode, PlayerPrefs.GetInt(key) != 0)) continue; // Already open before, or still locked
                 unlocking = true; // Holds input while the lock opens
                 ui.interactable = false; // Blocks taps on all map buttons
-                while (ScreenFader.IsBusy) yield return null; // Shows the full animation after the map fades in
+                while (SceneSwitch.IsBusy) yield return null; // Starts the animation once the map is open
                 ShowGuide(region.episode + " is now open!", 2f); // Tells the player what opened
                 if (unlockSound != null) GetComponent<AudioSource>().PlayOneShot(unlockSound, GameSettings.SfxVolume); // Plays one unlock sound
                 yield return region.unlock.Play(region.padlock.GetComponent<Image>(), region.locked); // Opens the lock and fades the grey
