@@ -7,6 +7,7 @@ using TMPro; // Gives the text tools
 using UnityEditor; // Adds the builder menu
 using UnityEditor.SceneManagement; // Creates and saves the scene
 using UnityEngine; // Gives pictures and positions
+using UnityEngine.UI; // Gives the ending button
 using K = PixelSceneKit; // Reuses the pixel-screen setup
 using M = global::MainMenuBuilder; // Reuses menu pictures and labels
 
@@ -36,6 +37,7 @@ public static class LandformDescriptionBuilder // Builds the review screen from 
         BuildTrip(controller, panel, font); // Adds the stars, kinds and badges
         BuildUnlock(controller, panel); // Adds the Hills picture and banner
         controller.toMap = DescriptionArt.Button("To the Map", root, "btn_to_map", new Vector2(240f, 245f)); // Under the scroll
+        BuildEnding(controller, root, panel, font); // Adds the message and book button for the last landform
         controller.backButton = K.BackIcon(root); // The controller shows it for a book visit
         controller.fanfare = DescriptionArt.Sound("sfx_fanfare"); // Plays when the summary opens
         K.Wire(controller, root, font, music, group); // Connects shared input and sound
@@ -44,6 +46,21 @@ public static class LandformDescriptionBuilder // Builds the review screen from 
         K.AddSceneAfter(ScenePath, LessonPath); // Puts the review after Lesson in the build list
         Debug.Log("Landform Description built: " + ScenePath); // Reports the generated scene
     } // Ends the build
+
+    static void BuildEnding(LandformDescriptionController controller, Transform root, Transform panel, TMP_FontAsset font) // Builds the last landform's ending controls
+    { // Opens the ending build
+        var messageAt = new Vector2(240f, 204f); // Uses the next-landform banner position
+        controller.completionMessage = M.Label("Completion Message", panel, font, "You explored all four landforms!", messageAt, Panel, new Vector2(286f, 22f), K.Ink, TextAlignmentOptions.Midline).gameObject; // Shows the final summary line
+        controller.completionMessage.SetActive(false); // Hidden until all landforms are clear
+        var buttonAt = new Vector2(380f, 245f); // Sits beside the map button
+        var card = M.Panel("See Ending", root, buttonAt, new Vector2(112f, 26f)); // Uses the existing cream panel art
+        var button = card.gameObject.AddComponent<Button>(); // Makes the card tappable
+        button.targetGraphic = card.GetComponent<Image>(); // Tints the card when pressed
+        button.navigation = new Navigation { mode = Navigation.Mode.None }; // Keeps the menu's tap navigation
+        M.Label("Label", card, font, "See Ending", buttonAt, buttonAt, new Vector2(104f, 22f), K.Ink, TextAlignmentOptions.Midline); // Names the book action
+        button.gameObject.SetActive(false); // Hidden before a completed book visit
+        controller.seeEnding = button; // Connects the book action to the controller
+    } // Ends the ending build
 
     static void BuildSummary(LandformDescriptionController controller, Transform panel) // Builds the review text
     { // Starts the lines
