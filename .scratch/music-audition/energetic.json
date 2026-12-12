@@ -1,0 +1,240 @@
+[
+  {
+    "slot": "Start Screen",
+    "first": {
+      "title": "Sunflower Valley",
+      "uploader": "isaiah658",
+      "page": "https://opengameart.org/content/sunflower-valley",
+      "source": "https://opengameart.org/sites/default/files/Sunflower-Valley-isaiah658.ogg",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Medieval: Rejoicing",
+      "uploader": "RandomMind",
+      "page": "https://opengameart.org/content/medieval-rejoicing",
+      "source": "https://opengameart.org/sites/default/files/Rejoicing_0.mp3",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Main Menu",
+    "first": {
+      "title": "Happy Clappy Loop",
+      "uploader": "OwlishMedia",
+      "page": "https://opengameart.org/content/happy-clappy-loop",
+      "source": "https://opengameart.org/sites/default/files/HappyClappyLoop.wav",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Banana Track",
+      "uploader": "skrjablin",
+      "page": "https://opengameart.org/content/banana-track",
+      "source": "https://opengameart.org/sites/default/files/banana_track.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Mountains Easy",
+    "first": {
+      "title": "Happy Wireframes",
+      "uploader": "Bobjt",
+      "page": "https://opengameart.org/content/happy-wireframes",
+      "source": "https://opengameart.org/sites/default/files/happy-wireframes-key_up_0.mp3",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Fun in the wood",
+      "uploader": "Nia Mi",
+      "page": "https://opengameart.org/content/fun-in-the-wood",
+      "source": "https://opengameart.org/sites/default/files/Fun%20in%20the%20wood_0.mp3",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Mountains Normal",
+    "first": {
+      "title": "To The Wind",
+      "uploader": "Bobjt",
+      "page": "https://opengameart.org/content/to-the-wind",
+      "source": "https://opengameart.org/sites/default/files/to_the_wind_-_tbc.ogg",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Medieval: King's Feast",
+      "uploader": "RandomMind",
+      "page": "https://opengameart.org/content/medieval-kings-feast",
+      "source": "https://opengameart.org/sites/default/files/Kings_Feast_0.mp3",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Mountains Hard",
+    "first": {
+      "title": "Pirate Adventure",
+      "uploader": "Eldritch Grim",
+      "page": "https://opengameart.org/content/pirate-adventure",
+      "source": "https://opengameart.org/sites/default/files/pirate_adventure.wav",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Joyful Jungle",
+      "uploader": "MintoDog",
+      "page": "https://opengameart.org/content/joyful-jungle",
+      "source": "https://opengameart.org/sites/default/files/joyful_jungle_climax_bpm155_0.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Hills Easy",
+    "first": {
+      "title": "Green Hills",
+      "uploader": "Igor Gundarev",
+      "page": "https://opengameart.org/content/green-hills",
+      "source": "https://opengameart.org/sites/default/files/Green%20Hills.mp3",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Fun Background",
+      "uploader": "Nia Mi",
+      "page": "https://opengameart.org/content/fun-background",
+      "source": "https://opengameart.org/sites/default/files/Fun%20Background_0.mp3",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Hills Normal",
+    "first": {
+      "title": "Loop Town",
+      "uploader": "Fupi",
+      "page": "https://opengameart.org/content/loop-town",
+      "source": "https://opengameart.org/sites/default/files/loopcity_0.ogg",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "A respectable amount of Bounce",
+      "uploader": "Some Weirdo",
+      "page": "https://opengameart.org/content/a-respectable-amount-of-bounce",
+      "source": "https://opengameart.org/sites/default/files/a_respectable_amount_of_bounce_0.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Hills Hard",
+    "first": {
+      "title": "Bamboo Blitz",
+      "uploader": "Tsorthan Grove",
+      "page": "https://opengameart.org/content/bamboo-blitz",
+      "source": "https://opengameart.org/sites/default/files/bamboo_blitz.flac",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Jungle Sway 3",
+      "uploader": "Tozan",
+      "page": "https://opengameart.org/content/jungle-sway-3",
+      "source": "https://opengameart.org/sites/default/files/junglesway3_0.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Plains Easy",
+    "first": {
+      "title": "Recorder Jam",
+      "uploader": "Of Far Different Nature",
+      "page": "https://opengameart.org/content/recorder-jam",
+      "source": "https://opengameart.org/sites/default/files/Of%20Far%20Different%20Nature%20-%20Recorder%20Jam%20%28CC0%29_0.mp3",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Sunny Side Up Updated Version",
+      "uploader": "Pro Sensory",
+      "page": "https://opengameart.org/content/sunny-side-up-updated-version",
+      "source": "https://opengameart.org/sites/default/files/sunny_side_up_updated_version_0.mp3",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Plains Normal",
+    "first": {
+      "title": "Gone Fishin'",
+      "uploader": "You're Perfect Studio",
+      "page": "https://opengameart.org/content/gone-fishin",
+      "source": "https://opengameart.org/sites/default/files/gone_fishin_by_memoraphile_CC0_0.mp3",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Feel Good Island Loop",
+      "uploader": "AntumDeluge",
+      "page": "https://opengameart.org/content/feel-good-island-loop",
+      "source": "https://opengameart.org/sites/default/files/feel_good_island_loop_0.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Plains Hard",
+    "first": {
+      "title": "Medieval: Market Day",
+      "uploader": "RandomMind",
+      "page": "https://opengameart.org/content/medieval-market-day",
+      "source": "https://opengameart.org/sites/default/files/Market_Day.mp3",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Sunny City",
+      "uploader": "MintoDog",
+      "page": "https://opengameart.org/content/sunny-city",
+      "source": "https://opengameart.org/sites/default/files/sunny_city_climax_bpm135_0.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Plateaus Easy",
+    "first": {
+      "title": "Desert Travel (Loop)",
+      "uploader": "DJ CrisP",
+      "page": "https://opengameart.org/content/desert-travel-loop",
+      "source": "https://opengameart.org/sites/default/files/desert-travel_0.ogg",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Montage",
+      "uploader": "wipics",
+      "page": "https://opengameart.org/content/montage",
+      "source": "https://opengameart.org/sites/default/files/montage_0.mp3",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Plateaus Normal",
+    "first": {
+      "title": "La ville aux ponts suspendus",
+      "uploader": "Loyalty Freak Music",
+      "page": "https://opengameart.org/content/la-ville-aux-ponts-suspendus",
+      "source": "https://opengameart.org/sites/default/files/Komiku_-_06_-_La_ville_aux_ponts_suspendus_0.mp3",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Sunny City",
+      "uploader": "MintoDog",
+      "page": "https://opengameart.org/content/sunny-city",
+      "source": "https://opengameart.org/sites/default/files/sunny_city_bpm120_0.ogg",
+      "license": "CC0"
+    }
+  },
+  {
+    "slot": "Plateaus Hard",
+    "first": {
+      "title": "Joyful Jungle",
+      "uploader": "MintoDog",
+      "page": "https://opengameart.org/content/joyful-jungle",
+      "source": "https://opengameart.org/sites/default/files/joyful_jungle_bpm140_0.ogg",
+      "license": "CC0"
+    },
+    "second": {
+      "title": "Wishwash bishbash",
+      "uploader": "iamoneabe",
+      "page": "https://opengameart.org/content/wishwash-bishbash",
+      "source": "https://opengameart.org/sites/default/files/wishwashbishbash_0.mp3",
+      "license": "CC0"
+    }
+  }
+]

@@ -1,4 +1,5 @@
-"""Makes the calm Main Menu music loop for LandGrand: Assets/Audio/bgm_mainmenu.ogg.
+"""Makes the OLD Main Menu music loop (D-035). The game now uses Tools/Audio/make_game_music.py (D-079),
+so this script saves to Temp/bgm_mainmenu_old.ogg and never replaces the new music.
 
 Run from the Unity project folder:  python Tools/Audio/make_menu_music.py
 Needs ffmpeg on the PATH (for the echo and the OGG file). No other packages are needed.
@@ -15,7 +16,7 @@ import subprocess  # subprocess runs ffmpeg
 import wave  # wave reads and writes WAV files
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))  # The Unity project folder
-OUT_OGG = os.path.join(ROOT, "Assets", "Audio", "bgm_mainmenu.ogg")  # The finished music file
+OUT_OGG = os.path.join(ROOT, "Temp", "bgm_mainmenu_old.ogg")  # The finished old music file, kept out of the game
 TEMP_DRY = os.path.join(ROOT, "Temp", "menu_dry.wav")  # Temporary file before the echo (Temp is ignored by git)
 TEMP_WET = os.path.join(ROOT, "Temp", "menu_wet.wav")  # Temporary file after the echo
 TEMP_LOOP = os.path.join(ROOT, "Temp", "menu_loop.wav")  # Temporary file of the finished loop

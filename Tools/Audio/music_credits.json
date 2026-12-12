@@ -1,0 +1,156 @@
+[
+  {
+    "game_file": "bgm_startscreen",
+    "title": "Sunflower Valley",
+    "artist": "isaiah658",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/sunflower-valley",
+    "source": "https://opengameart.org/sites/default/files/Sunflower-Valley-isaiah658.ogg",
+    "file": "jolly_startscreen.ogg",
+    "already_loops": false,
+    "target_lufs": -14.5
+  },
+  {
+    "game_file": "bgm_mainmenu",
+    "title": "Banana Track",
+    "artist": "skrjablin",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/banana-track",
+    "source": "https://opengameart.org/sites/default/files/banana_track.ogg",
+    "file": "jolly_mainmenu.ogg",
+    "already_loops": true,
+    "target_lufs": -13.5
+  },
+  {
+    "game_file": "bgm_mountains_easy",
+    "title": "Fun in the wood",
+    "artist": "Nia Mi",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/fun-in-the-wood",
+    "source": "https://opengameart.org/sites/default/files/Fun%20in%20the%20wood_0.mp3",
+    "file": "jolly_mountains_easy.mp3",
+    "already_loops": false,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_mountains_normal",
+    "title": "To The Wind",
+    "artist": "Bobjt",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/to-the-wind",
+    "source": "https://opengameart.org/sites/default/files/to_the_wind_-_tbc.ogg",
+    "file": "jolly_mountains_normal.ogg",
+    "already_loops": true,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_mountains_hard",
+    "title": "Pirate Adventure",
+    "artist": "Eldritch Grim",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/pirate-adventure",
+    "source": "https://opengameart.org/sites/default/files/pirate_adventure.wav",
+    "file": "jolly_mountains_hard.wav",
+    "already_loops": false,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_hills_easy",
+    "title": "Fun Background",
+    "artist": "Nia Mi",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/fun-background",
+    "source": "https://opengameart.org/sites/default/files/Fun%20Background_0.mp3",
+    "file": "jolly_hills_easy.mp3",
+    "already_loops": false,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_hills_normal",
+    "title": "Loop Town",
+    "artist": "Fupi",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/loop-town",
+    "source": "https://opengameart.org/sites/default/files/loopcity_0.ogg",
+    "file": "jolly_hills_normal.ogg",
+    "already_loops": false,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_hills_hard",
+    "title": "Bamboo Blitz",
+    "artist": "Tsorthan Grove",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/bamboo-blitz",
+    "source": "https://opengameart.org/sites/default/files/bamboo_blitz.flac",
+    "file": "jolly_hills_hard.flac",
+    "already_loops": true,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_plains_easy",
+    "title": "Recorder Jam",
+    "artist": "Of Far Different Nature",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/recorder-jam",
+    "source": "https://opengameart.org/sites/default/files/Of%20Far%20Different%20Nature%20-%20Recorder%20Jam%20%28CC0%29_0.mp3",
+    "file": "jolly_plains_easy.mp3",
+    "already_loops": false,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_plains_normal",
+    "title": "Gone Fishin'",
+    "artist": "memoraphile (You're Perfect Studio)",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/gone-fishin",
+    "source": "https://opengameart.org/sites/default/files/gone_fishin_by_memoraphile_CC0_0.mp3",
+    "file": "jolly_plains_normal.mp3",
+    "already_loops": true,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_plains_hard",
+    "title": "Medieval: Market Day",
+    "artist": "RandomMind",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/medieval-market-day",
+    "source": "https://opengameart.org/sites/default/files/Market_Day.mp3",
+    "file": "jolly_plains_hard.mp3",
+    "already_loops": false,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_plateaus_easy",
+    "title": "Desert Travel (Loop)",
+    "artist": "DJ CrisP",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/desert-travel-loop",
+    "source": "https://opengameart.org/sites/default/files/desert-travel_0.ogg",
+    "file": "jolly_plateaus_easy.ogg",
+    "already_loops": true,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_plateaus_normal",
+    "title": "Sunny City",
+    "artist": "MintoDog",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/sunny-city",
+    "source": "https://opengameart.org/sites/default/files/sunny_city_bpm120_0.ogg",
+    "file": "jolly_plateaus_normal.ogg",
+    "already_loops": true,
+    "target_lufs": -16.0
+  },
+  {
+    "game_file": "bgm_plateaus_hard",
+    "title": "Joyful Jungle",
+    "artist": "MintoDog",
+    "license": "CC0 1.0",
+    "page": "https://opengameart.org/content/joyful-jungle",
+    "source": "https://opengameart.org/sites/default/files/joyful_jungle_bpm140_0.ogg",
+    "file": "jolly_plateaus_hard.ogg",
+    "already_loops": true,
+    "target_lufs": -16.0
+  }
+]
