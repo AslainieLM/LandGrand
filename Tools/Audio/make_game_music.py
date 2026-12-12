@@ -1,6 +1,7 @@
 """Makes the 14 energetic music loops for LandGrand from free CC0 tracks (D-081).
 
 Run from the Unity project folder:  python Tools/Audio/make_game_music.py
+To remake only some files, add their names:  python Tools/Audio/make_game_music.py bgm_mainmenu
 Needs ffmpeg on the PATH. No other packages are needed.
 
 The track list, artists, licences and links are in Tools/Audio/music_credits.json.
@@ -75,6 +76,15 @@ def make_loop(samples):
     return loop  # Ready to repeat
 
 
+def cut_loop(samples, seconds):
+    """Cuts a loop at an exact length and folds the notes that ring after the cut onto the start."""
+    cut = round(seconds * RATE) * 2  # Samples to keep
+    loop = samples[:cut]  # The repeating part
+    for i, value in enumerate(samples[cut:]):  # The ringing notes
+        loop[i] += value  # They sound over the start of the repeat
+    return loop  # Ready to repeat
+
+
 def smooth_join(loop):
     """Removes a click where the end meets the start, by easing the first 10 ms from the last sample."""
     frames = RATE // 100  # 10 ms
@@ -88,6 +98,7 @@ def main():
     """Makes every loop in the track list."""
     with open(CREDITS, encoding="utf-8") as file:  # Open the track list
         tracks = json.load(file)  # Read it
+    tracks = [t for t in tracks if len(sys.argv) < 2 or t["game_file"] in sys.argv[1:]]  # Only the named files, or all of them
     os.makedirs(SOURCES, exist_ok=True)  # Make sure the download folder is there
     for track in tracks:  # Each track
         source = os.path.join(SOURCES, track["file"])  # The downloaded file
@@ -97,6 +108,8 @@ def main():
                 file.write(reply.read())  # Save the track
         samples = array.array("f", ffmpeg(["-i", source, "-vn"] + RAW + ["-"])[0])  # Read the sound
         loop = samples if track["already_loops"] else make_loop(samples)  # Keep the length of ready-made loops
+        if "loop_seconds" in track:  # A ready-made loop with silence at its end
+            loop = cut_loop(samples, track["loop_seconds"])  # Cut it on the beat
         smooth_join(loop)  # No click on the repeat
         data = loop.tobytes()  # Plain samples for ffmpeg
         now = loudness(ffmpeg(RAW + ["-i", "-", "-af", "ebur128", "-f", "null", "-"], data)[1])  # Loudness before

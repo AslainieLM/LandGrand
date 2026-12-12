@@ -56,6 +56,7 @@ namespace LandGrand.Play // Level play scripts live here
         internal float CurrentPushX { get; set; } // River speed added only while grounded
         internal bool BatPushActive => batPushLeft > 0f; // The bat part flashes only during a push
         float batPushLeft; // Time left for the current bat push
+        float pushSpeed; // Pixels per second of the current push
         int batPushDirection; // The push heads away from the bat
         internal bool OnIce { get; set; } // The ice watcher checks the ground below the feet
         internal bool OnSand { get; set; } // The sand watcher says the feet stand on soft sand, so walking is slower
@@ -102,10 +103,13 @@ namespace LandGrand.Play // Level play scripts live here
             flipClock = -1f; // No somersault from the launch itself
         }
 
-        internal void PushFromBat(int direction) // Starts a gentle sideways push
+        internal void PushFromBat(int direction) => Push(direction, Bat.PushSpeed, Bat.PushSeconds); // Starts a gentle sideways push
+
+        internal void Push(int direction, float speed, float seconds) // Starts a sideways push from a bat or an animal
         { // Opens the push
-            batPushDirection = direction; // Saves the way away from the bat
-            batPushLeft = Bat.PushSeconds; // Starts the short push without a respawn
+            batPushDirection = direction; // Saves the way away from the bat or animal
+            pushSpeed = speed; // Saves how fast it pushes
+            batPushLeft = seconds; // Starts the short push without a respawn
         } // Ends the push
 
         void Update() // Runs every frame: reads the controls, moves and animates
@@ -147,7 +151,7 @@ namespace LandGrand.Play // Level play scripts live here
             if (grounded) velocity.x += CurrentPushX; // The river stops pushing as soon as the explorer jumps
             if (batStep > 0f) // A gentle bat took some or all of this frame
             { // Opens the push movement
-                float speed = Bat.PushSpeed * batPushDirection; // Matches the push distance and time
+                float speed = pushSpeed * batPushDirection; // Matches the push distance and time
                 MoveX(speed * batStep); // Moves the explorer without using the held arrow
                 batPushLeft -= batStep; // Spends time only when the motor moves
                 if (normalTime == 0f) velocity.x = speed; // Shows motion during the push

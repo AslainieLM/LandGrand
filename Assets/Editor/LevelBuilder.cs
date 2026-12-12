@@ -207,6 +207,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         BuildHardObjects(level, geometry, explorer, controller); // Builds rolling traps and slippery surfaces from the layout
         BuildSoftSand(layout, geometry, controller); // Adds the soft sand part, its step sound and puffs (Hills Easy 3)
         BuildBatsAndCurrents(layout, geometry, controller); // Adds bat and current parts when the trail has those objects
+        BuildAnimals(layout, geometry, controller); // Adds the animals when the trail has some (D-082)
         BuildResult(level, controller.result, root, font); // The Result Screen panel
         collector.pickups = spots.ToArray(); // The collectibles
         controller.chimes = Enumerable.Range(1, 3).Select(i => AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Audio/sfx_mineral_chime_{i}.wav")).ToArray(); // Chimes for items, stars and badges

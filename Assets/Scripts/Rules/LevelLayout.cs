@@ -72,10 +72,12 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         public IReadOnlyList<RollingLog> Logs { get; } // Logs that roll along the trail
         public IReadOnlyList<StrawPile> StrawPiles { get; } // Straw piles that launch the explorer
         public IReadOnlyList<Updraft> Updrafts { get; } // Cliff updrafts that lift the explorer (D-072)
+        public IReadOnlyList<Animal> Animals { get; } // Animals to dodge or calm (D-082)
         public string AmbienceOverride { get; } // Optional ambience file name without its extension
 
-        public LevelLayout(float width, LevelTheme theme, Boulder[] boulders, Ledge[] ledges, SteamVent[] vents = null, CrumbleLedge[] crumbleLedges = null, Rockfall[] rockfalls = null, MovingPlatform[] movingPlatforms = null, WindZone[] windZones = null, RollingBoulder[] rollingBoulders = null, IceZone[] iceZones = null, SandZone[] sandZones = null, SinkingFloat[] floats = null, Bat[] bats = null, CurrentZone[] currents = null, string ambienceOverride = null, ShallowPool[] pools = null, MudZone[] mudZones = null, RollingLog[] logs = null, StrawPile[] strawPiles = null, Updraft[] updrafts = null) // Makes a layout; the updrafts come last so old callers do not change
+        public LevelLayout(float width, LevelTheme theme, Boulder[] boulders, Ledge[] ledges, SteamVent[] vents = null, CrumbleLedge[] crumbleLedges = null, Rockfall[] rockfalls = null, MovingPlatform[] movingPlatforms = null, WindZone[] windZones = null, RollingBoulder[] rollingBoulders = null, IceZone[] iceZones = null, SandZone[] sandZones = null, SinkingFloat[] floats = null, Bat[] bats = null, CurrentZone[] currents = null, string ambienceOverride = null, ShallowPool[] pools = null, MudZone[] mudZones = null, RollingLog[] logs = null, StrawPile[] strawPiles = null, Updraft[] updrafts = null, Animal[] animals = null) // Makes a layout; the newest parts come last so old callers do not change
         {
+            Animals = (animals ?? new Animal[0]).ToArray(); // Copy the animals; most levels have none
             Updrafts = (updrafts ?? new Updraft[0]).ToArray(); // Copy the updrafts; most levels have none
             MudZones = (mudZones ?? new MudZone[0]).ToArray(); // Copy the mud stretches
             Logs = (logs ?? new RollingLog[0]).ToArray(); // Copy the logs

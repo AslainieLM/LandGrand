@@ -24,6 +24,7 @@ namespace LandGrand.Play // Level play scripts live here
 
         RollingBoulderWatcher rollingBoulders; // Optional part for boulder traps
         LogRoller logs; // Optional part for log traps
+        AnimalHerd animals; // Optional part for the animals (D-082)
         LevelController level; // The level these hazards belong to
         Vector2 lastGround; // Where the explorer last stood on safe ground
         int lastGroundFacing = 1; // Which way it was walking then
@@ -38,6 +39,7 @@ namespace LandGrand.Play // Level play scripts live here
             level = owner; // Remember the level
             rollingBoulders = GetComponent<RollingBoulderWatcher>(); // The level only has this part if boulders can roll
             logs = GetComponent<LogRoller>(); // Levels with logs share their live rolls
+            animals = GetComponent<AnimalHerd>(); // Levels with animals share their touches
             lastGround = level.explorer.RespawnPoint; // Until the explorer stands somewhere else, the start is the safe spot
         }
 
@@ -56,7 +58,7 @@ namespace LandGrand.Play // Level play scripts live here
                 level.Say("Checkpoint reached!"); // Announces each flag
                 level.PlaySfx(checkpointSound); // Plays the ding
             } // Ends the flag check
-            if (TouchesSpikes(p) || TouchesRock(p) || TouchesRollingTrap(p)) StartCoroutine(Respawn(false)); // A trap: on Easy a short way back, otherwise the last checkpoint
+            if (TouchesSpikes(p) || TouchesRock(p) || TouchesRollingTrap(p) || (animals != null && animals.TakeTrap())) StartCoroutine(Respawn(false)); // A trap: on Easy a short way back, otherwise the last checkpoint
             else if (p.y < pitDeathY) StartCoroutine(Respawn(true)); // The pit
         }
 

@@ -377,21 +377,22 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new Pickup(ItemCatalog.Feldspar, new Spot(3000f, 24f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Sandstone, new Spot(3684f, 72f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Clay, new Spot(5232f, 40f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Granite, new Spot(6500f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Granite, new Spot(6472f, 80f)), // On the high ledge; the third deer gives the bounce to reach it (D-082)
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f) }, // Two safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(900f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(2000f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3300f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(5200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6200f, 0f), 96f), new Hazard(HazardType.Spikes, new Spot(1700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4150f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5550f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6850f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(900f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(2000f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3300f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(5200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6200f, 0f), 96f), new Hazard(HazardType.Spikes, new Spot(1330f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3430f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4150f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5330f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5550f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6850f, 0f), 32f) }, // Pits and spikes
                 new Spot(7040f, 0f), // Goal
                 new[] { "Weathering breaks rock into small pieces.", "Feldspar can weather into soft clay.", "Pieces of rock and clay help make soil." }, // Exact draft review
                 new LevelLayout(7200f, LevelTheme.PineForest, // Checked trail width
                     new[] { B(420f, BoulderSize.Small), B(1480f, BoulderSize.Big), B(2650f, BoulderSize.Small), B(3950f, BoulderSize.Big), B(4450f, BoulderSize.Small), B(5850f, BoulderSize.Big), B(6650f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(700f, 40f, 64f), new Ledge(3580f, 40f, 64f), new Ledge(3660f, 72f, 48f) }, // Fixed ledges
+                    new[] { new Ledge(700f, 40f, 64f), new Ledge(3580f, 40f, 64f), new Ledge(3660f, 72f, 48f), new Ledge(6440f, 80f, 64f) }, // Fixed ledges
                     vents: new SteamVent[0], // Steam vents
                     crumbleLedges: new[] { new CrumbleLedge(1150f, 40f), new CrumbleLedge(1220f, 64f), new CrumbleLedge(2000f, 0f), new CrumbleLedge(2032f, 0f), new CrumbleLedge(2064f, 0f), new CrumbleLedge(6200f, 0f), new CrumbleLedge(6232f, 0f), new CrumbleLedge(6264f, 0f) }, // Breakable slabs
-                    rockfalls: new Rockfall[0], // Falling rocks
+                    rockfalls: new[] { new Rockfall(1790f, 0.5f), new Rockfall(3120f, 0f), new Rockfall(4250f, 2f), new Rockfall(4620f, 1f) }, // Falling rocks
                     movingPlatforms: new MovingPlatform[0], // Moving crossings
-                    windZones: new WindZone[0]), // Gust areas
+                    windZones: new WindZone[0], // Gust areas
+                    animals: new[] { Deer(540f, 650f), Deer(5400f, 5510f), Deer(6370f, 6580f) }), // Three gentle deer (D-082)
                 "Mount Pulag"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Normal, 2, // Mount Pinatubo
                 new Lesson("Erosion", new[] // Four draft lesson sentences
@@ -543,14 +544,17 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1500f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(3000f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(4200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(8200f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8400f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1500f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(3000f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(4200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(8200f, 0f), 96f), new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3140f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8400f, 0f), 32f) }, // Pits and spikes
                 new Spot(9440f, 0f), // Goal
                 new[] { "Active volcanoes can erupt again.", "Experts at PHIVOLCS watch them and warn people.", "Follow the alert levels and stay safe." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.LavaSlope, // Checked trail width
                     new[] { B(400f, BoulderSize.Small), B(1650f, BoulderSize.Big), B(2150f, BoulderSize.Small), B(3250f, BoulderSize.Big), B(5800f, BoulderSize.Small), B(6800f, BoulderSize.Big), B(7350f, BoulderSize.Small), B(7950f, BoulderSize.Big), B(9200f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(1000f, 40f, 64f), new Ledge(3700f, 48f, 64f), new Ledge(6300f, 40f, 64f), new Ledge(6380f, 72f, 48f), new Ledge(8700f, 48f, 64f) }, // Fixed ledges
-                    rockfalls: new[] { new Rockfall(2600f, 0f), new Rockfall(4500f, 1f), new Rockfall(8600f, 0.5f) }, // Falling rocks
-                    rollingBoulders: new[] { new RollingBoulder(900f, 700f, 0f), new RollingBoulder(2000f, 1800f, 1f), new RollingBoulder(3600f, 3380f, 0f), new RollingBoulder(5200f, 4980f, 2f), new RollingBoulder(6200f, 5980f, 0.5f), new RollingBoulder(7800f, 7580f, 1.5f), new RollingBoulder(9000f, 8780f, 0f) }), // Rolling boulders
+                    new[] { new Ledge(1000f, 40f, 64f), new Ledge(3700f, 48f, 64f), new Ledge(6300f, 40f, 64f), new Ledge(6380f, 72f, 48f), new Ledge(8700f, 48f, 64f), new Ledge(3900f, 100f, 96f), new Ledge(4040f, 100f, 96f), new Ledge(4180f, 100f, 96f) }, // Fixed ledges
+                    vents: new[] { new SteamVent(3840f) }, // Lifts the explorer to the high route (D-082)
+                    crumbleLedges: new[] { new CrumbleLedge(8200f, 0f), new CrumbleLedge(8232f, 0f), new CrumbleLedge(8264f, 0f) }, // Crumbling bridge under the second kite (D-082)
+                    rockfalls: new[] { new Rockfall(1380f, 1.5f), new Rockfall(2600f, 0f), new Rockfall(4500f, 1f), new Rockfall(6940f, 0.5f), new Rockfall(8500f, 2f), new Rockfall(8600f, 0.5f) }, // Falling rocks
+                    rollingBoulders: new[] { new RollingBoulder(900f, 700f, 0f), new RollingBoulder(2000f, 1800f, 1f), new RollingBoulder(3600f, 3380f, 0f), new RollingBoulder(5200f, 4980f, 2f), new RollingBoulder(6200f, 5980f, 0.5f), new RollingBoulder(7800f, 7580f, 1.5f), new RollingBoulder(9000f, 8780f, 0f) }, // Rolling boulders
+                    animals: new[] { Pig(470f, 650f), Pig(4295f, 4455f), Kite(5560f, 5700f, 0f), Kite(8180f, 8320f, 1f), Pig(9050f, 9180f) }), // Dangerous wild pigs and gentle kites (D-082)
                 "Mount Mayon"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 2, // Sierra Madre
                 new Lesson("Mountain Ranges", new[] // Four draft lesson sentences
@@ -3178,6 +3182,9 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
 
         static Boulder B(float x, BoulderSize size) => new Boulder(x, size); // Short way to write a boulder
         static Ledge L(float x, float top, float width) => new Ledge(x, top, width); // Short way to write a ledge
+        static Animal Deer(float x0, float x1) => new Animal(AnimalKind.Deer, AnimalMove.Walker, x0, x1); // A gentle walking deer (D-082)
+        static Animal Pig(float x0, float x1) => new Animal(AnimalKind.WildPig, AnimalMove.Charger, x0, x1, true); // A dangerous charging wild pig
+        static Animal Kite(float x0, float x1, float phase) => new Animal(AnimalKind.Kite, AnimalMove.Swooper, x0, x1, false, phase); // A gentle diving kite
 
         /// <summary>Every level with data, in play order.</summary>
         public static IReadOnlyList<LevelData> All => Levels; // The builder makes one scene for each

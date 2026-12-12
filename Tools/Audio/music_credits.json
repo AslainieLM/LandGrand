@@ -12,13 +12,14 @@
   },
   {
     "game_file": "bgm_mainmenu",
-    "title": "Banana Track",
-    "artist": "skrjablin",
+    "title": "Menu Music",
+    "artist": "wipics",
     "license": "CC0 1.0",
-    "page": "https://opengameart.org/content/banana-track",
-    "source": "https://opengameart.org/sites/default/files/banana_track.ogg",
-    "file": "jolly_mainmenu.ogg",
+    "page": "https://opengameart.org/content/menu-music-1",
+    "source": "https://opengameart.org/sites/default/files/menu_2.ogg",
+    "file": "menu_sledding.ogg",
     "already_loops": true,
+    "loop_seconds": 66.2069,
     "target_lufs": -13.5
   },
   {
