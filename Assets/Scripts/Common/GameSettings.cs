@@ -29,6 +29,12 @@ namespace LandGrand
             set { sfx = Mathf.Clamp01(value); PlayerPrefs.SetFloat(SfxKey, sfx.Value); } // Keep it between 0 and 1 and remember it; Save() writes it to the device
         }
 
+        /// <summary>How loud gameplay effects are compared with menu sounds: half, so the level music is heard (D-085).</summary>
+        public const float GameplaySfxMix = 0.5f; // Lowered at the user's request; menu clicks and chimes keep full loudness
+
+        /// <summary>The sound-effects volume for effects inside a level: the player's setting times the gameplay mix (D-085).</summary>
+        public static float GameplaySfxVolume => SfxVolume * GameplaySfxMix; // Used by every level effect
+
         public static bool CompletionSeen => PlayerPrefs.GetInt(CompletionSeenKey) != 0; // Reads whether this device opened the ending
 
         public static void MarkCompletionSeen() // Saves the one-time ending flag

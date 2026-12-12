@@ -118,8 +118,8 @@ internal static class PixelSceneKit // Helpers for the scene builders
         string ambience = LandGrand.Rules.LandformAudio.AmbienceFor(level) + ".ogg"; // Uses the level override or the landform's sound
         music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + tune); // The level's tune
         music.ambience = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + ambience); // Landform and difficulty choose the sound
-        music.musicVolume = 0.36f; // Still quieter than the menu: the level tunes are saved softer (-16 LUFS), so the breeze and the chimes come through
-        music.ambienceVolume = 0.30f; // Same as the menu ambience
+        music.musicVolume = 0.6f; // Raised from 0.36 (D-085), then to 0.6 (D-086) so the tune is clearly louder than the wind or stream; the level tunes are saved softer (-16 LUFS), and effects play at half loudness, so the chimes still come through
+        music.ambienceVolume = 0.12f; // Lowered from the menu's 0.30 (D-086): the user found the wind and water too loud over the music in every level
         if (music.music == null) Debug.LogError($"Missing {AudioFolder}{tune}. Run: python Tools/Audio/{LandGrand.Rules.LandformAudio.MusicScript}"); // Say what to do, using the script named in the audio table
         if (music.ambience == null) // An ambience file has not been made or imported
         { // Opens the missing-file message

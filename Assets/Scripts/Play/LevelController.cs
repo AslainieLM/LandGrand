@@ -167,7 +167,7 @@ namespace LandGrand.Play // Level play scripts live here
         {
             if (run.Outcome == RunOutcome.TimeUp || run.Outcome == RunOutcome.Cleared) { Leave(levelSelectionScene); return; } // Time up or after the goal: back to the level trail (D-064)
             if (run.PendingFind != null || hazards.Respawning) return; // The pop-up blocks all other input until OK
-            if (run.IsMenuOpen) menus.ClosePause(); // Back again closes the pause menu
+            if (run.IsMenuOpen) menus.Back(); // Back again closes Settings, then the pause menu
             else menus.OpenPause(); // Android Back opens the pause menu during play
         }
 
@@ -176,12 +176,12 @@ namespace LandGrand.Play // Level play scripts live here
 
         internal void PlaySfx(AudioClip clip, float volume = 1f) // Plays a sound effect at the player sound-effects volume, scaled by an optional part volume
         {
-            if (clip != null) sounds.PlayOneShot(clip, volume * GameSettings.SfxVolume); // Quiet or silent when the player lowered the slider; volume 1 keeps the old loudness
+            if (clip != null) sounds.PlayOneShot(clip, volume * GameSettings.GameplaySfxVolume); // Quiet or silent when the player lowered the slider; gameplay effects play at half the menu loudness so the music is heard (D-085)
         }
 
         internal void PlaySfx(AudioSource loop, float volume = 1f) // Plays a nearby effect loop at the player's volume, scaled by an optional part volume
         { // Opens the loop check
-            loop.volume = volume * GameSettings.SfxVolume; // Uses the same setting as one-shot effects; volume 1 keeps the old loudness
+            loop.volume = volume * GameSettings.GameplaySfxVolume; // Uses the same setting as one-shot effects, at the gameplay mix (D-085)
             loop.UnPause(); // Continues when play resumes
             if (!loop.isPlaying) loop.Play(); // Starts the loop once
         } // Ends the loop check

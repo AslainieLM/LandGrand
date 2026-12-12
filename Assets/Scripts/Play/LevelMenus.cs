@@ -17,8 +17,15 @@ namespace LandGrand.Play // Level play scripts live here
         public GameObject timeUpPanel; // Time's up panel with its dark backdrop
         public Button timeUpRetryButton; // Time's up: start again from the Lesson Screen
         public Button timeUpLevelsButton; // Time's up: leave to the level selection (D-064)
+        public Button pauseSettingsButton; // Pause menu: opens the volume sliders (D-085); empty in scenes built before it
+        public GameObject pauseBox; // The pause menu's cream panel with its icons, hidden while Settings is open
+        public GameObject settingsPanel; // The Main Menu's Settings panel, inside the pause backdrop
+        public Button settingsBackButton; // Settings: closes it without saving
 
         LevelController level; // The level these menus belong to
+
+        bool HasSettings => pauseSettingsButton != null && pauseBox != null && settingsPanel != null && settingsBackButton != null; // False for a scene built before D-085
+        bool SettingsOpen => HasSettings && settingsPanel.activeSelf; // The sliders are showing
 
         internal bool IsBuilt => pauseButton != null && pausePanel != null && timeUpPanel != null && pauseLevelsButton != null && timeUpLevelsButton != null; // False for a scene built before this part existed, or before the Levels button (D-064)
 
@@ -33,6 +40,31 @@ namespace LandGrand.Play // Level play scripts live here
             pauseLevelsButton.onClick.AddListener(() => level.GoTo(level.levelSelectionScene)); // Back to the level selection, to pick another level
             timeUpRetryButton.onClick.AddListener(() => level.GoTo(level.lessonScene)); // Retry starts again from the Lesson Screen
             timeUpLevelsButton.onClick.AddListener(() => level.GoTo(level.levelSelectionScene)); // Back to the level selection, to pick another level
+            if (!HasSettings) return; // An older scene has no Settings in its pause menu
+            settingsPanel.SetActive(false); // Settings starts hidden
+            pauseSettingsButton.onClick.AddListener(OpenSettings); // The gear opens Settings
+            settingsBackButton.onClick.AddListener(CloseSettings); // Back closes it; SettingsPanel puts the old volumes back
+            settingsPanel.GetComponent<LandGrand.MainMenu.SettingsPanel>().Saved += CloseSettings; // Save keeps the volumes and closes it
+        }
+
+        internal void OpenSettings() // Shows the volume sliders in place of the pause icons
+        {
+            pauseBox.SetActive(false); // Hide the pause icons
+            settingsPanel.SetActive(true); // Show the sliders; the panel reads the saved volumes when it opens
+            if (level.music != null) level.music.DuckTo(1f); // Full music loudness, so the player hears the real level of the music slider
+        }
+
+        internal void CloseSettings() // Back to the pause icons
+        {
+            settingsPanel.SetActive(false); // Hide the sliders
+            pauseBox.SetActive(true); // Show the pause icons again
+            if (level.music != null) level.music.DuckTo(0.3f); // Quiet again while paused
+        }
+
+        internal void Back() // Android Back or Escape while a menu is open: Settings first, then the pause menu
+        {
+            if (SettingsOpen) CloseSettings(); // Closes Settings without saving
+            else ClosePause(); // Closes the pause menu
         }
 
         internal void OpenPause() // Opens the pause menu
@@ -45,6 +77,7 @@ namespace LandGrand.Play // Level play scripts live here
 
         internal void ClosePause() // Closes the pause menu
         {
+            if (SettingsOpen) CloseSettings(); // Never leaves Settings open behind the game
             level.Run.Resume(); // The game clock runs again
             if (level.music != null) level.music.DuckTo(1f); // Back to normal loudness
             pausePanel.SetActive(false); // Hide the menu
@@ -56,6 +89,7 @@ namespace LandGrand.Play // Level play scripts live here
         internal void ShowTimeUp() // Time ran out: close the pause menu and offer Retry or Back to Main Menu
         {
             HidePauseButton(); // No pause button now
+            if (SettingsOpen) CloseSettings(); // Settings closes without saving, so the pause menu opens clean next time
             pausePanel.SetActive(false); // The pause menu cannot stay open
             if (level.music != null) level.music.DuckTo(0.3f); // Quiet music under the Time's up panel
             timeUpPanel.SetActive(true); // Show the Time's up panel

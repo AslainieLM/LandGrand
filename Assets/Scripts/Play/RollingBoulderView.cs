@@ -59,13 +59,13 @@ namespace LandGrand.Play // Holds the level object views
             if (warningNow && heardCycle != cycle && Mathf.Abs(explorerX - rule.Spawn) <= 300f) // A nearby warning still sounding
             { // Starts the rumble
                 heardCycle = cycle; // Remembers this warning
-                rumblePlayer.volume = GameSettings.SfxVolume; // Uses the player's effect volume
+                rumblePlayer.volume = GameSettings.GameplaySfxVolume; // Uses the player's effect volume at the gameplay mix (D-085)
                 rumblePlayer.Play(); // Plays the warning once
             } // Ends the rumble
             if (float.IsNaN(x) || Mathf.Abs(explorerX - x) > 260f) rollSound.Stop(); // Silent when the rock is gone or too far away
             else // The explorer can hear an active roll
             { // Starts the audible roll
-                rollSound.volume = GameSettings.SfxVolume; // Follows the player's sound volume
+                rollSound.volume = GameSettings.GameplaySfxVolume; // Follows the player's sound volume at the gameplay mix (D-085)
                 rollSound.UnPause(); // Continues the loop after a pause
                 if (!rollSound.isPlaying) rollSound.Play(); // Starts a loop when first heard
             } // Ends the audible roll

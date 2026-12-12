@@ -161,19 +161,7 @@ public static class MainMenuBuilder
         dim.gameObject.AddComponent<Image>().color = new Color32(31, 26, 36, 140); // See-through dark outline colour
 
         // Settings panel: music and sound-effects volume. The name is changed in the Profile (D-052).
-        var setC = new Vector2(240f, 164f); // Middle of the Settings panel
-        var setPanel = Panel("Settings panel", root, setC, new Vector2(330f, 188f)); // Panel background
-        Picture("Heading", setPanel, S("Text/heading_settings"), new Vector2(240f, 88f), setC); // "SETTINGS"
-        Picture("Music label", setPanel, S("Text/label_music"), new Vector2(240f, 116f), setC); // "MUSIC"
-        var musicSlider = MakeSlider("Music slider", setPanel, new Vector2(240f, 132f), setC); // Music volume slider
-        Picture("Sound label", setPanel, S("Text/label_sfx"), new Vector2(240f, 158f), setC); // "SOUND EFFECTS"
-        var sfxSlider = MakeSlider("Sound slider", setPanel, new Vector2(240f, 174f), setC); // Sound-effects volume slider
-        var setBack = MakeButton("Back", setPanel, "back_icon", new Vector2(97f, 88f), setC); // Back arrow icon, top-left corner: closes Settings without saving
-        var setSave = MakeButton("Save", setPanel, "save", new Vector2(369f, 240f), setC); // Save button, bottom-right corner: keeps the changes and closes Settings
-        var settingsPanel = setPanel.gameObject.AddComponent<SettingsPanel>(); // Connects the sliders to the saved volumes
-        settingsPanel.musicSlider = musicSlider; // Music slider
-        settingsPanel.sfxSlider = sfxSlider; // Sound slider
-        settingsPanel.saveButton = setSave; // Save button
+        var setPanel = BuildSettingsPanel(root, 164f, out var setBack); // The same panel the level pause menu opens (D-085)
 
         // Name panel: what Play shows the first time, before the Landform Map.
         var nameC = new Vector2(240f, 140f); // Middle of the name panel
@@ -386,6 +374,29 @@ public static class MainMenuBuilder
         button.spriteState = new SpriteState { pressedSprite = S("Buttons/btn_" + spriteName + "_pressed") }; // Pushed-in picture
         button.navigation = new Navigation { mode = Navigation.Mode.None }; // No arrow-key moving between buttons
         return button;
+    }
+
+    /// <summary>
+    /// The Settings panel (music and sound-effects volume, Back and Save), used by the Main Menu and the level pause menu (D-085).
+    /// centerY is the panel's middle on the screen; the Main Menu uses 164, the pause menu 135. The panel starts shown; the caller hides it.
+    /// </summary>
+    internal static RectTransform BuildSettingsPanel(Transform parent, float centerY, out Button back) // Makes the Settings panel
+    {
+        float dy = centerY - 164f; // Moves every part with the panel; the numbers below are the Main Menu's
+        var setC = new Vector2(240f, centerY); // Middle of the Settings panel
+        var setPanel = Panel("Settings panel", parent, setC, new Vector2(330f, 188f)); // Panel background
+        Picture("Heading", setPanel, S("Text/heading_settings"), new Vector2(240f, 88f + dy), setC); // "SETTINGS"
+        Picture("Music label", setPanel, S("Text/label_music"), new Vector2(240f, 116f + dy), setC); // "MUSIC"
+        var musicSlider = MakeSlider("Music slider", setPanel, new Vector2(240f, 132f + dy), setC); // Music volume slider
+        Picture("Sound label", setPanel, S("Text/label_sfx"), new Vector2(240f, 158f + dy), setC); // "SOUND EFFECTS"
+        var sfxSlider = MakeSlider("Sound slider", setPanel, new Vector2(240f, 174f + dy), setC); // Sound-effects volume slider
+        back = MakeButton("Back", setPanel, "back_icon", new Vector2(97f, 88f + dy), setC); // Back arrow icon, top-left corner: closes Settings without saving
+        var setSave = MakeButton("Save", setPanel, "save", new Vector2(369f, 240f + dy), setC); // Save button, bottom-right corner: keeps the changes and closes Settings
+        var settingsPanel = setPanel.gameObject.AddComponent<SettingsPanel>(); // Connects the sliders to the saved volumes
+        settingsPanel.musicSlider = musicSlider; // Music slider
+        settingsPanel.sfxSlider = sfxSlider; // Sound slider
+        settingsPanel.saveButton = setSave; // Save button
+        return setPanel; // The caller shows and hides it
     }
 
     /// <summary>A 34x30 icon button in the top-right row with its name under it in the reading font (D-054). The name is a child, so it moves with the button.</summary>

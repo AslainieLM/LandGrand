@@ -389,20 +389,27 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
 
         // Pause and Time's up use icon buttons with a small name under each, like the Main Menu's Settings, Tutorial and Exit (D-057).
         // Panel y 80 to 190: heading at 100, icons at 136 (y 121 to 151), names at 164.
-        menus.pausePanel = MenuPanel("Pause Menu", root, font, "Paused", 110f, out var pauseBox); // Dark backdrop and panel, 240 wide
-        menus.resumeButton = LabelledIcon("Resume", pauseBox, "btn_resume_icon", 172f); // Green play icon: back to the game
-        menus.pauseRetryButton = LabelledIcon("Retry", pauseBox, "btn_retry_icon", 240f); // Circle arrow: start again from the lesson
-        menus.pauseLevelsButton = LabelledIcon("Levels", pauseBox, "btn_levels_icon", 308f); // Grid of squares: leave to the level selection (D-064)
+        // The pause panel is 300 wide for four icons 70 apart (D-085): Resume, Retry, Levels and Settings.
+        menus.pausePanel = MenuPanel("Pause Menu", root, font, "Paused", 110f, out var pauseBox, 300f); // Dark backdrop and panel, 300 wide
+        menus.resumeButton = LabelledIcon("Resume", pauseBox, "btn_resume_icon", 135f); // Green play icon: back to the game
+        menus.pauseRetryButton = LabelledIcon("Retry", pauseBox, "btn_retry_icon", 205f); // Circle arrow: start again from the lesson
+        menus.pauseLevelsButton = LabelledIcon("Levels", pauseBox, "btn_levels_icon", 275f); // Grid of squares: leave to the level selection (D-064)
+        menus.pauseSettingsButton = LabelledIcon("Settings", pauseBox, "settings_icon", 345f, true); // The Main Menu's gear: opens the volume sliders (D-085)
+        menus.pauseBox = pauseBox.gameObject; // Hidden while Settings is open
+        var settings = M.BuildSettingsPanel(menus.pausePanel.transform, K.CanvasCenter.y, out var settingsBack); // The Main Menu's Settings panel, in the pause backdrop so the controls stay blocked
+        menus.settingsPanel = settings.gameObject; // Shown by the gear
+        menus.settingsBackButton = settingsBack; // Closes Settings without saving
+        settings.gameObject.SetActive(false); // Hidden until the gear is tapped
 
         menus.timeUpPanel = MenuPanel("Time Up", root, font, "Time" + (char)39 + "s up!", 110f, out var timeUpBox); // Dark backdrop and panel, same size
         menus.timeUpRetryButton = LabelledIcon("Retry", timeUpBox, "btn_retry_icon", 204f); // Circle arrow: start again from the lesson
         menus.timeUpLevelsButton = LabelledIcon("Levels", timeUpBox, "btn_levels_icon", 276f); // Grid of squares: leave to the level selection (D-064)
     }
 
-    static Button LabelledIcon(string name, Transform panel, string spriteName, float x) // A 34x30 icon button with its name under it in the reading font (D-051, D-057)
+    static Button LabelledIcon(string name, Transform panel, string spriteName, float x, bool mainMenuSprite = false) // A 34x30 icon button with its name under it in the reading font (D-051, D-057); mainMenuSprite takes the picture from the Main Menu art (D-085)
     {
         var at = new Vector2(x, 136f); // Middle of the icon on the screen
-        var button = SpriteButton(name, panel, spriteName, at, K.CanvasCenter); // The icon; its picture swaps to the pressed one
+        var button = mainMenuSprite ? M.MakeButton(name, panel, spriteName, at, K.CanvasCenter) : SpriteButton(name, panel, spriteName, at, K.CanvasCenter); // The icon; its picture swaps to the pressed one
         var label = M.ReadingLabel("Label", button.transform, name, new Vector2(x, 164f), at, new Vector2(80f, 22f), K.Ink, TMPro.TextAlignmentOptions.Midline); // Its name, 4 pixels under the icon; 80 wide for the longest name
         label.textWrappingMode = TMPro.TextWrappingModes.NoWrap; // One line
         label.raycastTarget = false; // Taps on the name do not block anything
@@ -434,7 +441,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         holder.SetAsFirstSibling(); // Draw the bar behind the pop-up and the result panel
     }
 
-    static GameObject MenuPanel(string name, Transform root, TMPro.TMP_FontAsset font, string heading, float height, out RectTransform panel) // A dark full-screen backdrop with a cream panel and a heading
+    static GameObject MenuPanel(string name, Transform root, TMPro.TMP_FontAsset font, string heading, float height, out RectTransform panel, float width = 240f) // A dark full-screen backdrop with a cream panel and a heading; the pause menu is 300 wide (D-085)
     {
         var c = K.CanvasCenter; // Middle of the screen
         var holder = M.Rect(name, root, c, c); // Holder of the whole menu, hidden at the start
@@ -442,7 +449,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         var dim = holder.gameObject.AddComponent<Image>(); // Dark backdrop
         dim.color = new Color(0f, 0f, 0f, 0.55f); // See-through black
         dim.raycastTarget = true; // Blocks taps on the controls behind the menu
-        panel = M.Panel("Panel", holder, c, new Vector2(240f, height)); // Cream panel, x 120 to 360: room for three icons 72 pixels apart with their names
+        panel = M.Panel("Panel", holder, c, new Vector2(width, height)); // Cream panel, x 120 to 360 at the default width: room for three icons 72 pixels apart with their names
         M.Label("Heading", panel, font, heading, new Vector2(240f, c.y - height / 2f + 20f), c, new Vector2(200f, 16f), Clay, TMPro.TextAlignmentOptions.Midline); // Title near the top of the panel
         return holder.gameObject; // The controller shows and hides it
     }
