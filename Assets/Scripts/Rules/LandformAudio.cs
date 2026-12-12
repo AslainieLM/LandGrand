@@ -3,17 +3,37 @@ using System.Collections.Generic; // Gives Dictionary for the audio tables
 namespace LandGrand.Rules // Plain C# rules with no Unity types
 { // Opens the block
     /// <summary>
-    /// Which music and ambience files each landform uses (D-066), and which script makes each file. File names have no extension.
+    /// Which music and ambience files each landform and difficulty uses (D-066, D-079), and which script makes each file. File names have no extension.
     /// Every landform has its own row; Plateaus was added last (D-072).
     /// </summary>
     public static class LandformAudio // The audio table for levels
     { // Opens the block
-        static readonly Dictionary<Episode, string> Music = new Dictionary<Episode, string> // One level tune per landform
+        static readonly Dictionary<Episode, Dictionary<Difficulty, string>> Music = new Dictionary<Episode, Dictionary<Difficulty, string>> // One tune per landform and difficulty (D-079)
         { // Opens the block
-            { Episode.Mountains, "bgm_mountains" }, // The Mountains tune
-            { Episode.Hills, "bgm_hills" }, // The Hills tune
-            { Episode.Plains, "bgm_plains" }, // The Plains tune
-            { Episode.Plateaus, "bgm_plateaus" }, // The Plateaus tune (D-072)
+            { Episode.Mountains, new Dictionary<Difficulty, string> // Mountains tunes
+                { // Opens the block
+                    { Difficulty.Easy, "bgm_mountains_easy" }, // "Fun in the wood" by Nia Mi
+                    { Difficulty.Normal, "bgm_mountains_normal" }, // "To The Wind" by Bobjt
+                    { Difficulty.Hard, "bgm_mountains_hard" }, // "Pirate Adventure" by Eldritch Grim
+                } }, // Ends Mountains tunes
+            { Episode.Hills, new Dictionary<Difficulty, string> // Hills tunes
+                { // Opens the block
+                    { Difficulty.Easy, "bgm_hills_easy" }, // "Fun Background" by Nia Mi
+                    { Difficulty.Normal, "bgm_hills_normal" }, // "Loop Town" by Fupi
+                    { Difficulty.Hard, "bgm_hills_hard" }, // "Bamboo Blitz" by Tsorthan Grove
+                } }, // Ends Hills tunes
+            { Episode.Plains, new Dictionary<Difficulty, string> // Plains tunes
+                { // Opens the block
+                    { Difficulty.Easy, "bgm_plains_easy" }, // "Recorder Jam" by Of Far Different Nature
+                    { Difficulty.Normal, "bgm_plains_normal" }, // "Gone Fishin'" by memoraphile (You're Perfect Studio)
+                    { Difficulty.Hard, "bgm_plains_hard" }, // "Medieval: Market Day" by RandomMind
+                } }, // Ends Plains tunes
+            { Episode.Plateaus, new Dictionary<Difficulty, string> // Plateaus tunes
+                { // Opens the block
+                    { Difficulty.Easy, "bgm_plateaus_easy" }, // "Desert Travel (Loop)" by DJ CrisP
+                    { Difficulty.Normal, "bgm_plateaus_normal" }, // "Sunny City" by MintoDog
+                    { Difficulty.Hard, "bgm_plateaus_hard" }, // "Joyful Jungle" by MintoDog
+                } }, // Ends Plateaus tunes
         }; // Ends the music table
 
         static readonly Dictionary<Episode, Dictionary<Difficulty, string>> Ambience = new Dictionary<Episode, Dictionary<Difficulty, string>> // One ambience set per landform, by difficulty
@@ -44,13 +64,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 } }, // Ends Plateaus ambience
         }; // Ends the ambience table
 
-        static readonly Dictionary<Episode, string> MusicScripts = new Dictionary<Episode, string> // The script that makes each tune
-        { // Opens the block
-            { Episode.Mountains, "make_mountains_audio.py" }, // Mountains tune
-            { Episode.Hills, "make_hills_audio.py" }, // All Hills sounds come from one script (D-066)
-            { Episode.Plains, "make_plains_audio.py" }, // Makes the Plains tune
-            { Episode.Plateaus, "make_plateaus_audio.py" }, // Makes the Plateaus tune (D-072)
-        }; // Ends the music script table
+        public const string MusicScript = "make_game_music.py"; // The script that makes every tune (D-079)
 
         static readonly Dictionary<string, string> AmbienceScripts = new Dictionary<string, string> // The generator for each ambience file
         { // Opens the table
@@ -72,16 +86,13 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
             { "amb_highwind_hard", "make_plateaus_audio.py" }, // Makes the Plateaus Hard loop (D-072)
         }; // Ends the ambience script table
 
-        /// <summary>The level tune for this landform's levels.</summary>
-        public static string MusicFor(Episode episode) => Music.TryGetValue(episode, out var file) ? file : Music[Episode.Mountains]; // Landforms without a tune use the Mountains tune
+        /// <summary>The level tune for this landform and difficulty (D-079).</summary>
+        public static string MusicFor(Episode episode, Difficulty difficulty) => (Music.TryGetValue(episode, out var files) ? files : Music[Episode.Mountains])[difficulty]; // Landforms without their own tunes use the Mountains tunes
 
         /// <summary>The level ambience for this landform and difficulty.</summary>
         public static string AmbienceFor(Episode episode, Difficulty difficulty) => (Ambience.TryGetValue(episode, out var files) ? files : Ambience[Episode.Mountains])[difficulty]; // Landforms without their own sounds use the Mountains sounds
 
         public static string AmbienceFor(LevelData level) => level.Layout.AmbienceOverride ?? AmbienceFor(level.Episode, level.Difficulty); // Uses the level's own sound if it has one
-
-        /// <summary>The script that makes this landform's tune, for the missing-file message.</summary>
-        public static string MusicScriptFor(Episode episode) => MusicScripts.TryGetValue(episode, out var script) ? script : MusicScripts[Episode.Mountains]; // Landforms without a script use the Mountains script
 
         /// <summary>The script that makes this landform's ambience for this difficulty, for the missing-file message.</summary>
         public static string AmbienceScriptFor(Episode episode, Difficulty difficulty) => AmbienceScripts[AmbienceFor(episode, difficulty)]; // Finds the script for the chosen table entry

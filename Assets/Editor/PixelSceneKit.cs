@@ -56,6 +56,13 @@ internal static class PixelSceneKit // Helpers for the scene builders
         "ulexite", "lesson_table_mountain", "lesson_monument_valley", "lesson_grand_canyon", "lesson_roraima", "lesson_uyuni", // New item and lesson cards
     }; // Ends the picture names
 
+    internal const string PlateausHardArtScript = "Tools/Art/make_plateaus_hard_art.py"; // Makes the Plateaus Hard, ending and champion art (D-074)
+    static readonly HashSet<string> PlateausHardLessonAndItemPictures = new HashSet<string> // Shared Plateaus Hard lesson and item cards
+    { // Opens the picture list
+        "lesson_deccan", "lesson_ethiopia", "lesson_tassili", "lesson_mesa_verde", "lesson_antarctic", "lesson_loess", "lesson_tibet", // The seven lesson pictures
+        "coal", "meteorite", "opal", // The three new item pictures
+    }; // Ends the picture list
+
     internal const string PlateausEasyArtScript = "Tools/Art/make_plateaus_easy_art.py"; // Makes the Plateaus Easy pictures (D-072)
     static readonly HashSet<string> PlateausEasyLessonAndItemPictures = new HashSet<string> // Shared Plateaus Easy pictures
     { // Opens the picture list
@@ -85,6 +92,7 @@ internal static class PixelSceneKit // Helpers for the scene builders
         ppc.refResolutionY = 270; // Screen is 270 pixels tall
         ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture; // Draw small, then scale up evenly
         ppc.cropFrame = PixelPerfectCamera.CropFrame.None; // Fill the whole phone screen
+        camGo.AddComponent<ScreenFit>(); // Fills any phone or tablet
         camGo.AddComponent<AudioListener>(); // Lets the player hear sounds
         return ppc; // The canvas needs it to follow the zoom
     }
@@ -102,17 +110,17 @@ internal static class PixelSceneKit // Helpers for the scene builders
         return music; // The controller fades it out when leaving
     }
 
-    /// <summary>Music for the level scenes: the landform's own tune, quieter than the menu, and its wind or stream for the difficulty (D-042, D-062, D-066).</summary>
+    /// <summary>Music for the level scenes: the tune and the wind or stream for this landform and difficulty, quieter than the menu (D-042, D-062, D-066, D-079).</summary>
     internal static StartScreenMusic LevelMusic(LandGrand.Rules.LevelData level) // Music for the level scene
     {
         var music = new GameObject("Music").AddComponent<StartScreenMusic>(); // Music player
-        string tune = LandGrand.Rules.LandformAudio.MusicFor(level.Episode) + ".ogg"; // The tune file for this landform
+        string tune = LandGrand.Rules.LandformAudio.MusicFor(level.Episode, level.Difficulty) + ".ogg"; // The tune file for this landform and difficulty
         string ambience = LandGrand.Rules.LandformAudio.AmbienceFor(level) + ".ogg"; // Uses the level override or the landform's sound
-        music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + tune); // The landform's tune
+        music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + tune); // The level's tune
         music.ambience = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + ambience); // Landform and difficulty choose the sound
-        music.musicVolume = 0.28f; // Quieter than the menu (0.40), so the breeze and the chimes come through
+        music.musicVolume = 0.36f; // Still quieter than the menu: the level tunes are saved softer (-16 LUFS), so the breeze and the chimes come through
         music.ambienceVolume = 0.30f; // Same as the menu ambience
-        if (music.music == null) Debug.LogError($"Missing {AudioFolder}{tune}. Run: python Tools/Audio/{LandGrand.Rules.LandformAudio.MusicScriptFor(level.Episode)}"); // Say what to do, using the script named in the audio table
+        if (music.music == null) Debug.LogError($"Missing {AudioFolder}{tune}. Run: python Tools/Audio/{LandGrand.Rules.LandformAudio.MusicScript}"); // Say what to do, using the script named in the audio table
         if (music.ambience == null) // An ambience file has not been made or imported
         { // Opens the missing-file message
             string script = LandGrand.Rules.LandformAudio.AmbienceScriptFor(level); // Finds the generator for this chosen sound
@@ -147,10 +155,28 @@ internal static class PixelSceneKit // Helpers for the scene builders
         return canvasGo.transform; // Parent for the screen's UI
     }
 
+    /// <summary>A holder whose parts move to an edge of the phone (x: -1 left, 1 right; y: -1 bottom, 1 top). Place its parts with CanvasCenter as usual.</summary>
+    internal static RectTransform Dock(string name, Transform parent, int x, int y) // Makes an edge holder
+    {
+        var holder = M.Rect(name, parent, CanvasCenter, CanvasCenter); // Starts in the middle of the layout
+        var dock = holder.gameObject.AddComponent<EdgeDock>(); // Moves it on the phone
+        dock.sideX = x; // Left, middle or right
+        dock.sideY = y; // Bottom, middle or top
+        return holder; // Parent for the parts
+    }
+
+    /// <summary>Stretches a backdrop over the whole phone.</summary>
+    internal static void CoverScreen(RectTransform rt) // Fills the canvas
+    {
+        rt.anchorMin = Vector2.zero; // From the bottom-left corner...
+        rt.anchorMax = Vector2.one; // ...to the top-right corner
+        rt.offsetMin = rt.offsetMax = Vector2.zero; // No gaps
+    }
+
     /// <summary>The brown Back icon (an arrow, no word) in the top-left corner.</summary>
     internal static Button BackIcon(Transform root) // Makes the Back button
     {
-        var image = M.Picture("Back", root, MapSprite("Buttons/btn_back_icon"), new Vector2(18f, 16f), CanvasCenter); // Brown button with a white arrow
+        var image = M.Picture("Back", Dock("Back Dock", root, -1, 1), MapSprite("Buttons/btn_back_icon"), new Vector2(18f, 16f), CanvasCenter); // Brown button with a white arrow
         image.raycastTarget = true; // Buttons must catch taps
         var back = image.gameObject.AddComponent<Button>(); // Makes it tappable
         back.transition = Selectable.Transition.SpriteSwap; // Change picture instead of colour when pressed
@@ -219,6 +245,7 @@ internal static class PixelSceneKit // Helpers for the scene builders
             if (PlainsHardLessonAndItemPictures.Contains(path)) script = PlainsHardArtScript; // Names the Plains Hard generator for its lesson and item pictures
             if (PlateausEasyLessonAndItemPictures.Contains(path)) script = PlateausEasyArtScript; // Names the Plateaus Easy generator for its lesson and item pictures
             if (PlateausNormalLessonAndItemPictures.Contains(path)) script = PlateausNormalArtScript; // Names the generator for the new item and lessons
+            if (PlateausHardLessonAndItemPictures.Contains(path)) script = PlateausHardArtScript; // Names the generator for the Hard cards
             Debug.LogError($"Missing sprite {folder}{path}.png. Run python {script}"); // Say which file and generator to use
         } // Ends the missing-file message
         return sprite; // Give it back

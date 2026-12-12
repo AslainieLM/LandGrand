@@ -2,16 +2,24 @@ using NUnit.Framework; // Gives the [Test] and Assert tools
 
 namespace LandGrand.Rules.Tests // Test code lives here
 {
-    /// <summary>Checks the per-landform music and ambience table (D-066), only through public methods.</summary>
+    /// <summary>Checks the music and ambience table for each landform and difficulty (D-066, D-079), only through public methods.</summary>
     public class LandformAudioTests // A group of checks
     {
-        [TestCase(Episode.Mountains, "bgm_mountains")] // Mountains keeps its tune
-        [TestCase(Episode.Hills, "bgm_hills")] // Hills has its own tune
-        [TestCase(Episode.Plains, "bgm_plains")] // Plains has its own tune
-        [TestCase(Episode.Plateaus, "bgm_plateaus")] // Plateaus has its own tune (D-072)
-        public void MusicFor_PicksTheLandformTune(Episode landform, string file) // One tune per landform
+        [TestCase(Episode.Mountains, Difficulty.Easy, "bgm_mountains_easy")] // Mountains Easy has its own tune
+        [TestCase(Episode.Mountains, Difficulty.Normal, "bgm_mountains_normal")] // Mountains Normal has its own tune
+        [TestCase(Episode.Mountains, Difficulty.Hard, "bgm_mountains_hard")] // Mountains Hard has its own tune
+        [TestCase(Episode.Hills, Difficulty.Easy, "bgm_hills_easy")] // Hills Easy has its own tune
+        [TestCase(Episode.Hills, Difficulty.Normal, "bgm_hills_normal")] // Hills Normal has its own tune
+        [TestCase(Episode.Hills, Difficulty.Hard, "bgm_hills_hard")] // Hills Hard has its own tune
+        [TestCase(Episode.Plains, Difficulty.Easy, "bgm_plains_easy")] // Plains Easy has its own tune
+        [TestCase(Episode.Plains, Difficulty.Normal, "bgm_plains_normal")] // Plains Normal has its own tune
+        [TestCase(Episode.Plains, Difficulty.Hard, "bgm_plains_hard")] // Plains Hard has its own tune
+        [TestCase(Episode.Plateaus, Difficulty.Easy, "bgm_plateaus_easy")] // Plateaus Easy has its own tune
+        [TestCase(Episode.Plateaus, Difficulty.Normal, "bgm_plateaus_normal")] // Plateaus Normal has its own tune
+        [TestCase(Episode.Plateaus, Difficulty.Hard, "bgm_plateaus_hard")] // Plateaus Hard has its own tune
+        public void MusicFor_PicksTheLandformAndDifficulty(Episode landform, Difficulty difficulty, string file) // Landform and difficulty choose the tune (D-079)
         {
-            Assert.AreEqual(file, LandformAudio.MusicFor(landform)); // The file name, without extension
+            Assert.AreEqual(file, LandformAudio.MusicFor(landform, difficulty)); // The file name, without extension
         }
 
         [TestCase(Episode.Mountains, Difficulty.Easy, "amb_breeze_easy")] // Mountains Easy keeps its breeze
@@ -29,15 +37,6 @@ namespace LandGrand.Rules.Tests // Test code lives here
         public void AmbienceFor_PicksTheLandformAndDifficulty(Episode landform, Difficulty difficulty, string file) // Landform and difficulty choose the sound
         {
             Assert.AreEqual(file, LandformAudio.AmbienceFor(landform, difficulty)); // The file name, without extension
-        }
-
-        [TestCase(Episode.Mountains, "make_mountains_audio.py")] // Mountains tune comes from the Mountains script
-        [TestCase(Episode.Hills, "make_hills_audio.py")] // Hills tune comes from the Hills script
-        [TestCase(Episode.Plains, "make_plains_audio.py")] // Uses the Plains music script
-        [TestCase(Episode.Plateaus, "make_plateaus_audio.py")] // Uses the Plateaus music script (D-072)
-        public void MusicScriptFor_NamesTheScriptThatMakesTheTune(Episode landform, string script) // The script name for the tune
-        {
-            Assert.AreEqual(script, LandformAudio.MusicScriptFor(landform)); // The Python file name
         }
 
         [TestCase(Episode.Mountains, Difficulty.Easy, "make_mountains_audio.py")] // Mountains Easy breeze
@@ -62,7 +61,6 @@ namespace LandGrand.Rules.Tests // Test code lives here
         {
             foreach (Episode landform in System.Enum.GetValues(typeof(Episode))) // Every landform
             {
-                Assert.IsTrue(LandformAudio.MusicScriptFor(landform).EndsWith(".py"), landform.ToString()); // Has a script
                 foreach (Difficulty difficulty in System.Enum.GetValues(typeof(Difficulty))) // Every difficulty
                 {
                     Assert.IsTrue(LandformAudio.AmbienceScriptFor(landform, difficulty).EndsWith(".py"), landform + " " + difficulty); // Has a script
@@ -71,14 +69,15 @@ namespace LandGrand.Rules.Tests // Test code lives here
         }
 
         [Test] // Unity runs this method as a Test
-        public void EveryLandformDifficulty_HasAnAmbienceAndAMusicName() // The table is complete for every episode
+        public void EveryLandformDifficulty_HasAnAmbienceAndItsOwnTune() // The table is complete for every episode
         {
+            var tunes = new System.Collections.Generic.HashSet<string>(); // The tunes seen so far
             foreach (Episode landform in System.Enum.GetValues(typeof(Episode))) // Every landform
             {
-                Assert.IsFalse(string.IsNullOrEmpty(LandformAudio.MusicFor(landform)), landform.ToString()); // Has a tune
                 foreach (Difficulty difficulty in System.Enum.GetValues(typeof(Difficulty))) // Every difficulty
                 {
                     Assert.IsTrue(LandformAudio.AmbienceFor(landform, difficulty).StartsWith("amb_"), landform + " " + difficulty); // Has a sound file
+                    Assert.IsTrue(tunes.Add(LandformAudio.MusicFor(landform, difficulty)), landform + " " + difficulty); // No two sets share a tune (D-079)
                 }
             }
         }
