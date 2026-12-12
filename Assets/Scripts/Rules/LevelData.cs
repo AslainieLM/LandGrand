@@ -153,8 +153,8 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         // Draft texts for Grade 5 (D-043). They need a teacher's review before final use (Q-04).
         public static readonly ItemKind Granite = new ItemKind("granite", "Granite", "A hard, speckled rock. It forms when melted rock cools slowly deep underground.", "granite", true, true, Episode.Mountains, Episode.Plains, Episode.Plateaus); // A rock, first taught in the Mountains lesson; also on the Plains shelf (D-071); also on the Plateaus shelf (D-073)
         public static readonly ItemKind Quartz = new ItemKind("quartz", "Quartz", "A hard, glassy mineral that is often clear or white. It is found in granite.", "quartz", true, false, Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus); // A mineral, taught in Mountains and shared with Hills and Plains; also on the Plateaus shelf (D-073)
-        public static readonly ItemKind Feldspar = new ItemKind("feldspar", "Feldspar", "A common mineral that is often pink or white. It is a main part of granite.", "feldspar", true, false, Episode.Mountains, Episode.Hills, Episode.Plains); // A mineral, taught in Mountains and shared with Hills and Plains (D-071)
-        public static readonly ItemKind Mica = new ItemKind("mica", "Mica", "A shiny mineral that peels into thin, flat sheets. It is found in granite.", "mica", true, false, Episode.Mountains, Episode.Plains); // A mineral, first taught in the Mountains lesson; also on the Plains shelf (D-071)
+        public static readonly ItemKind Feldspar = new ItemKind("feldspar", "Feldspar", "A common mineral that is often pink or white. It is a main part of granite.", "feldspar", true, false, Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus); // A mineral, taught in Mountains and shared with Hills and Plains (D-071)
+        public static readonly ItemKind Mica = new ItemKind("mica", "Mica", "A shiny mineral that peels into thin, flat sheets. It is found in granite.", "mica", true, false, Episode.Mountains, Episode.Plains, Episode.Plateaus); // A mineral, first taught in the Mountains lesson; also on the Plains shelf (D-071)
 
         // Mountains Easy 2, volcanic mountains (D-055). Drafts like the rest (Q-04).
         public static readonly ItemKind Andesite = new ItemKind("andesite", "Andesite", "A grey rock made when lava cools. Many Philippine volcanoes are made of it.", "andesite", true, true, Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus); // A rock from cooled lava, taught in Mountains and shared with Hills, Plains and Plateaus (D-072)
@@ -167,7 +167,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         public static readonly ItemKind Garnet = new ItemKind("garnet", "Garnet", "A dark red mineral that grows as small crystals inside squeezed rock.", "garnet", true, false, Episode.Mountains); // A mineral that grows in changed rock
 
         public static readonly ItemKind Sandstone = new ItemKind("sandstone", "Sandstone", "A rock made of sand grains stuck together. It wears away in wind and rain.", "sandstone", true, true, Episode.Mountains, Episode.Plains, Episode.Plateaus); // Draft Mountains kind, also on the Plains shelf; also on the Plateaus shelf (D-073)
-        public static readonly ItemKind Clay = new ItemKind("clay", "Clay", "Very fine soil from weathered rock. It feels sticky when it is wet.", "clay", true, false, Episode.Mountains, Episode.Hills, Episode.Plains); // Draft kind on the Mountains, Hills and Plains shelves
+        public static readonly ItemKind Clay = new ItemKind("clay", "Clay", "Very fine soil from weathered rock. It feels sticky when it is wet.", "clay", true, false, Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus); // Draft kind on the Mountains, Hills and Plains shelves
         public static readonly ItemKind Conglomerate = new ItemKind("conglomerate", "Conglomerate", "A rock of round pebbles stuck in sand. Rivers rounded the pebbles long ago.", "conglomerate", true, true, Episode.Mountains, Episode.Plains, Episode.Plateaus); // Draft Mountains kind, also on the Plains shelf; also on the Plateaus shelf (D-073)
         public static readonly ItemKind Shale = new ItemKind("shale", "Shale", "A rock made from mud that settled in water. It splits into thin layers.", "shale", true, true, Episode.Mountains, Episode.Plains, Episode.Plateaus); // Draft Mountains kind, also on the Plains shelf; also on the Plateaus shelf (D-073)
         public static readonly ItemKind Basalt = new ItemKind("basalt", "Basalt", "A dark rock made from cooled lava. It often has tiny holes from gas.", "basalt", true, true, Episode.Mountains, Episode.Plateaus); // Draft Mountains kind, also on the Plateaus shelf (D-072)
@@ -183,14 +183,14 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         public static readonly ItemKind Gold = new ItemKind("gold", "Gold", "A shiny yellow metal found in mountain rocks. It never rusts.", "gold", true, false, Episode.Mountains, Episode.Plains); // Draft Mountains kind, also on the Plains shelf
         public static readonly ItemKind Tuff = new ItemKind("tuff", "Tuff", "A light rock made of volcanic ash. The ash was pressed together over time.", "tuff", true, true, Episode.Mountains, Episode.Plains, Episode.Plateaus); // Draft Mountains kind, also on the Plains (D-071) and Plateaus (D-072) shelves
         public static readonly ItemKind Hematite = new ItemKind("hematite", "Hematite", "A heavy mineral with iron in it. It leaves a red streak when rubbed.", "hematite", true, false, Episode.Mountains, Episode.Plateaus); // Draft Mountains kind, also on the Plateaus shelf (D-072)
-        public static readonly ItemKind Serpentinite = new ItemKind("serpentinite", "Serpentinite", "A smooth green rock that looks like snake skin. Few plants grow on its soil.", "serpentinite", true, true, Episode.Mountains); // Draft Mountains kind
-        public static readonly ItemKind Chromite = new ItemKind("chromite", "Chromite", "A heavy black mineral. It gives us chromium for shiny metal parts.", "chromite", true, false, Episode.Mountains); // Draft Mountains kind
+        public static readonly ItemKind Serpentinite = new ItemKind("serpentinite", "Serpentinite", "A smooth green rock that looks like snake skin. Few plants grow on its soil.", "serpentinite", true, true, Episode.Mountains, Episode.Plateaus); // Draft Mountains kind
+        public static readonly ItemKind Chromite = new ItemKind("chromite", "Chromite", "A heavy black mineral. It gives us chromium for shiny metal parts.", "chromite", true, false, Episode.Mountains, Episode.Plateaus); // Draft Mountains kind
         public static readonly ItemKind Schist = new ItemKind("schist", "Schist", "A shiny rock that splits into thin layers. Heat and squeezing made it.", "schist", true, true, Episode.Mountains, Episode.Plateaus); // Draft Mountains kind; also on the Plateaus shelf (D-073)
-        public static readonly ItemKind Calcite = new ItemKind("calcite", "Calcite", "A clear or white mineral. It is the main mineral in limestone and marble.", "calcite", true, false, Episode.Mountains, Episode.Hills, Episode.Plains); // Draft kind on the Mountains, Hills and Plains shelves (D-071)
+        public static readonly ItemKind Calcite = new ItemKind("calcite", "Calcite", "A clear or white mineral. It is the main mineral in limestone and marble.", "calcite", true, false, Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus); // Draft kind on the Mountains, Hills and Plains shelves (D-071)
         public static readonly ItemKind Trachyte = new ItemKind("trachyte", "Trachyte", "A grey lava rock with tiny crystals. Much of Kilimanjaro's top is made of it.", "trachyte", true, true, Episode.Mountains); // Draft Mountains kind
         public static readonly ItemKind Tanzanite = new ItemKind("tanzanite", "Tanzanite", "A blue-violet gem. It is found only near Mount Kilimanjaro in Tanzania.", "tanzanite", true, false, Episode.Mountains); // Draft Mountains kind
         public static readonly ItemKind Gabbro = new ItemKind("gabbro", "Gabbro", "A dark rock with big grains. It forms deep under the sea floor.", "gabbro", true, true, Episode.Mountains); // Draft Mountains kind
-        public static readonly ItemKind Olivine = new ItemKind("olivine", "Olivine", "A green mineral in lava. It makes the green sand of a Hawaii beach.", "olivine", true, false, Episode.Mountains); // Draft Mountains kind
+        public static readonly ItemKind Olivine = new ItemKind("olivine", "Olivine", "A green mineral in lava. It makes the green sand of a Hawaii beach.", "olivine", true, false, Episode.Mountains, Episode.Plateaus); // Draft Mountains kind
 
         // Hills kinds (D-066). Drafts like the rest (Q-04). They are on the Hills shelf only.
         public static readonly ItemKind CoralStone = new ItemKind("coral_stone", "Coral Stone", "A pale rock made from old coral. The Ivatan build strong stone houses with it.", "coral_stone", true, true, Episode.Hills); // A rock from old coral, first taught on Hills
@@ -203,7 +203,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         public static readonly ItemKind Dripstone = new ItemKind("dripstone", "Dripstone", "Stone made by dripping water. It forms stalactites.", "dripstone", true, true, Episode.Hills); // Draft rock on the Hills shelf
         public static readonly ItemKind VolcanicBreccia = new ItemKind("volcanic_breccia", "Volcanic Breccia", "Sharp pieces of volcanic rock glued together by ash.", "volcanic_breccia", true, true, Episode.Hills, Episode.Plateaus); // Draft rock on the Hills shelf, also on the Plateaus shelf (D-072)
         public static readonly ItemKind Ignimbrite = new ItemKind("ignimbrite", "Ignimbrite", "A rock made when a hot cloud of volcanic ash settles and welds.", "ignimbrite", true, true, Episode.Hills, Episode.Plateaus); // Draft rock on the Hills shelf; also on the Plateaus shelf (D-073)
-        public static readonly ItemKind Zeolite = new ItemKind("zeolite", "Zeolite", "A mineral that forms in volcanic ash. It is full of tiny holes.", "zeolite", true, false, Episode.Hills); // Draft mineral on the Hills shelf
+        public static readonly ItemKind Zeolite = new ItemKind("zeolite", "Zeolite", "A mineral that forms in volcanic ash. It is full of tiny holes.", "zeolite", true, false, Episode.Hills, Episode.Plateaus); // Draft mineral on the Hills shelf
 
         public static readonly ItemKind Peridotite = new ItemKind("peridotite", "Peridotite", "A dark green rock from deep inside the Earth. It is full of olivine.", "peridotite", true, true, Episode.Hills); // Draft Hills rock
         public static readonly ItemKind Chlorite = new ItemKind("chlorite", "Chlorite", "A soft green mineral. It forms when rocks like basalt slowly change.", "chlorite", true, false, Episode.Hills); // Draft Hills mineral
@@ -221,7 +221,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         public static readonly ItemKind Laterite = new ItemKind("laterite", "Laterite", "A red, iron-rich rock or soil of hot, wet places. People cut it into building blocks.", "laterite", true, true, Episode.Plains, Episode.Plateaus); // Draft Plains rock, also on the Plateaus shelf (D-072)
 
         public static readonly ItemKind Chalk = new ItemKind("chalk", "Chalk", "A soft, white rock made of the tiny shells of sea plankton. An old sea once covered the Great Plains.", "chalk", true, true, Episode.Plains); // Draft Plains Hard rock (D-071)
-        public static readonly ItemKind Loess = new ItemKind("loess", "Loess", "Fine yellow dust carried by the wind and laid down in thick layers. It is not a true rock, but it makes rich farm soil.", "loess", true, true, Episode.Plains); // Loess uses the rock shelf while its card explains the difference (D-071)
+        public static readonly ItemKind Loess = new ItemKind("loess", "Loess", "Fine yellow dust carried by the wind and laid down in thick layers. It is not a true rock, but it makes rich farm soil.", "loess", true, true, Episode.Plains, Episode.Plateaus); // Loess uses the rock shelf while its card explains the difference (D-071)
         public static readonly ItemKind Flint = new ItemKind("flint", "Flint", "A very hard stone made of tiny quartz grains. People made tools from it and struck it to make sparks.", "flint", true, true, Episode.Plains); // Draft Plains Hard rock (D-071)
 
         public static readonly ItemKind Halloysite = new ItemKind("halloysite", "Halloysite", "A soft white clay mineral. It forms when volcanic rock breaks down.", "halloysite", true, false, Episode.Plateaus); // Draft Plateaus mineral (D-072)
@@ -231,8 +231,11 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
 
         public static readonly ItemKind Ulexite = new ItemKind("ulexite", "Ulexite", "A soft white mineral made of thin fibres. Light passes through it, so it is called TV rock.", "ulexite", true, false, Episode.Plateaus); // Draft mineral on the Plateaus shelf
 
+        public static readonly ItemKind Coal = new ItemKind("coal", "Coal", "A black rock made from old plants pressed for a very long time. People burn it for heat.", "coal", true, true, Episode.Plateaus); // Draft Plateaus rock (D-074)
+        public static readonly ItemKind Meteorite = new ItemKind("meteorite", "Meteorite", "A rock that fell from space. Thousands are found on Antarctic ice, where they are easy to see.", "meteorite", true, true, Episode.Plateaus); // Draft Plateaus rock (D-074)
+        public static readonly ItemKind Opal = new ItemKind("opal", "Opal", "A gem that flashes rainbow colours. Ethiopia has opal in old volcanic layers.", "opal", true, false, Episode.Plateaus); // Draft Plateaus mineral (D-074)
         /// <summary>All kinds, in the order the levels introduce them. The Collection shelves keep this order.</summary>
-        public static IReadOnlyList<ItemKind> All { get; } = new[] { Granite, Quartz, Feldspar, Mica, Andesite, Obsidian, Pumice, Slate, Marble, Garnet, Sandstone, Clay, Conglomerate, Shale, Basalt, Magnetite, Sulfur, Pyrite, Limestone, Gneiss, Scoria, Hornblende, Diorite, Gold, Tuff, Hematite, Serpentinite, Chromite, Schist, Calcite, Trachyte, Tanzanite, Gabbro, Olivine, CoralStone, Limonite, Kaolinite, Aragonite, Coquina, Flowstone, Dripstone, VolcanicBreccia, Ignimbrite, Zeolite, Peridotite, Chlorite, Dacite, Quartzite, Travertine, Leucite, Siltstone, Halite, Gypsum, Mudstone, Peat, Laterite, Chalk, Loess, Flint, Halloysite, Goethite, Gibbsite, Cristobalite, Ulexite }; // Keeps the older kinds in order and appends ulexite (D-073)
+        public static IReadOnlyList<ItemKind> All { get; } = new[] { Granite, Quartz, Feldspar, Mica, Andesite, Obsidian, Pumice, Slate, Marble, Garnet, Sandstone, Clay, Conglomerate, Shale, Basalt, Magnetite, Sulfur, Pyrite, Limestone, Gneiss, Scoria, Hornblende, Diorite, Gold, Tuff, Hematite, Serpentinite, Chromite, Schist, Calcite, Trachyte, Tanzanite, Gabbro, Olivine, CoralStone, Limonite, Kaolinite, Aragonite, Coquina, Flowstone, Dripstone, VolcanicBreccia, Ignimbrite, Zeolite, Peridotite, Chlorite, Dacite, Quartzite, Travertine, Leucite, Siltstone, Halite, Gypsum, Mudstone, Peat, Laterite, Chalk, Loess, Flint, Halloysite, Goethite, Gibbsite, Cristobalite, Ulexite, Coal, Meteorite, Opal }; // Keeps older kinds in order and appends the three Hard kinds (D-074)
 
         /// <summary>The kind with this id, or null when there is none.</summary>
         public static ItemKind Find(string id) => All.FirstOrDefault(k => k.Id == id); // Looks the id up
@@ -2694,6 +2697,455 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     iceZones: new[] { new IceZone(600f, 300f), new IceZone(3900f, 400f), new IceZone(5900f, 400f) }, // Salt crust uses the ice rule
                     bats: new[] { new Bat(1900f, 6f, 48f, 0f, 4.6f, 0f), new Bat(3000f, 6f, 48f, 0f, 4.8f, 1f), new Bat(5000f, 6f, 48f, 0f, 4.4f, 2f) }), // Three herds walk on the ground
                 "Salar de Uyuni"), // Start banner
+
+            PlateausHard(1, new Lesson("Lava Plateaus", new[] // Deccan Plateau draft lesson (D-074)
+            { // Opens the lesson
+                "Long ago, lava flowed out again and again.", // Draft lesson line
+                "It cooled into flat layers of basalt.", // Draft lesson line
+                "These layers built the Deccan Plateau.", // Draft lesson line
+                "Hot springs still bubble up in places.", // Draft lesson line
+            }, "lesson_deccan", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Basalt, new Spot(416f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Zeolite, new Spot(1872f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Calcite, new Spot(2832f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Basalt, new Spot(3052f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Olivine, new Spot(4032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Zeolite, new Spot(5072f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Basalt, new Spot(7004f, 96f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Olivine, new Spot(8032f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Calcite, new Spot(8292f, 112f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(1500f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(2800f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(4000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(5600f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6600f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8000f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8900f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(3300f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(4450f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(6250f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(7600f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(8650f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "The Deccan Plateau is made of lava layers.", // Draft result review line
+                    "Basalt formed when the lava cooled.", // Draft result review line
+                    "Zeolite crystals grow in holes in basalt.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.DeccanTraps, // Hard width and theme
+                    new[] { B(400f, BoulderSize.Small), B(1000f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3600f, BoulderSize.Big), B(4300f, BoulderSize.Small), B(5300f, BoulderSize.Big), B(6900f, BoulderSize.Small), B(7400f, BoulderSize.Big), B(8400f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(1840f, 112f, 64f), L(3020f, 40f, 64f), L(5040f, 112f, 64f), L(6980f, 96f, 48f), L(8260f, 112f, 64f) }, // Ledges from the checked layout
+                    vents: new[] // Hot springs use the steam-vent rule
+                    { // Opens the placements
+                        new SteamVent(1800f), // Placement from the checked layout
+                        new SteamVent(5000f), // Placement from the checked layout
+                        new SteamVent(8220f), // Placement from the checked layout
+                    }, // Ends the placements
+                    crumbleLedges: new[] // Bridge pieces and steps that break
+                    { // Opens the placements
+                        new CrumbleLedge(2800f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(2832f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(2864f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(5600f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(5632f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(5664f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(8000f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(8032f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(8064f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6830f, 40f), // Placement from the checked layout
+                        new CrumbleLedge(6900f, 64f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Deccan Plateau"), // Start banner
+
+            PlateausHard(2, new Lesson("Life Up High", new[] // Ethiopian Highlands draft lesson (D-074)
+            { // Opens the lesson
+                "The Ethiopian Highlands are very high.", // Draft lesson line
+                "Grass grows on their cool, flat tops.", // Draft lesson line
+                "Geladas live there in big groups.", // Draft lesson line
+                "They eat grass and live only in Ethiopia.", // Draft lesson line
+            }, "lesson_ethiopia", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Basalt, new Spot(396f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Ignimbrite, new Spot(1100f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Basalt, new Spot(1528f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Tuff, new Spot(2632f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Opal, new Spot(3032f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Ignimbrite, new Spot(4032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Opal, new Spot(6204f, 84f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Tuff, new Spot(7824f, 36f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Basalt, new Spot(8932f, 48f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(1500f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3000f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(4300f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6500f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8300f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(2800f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(3900f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(5500f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(6900f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(8600f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "Geladas live on Ethiopia's high plateaus.", // Draft result review line
+                    "The highlands are made of old lava rock.", // Draft result review line
+                    "Opal is found in volcanic layers there.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.SimienHighlands, // Hard width and theme
+                    new[] { B(380f, BoulderSize.Small), B(1000f, BoulderSize.Big), B(1900f, BoulderSize.Small), B(2100f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4500f, BoulderSize.Small), B(5200f, BoulderSize.Small), B(5800f, BoulderSize.Big), B(6800f, BoulderSize.Small), B(7800f, BoulderSize.Big), B(9000f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(2600f, 40f, 64f), L(4000f, 48f, 64f), L(6100f, 40f, 64f), L(6180f, 84f, 48f), L(8900f, 48f, 64f) }, // Ledges from the checked layout
+                    crumbleLedges: new[] // Bridge pieces and steps that break
+                    { // Opens the placements
+                        new CrumbleLedge(3000f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(3032f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(3064f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6500f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6532f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6564f, 0f), // Placement from the checked layout
+                    }, // Ends the placements
+                    bats: new[] // Ground herds use the bat rule
+                    { // Opens the placements
+                        new Bat(650f, 6f, 48f, 0f, 5.0f, 0f), // Placement from the checked layout
+                        new Bat(2000f, 6f, 48f, 0f, 4.6f, 1.0f), // Placement from the checked layout
+                        new Bat(5000f, 6f, 48f, 0f, 4.4f, 2.0f), // Placement from the checked layout
+                        new Bat(7600f, 6f, 48f, 0f, 4.6f, 0.8f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Ethiopian Highlands"), // Start banner
+
+            PlateausHard(3, new Lesson("Rock Shaped by Water and Wind", new[] // Tassili n'Ajjer draft lesson (D-074)
+            { // Opens the lesson
+                "Tassili n'Ajjer is a sandstone plateau.", // Draft lesson line
+                "Water and wind wore its rock away.", // Draft lesson line
+                "Now it has arches and tall rock towers.", // Draft lesson line
+                "People painted on its rocks long ago.", // Draft lesson line
+            }, "lesson_tassili", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Sandstone, new Spot(416f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Granite, new Spot(1378f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Quartz, new Spot(2400f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Sandstone, new Spot(3132f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Clay, new Spot(3524f, 36f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Granite, new Spot(4900f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Sandstone, new Spot(6032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Sandstone, new Spot(7004f, 84f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Quartz, new Spot(8832f, 48f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(1350f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(2000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3100f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(4550f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8800f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(3250f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(4400f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(5900f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(6800f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "Tassili n'Ajjer is a sandstone plateau.", // Draft result review line
+                    "Water and wind wore the rock into arches.", // Draft result review line
+                    "Sandstone is made of grains of quartz.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.SandstoneArches, // Hard width and theme
+                    new[] { B(400f, BoulderSize.Small), B(800f, BoulderSize.Small), B(1050f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4200f, BoulderSize.Small), B(5350f, BoulderSize.Big), B(6400f, BoulderSize.Small), B(8200f, BoulderSize.Big), B(8350f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(6900f, 40f, 64f), L(6980f, 84f, 48f) }, // Ledges from the checked layout
+                    windZones: new[] // Gusts push left on the shared wind rule
+                    { // Opens the placements
+                        new WindZone(500f, 400f, 0f), // Placement from the checked layout
+                        new WindZone(2500f, 500f, 1.0f), // Placement from the checked layout
+                        new WindZone(5000f, 500f, 0.5f), // Placement from the checked layout
+                        new WindZone(7600f, 500f, 1.5f), // Placement from the checked layout
+                    }, // Ends the placements
+                    sandZones: new[] // Soft stretches along the trail
+                    { // Opens the placements
+                        new SandZone(1600f, 300f), // Placement from the checked layout
+                        new SandZone(3700f, 350f), // Placement from the checked layout
+                        new SandZone(8400f, 300f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Tassili n'Ajjer"), // Start banner
+
+            PlateausHard(4, new Lesson("Cliff Homes", new[] // Mesa Verde draft lesson (D-074)
+            { // Opens the lesson
+                "Mesa Verde means green table.", // Draft lesson line
+                "It is a mesa in the United States.", // Draft lesson line
+                "Long ago, people built homes in its cliffs.", // Draft lesson line
+                "They used sandstone blocks and ladders.", // Draft lesson line
+            }, "lesson_mesa_verde", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Sandstone, new Spot(416f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Shale, new Spot(878f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Coal, new Spot(1876f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Sandstone, new Spot(2272f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Coal, new Spot(3584f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Shale, new Spot(4032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Sandstone, new Spot(4568f, 144f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Coal, new Spot(6080f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Sandstone, new Spot(7776f, 40f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(850f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(1800f, 0f), 200f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(2700f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(4000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6000f, 0f), 160f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(7700f, 0f), 200f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8600f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(3100f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(5700f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(6900f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(9100f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "People built homes in Mesa Verde's cliffs.", // Draft result review line
+                    "The cliffs are sandstone above shale.", // Draft result review line
+                    "Coal lies in some of its rock layers.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.CliffDwellings, // Hard width and theme
+                    new[] { B(400f, BoulderSize.Small), B(1350f, BoulderSize.Big), B(2500f, BoulderSize.Small), B(3200f, BoulderSize.Small), B(4200f, BoulderSize.Small), B(5200f, BoulderSize.Big), B(6400f, BoulderSize.Small), B(7000f, BoulderSize.Big), B(8300f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(2240f, 112f, 64f), L(3552f, 112f, 64f), L(4540f, 144f, 56f), L(5992f, 112f, 176f) }, // Ledges from the checked layout
+                    updrafts: new[] // Columns beside their landing ledges
+                    { // Opens the placements
+                        new Updraft(2200f, 116f), // Placement from the checked layout
+                        new Updraft(4500f, 148f), // Placement from the checked layout
+                    }, // Ends the placements
+                    movingPlatforms: new[] // Sandstone slabs use the moving-platform rule
+                    { // Opens the placements
+                        new MovingPlatform(1800f, 1952f, 0f), // Placement from the checked layout
+                        new MovingPlatform(7700f, 7852f, 0f), // Placement from the checked layout
+                        MovingPlatform.Vertical(3500f, 24f, 120f, 0f), // Placement from the checked layout
+                        MovingPlatform.Vertical(5944f, 24f, 120f, 1.0f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Mesa Verde"), // Start banner
+
+            PlateausHard(5, new Lesson("An Ice Plateau", new[] // Antarctic Plateau draft lesson (D-074)
+            { // Opens the lesson
+                "Antarctica has a high plateau of ice.", // Draft lesson line
+                "The ice is about 2 km thick.", // Draft lesson line
+                "It is the coldest place on Earth.", // Draft lesson line
+                "Meteorites from space lie on its ice.", // Draft lesson line
+            }, "lesson_antarctic", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Granite, new Spot(396f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Meteorite, new Spot(650f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Gneiss, new Spot(1528f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Coal, new Spot(2632f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Granite, new Spot(3032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Gneiss, new Spot(4032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Meteorite, new Spot(6204f, 84f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Coal, new Spot(7824f, 36f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Meteorite, new Spot(8932f, 48f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(1500f, 0f), 56f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(4300f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6500f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8300f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1200f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(2800f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(3900f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(5500f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(6900f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(8600f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "The Antarctic Plateau is a plateau of ice.", // Draft result review line
+                    "Granite and gneiss lie in nearby mountains.", // Draft result review line
+                    "Meteorites fell from space onto the ice.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.IcePlateau, // Hard width and theme
+                    new[] { B(380f, BoulderSize.Small), B(1000f, BoulderSize.Big), B(1900f, BoulderSize.Small), B(2100f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4500f, BoulderSize.Small), B(5200f, BoulderSize.Small), B(5800f, BoulderSize.Big), B(6800f, BoulderSize.Small), B(7800f, BoulderSize.Big), B(9000f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(2600f, 40f, 64f), L(4000f, 48f, 64f), L(6100f, 40f, 64f), L(6180f, 84f, 48f), L(8900f, 48f, 64f) }, // Ledges from the checked layout
+                    windZones: new[] // Gusts push left on the shared wind rule
+                    { // Opens the placements
+                        new WindZone(600f, 400f, 0f), // Placement from the checked layout
+                        new WindZone(1700f, 400f, 1.0f), // Placement from the checked layout
+                        new WindZone(5000f, 400f, 0.5f), // Placement from the checked layout
+                        new WindZone(7500f, 500f, 1.5f), // Placement from the checked layout
+                    }, // Ends the placements
+                    iceZones: new[] // Ice stretches along the trail
+                    { // Opens the placements
+                        new IceZone(1700f, 500f), // Placement from the checked layout
+                        new IceZone(3200f, 500f), // Placement from the checked layout
+                        new IceZone(5000f, 400f), // Placement from the checked layout
+                        new IceZone(7500f, 600f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Antarctic Plateau"), // Start banner
+
+            PlateausHard(6, new Lesson("Soil and Terraces", new[] // Loess Plateau draft lesson (D-074)
+            { // Opens the lesson
+                "The Loess Plateau is made of fine soil.", // Draft lesson line
+                "Wind carried this dust there long ago.", // Draft lesson line
+                "Rain washes the soft soil away easily.", // Draft lesson line
+                "Farmers build step fields called terraces.", // Draft lesson line
+            }, "lesson_loess", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Loess, new Spot(416f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Quartz, new Spot(700f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Feldspar, new Spot(1532f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Loess, new Spot(2750f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Mica, new Spot(3032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Quartz, new Spot(4032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Loess, new Spot(6564f, 96f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Feldspar, new Spot(7856f, 32f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Calcite, new Spot(8432f, 48f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(1500f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3600f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(4000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6100f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(7800f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8400f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1000f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(2600f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(4400f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(5500f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(9250f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "Loess is fine dust that the wind piled up.", // Draft result review line
+                    "Terraces and plants keep the soil in place.", // Draft result review line
+                    "Loess has tiny bits of quartz and mica.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.LoessTerraces, // Hard width and theme
+                    new[] { B(400f, BoulderSize.Small), B(1150f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(4600f, BoulderSize.Big), B(5200f, BoulderSize.Small), B(7550f, BoulderSize.Big), B(8700f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(6540f, 96f, 48f) }, // Ledges from the checked layout
+                    sandZones: new[] // Soft stretches along the trail
+                    { // Opens the placements
+                        new SandZone(1800f, 400f), // Placement from the checked layout
+                        new SandZone(4900f, 500f), // Placement from the checked layout
+                        new SandZone(8800f, 350f), // Placement from the checked layout
+                    }, // Ends the placements
+                    crumbleLedges: new[] // Bridge pieces and steps that break
+                    { // Opens the placements
+                        new CrumbleLedge(1500f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(1532f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(1564f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6100f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6132f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6164f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(7800f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(7832f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(7864f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6400f, 40f), // Placement from the checked layout
+                        new CrumbleLedge(6470f, 64f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Loess Plateau"), // Start banner
+
+            PlateausHard(7, new Lesson("Roof of the World", new[] // Tibetan Plateau draft lesson (D-074)
+            { // Opens the lesson
+                "The Tibetan Plateau is the highest one.", // Draft lesson line
+                "It is called the roof of the world.", // Draft lesson line
+                "Its average height is over 4,500 m.", // Draft lesson line
+                "Salt lakes dot its wide, flat land.", // Draft lesson line
+            }, "lesson_tibet", true), // Sets the lesson picture and draft flag
+                new[] // Nine pickups in trail order
+                { // Opens the list
+                    new Pickup(ItemCatalog.Halite, new Spot(416f, 24f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Granite, new Spot(700f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Chromite, new Spot(1532f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Serpentinite, new Spot(2072f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Halite, new Spot(3032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Granite, new Spot(4040f, 112f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Halite, new Spot(6564f, 96f)), // Secret pickup from the checked layout
+                    new Pickup(ItemCatalog.Serpentinite, new Spot(7068f, 144f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Chromite, new Spot(8432f, 48f)), // Pickup from the checked layout
+                }, // Ends the list
+                new[] // Dry pits and spikes
+                { // Opens the list
+                    new Hazard(HazardType.Pit, new Spot(1500f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3000f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3600f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(3956f, 0f), 160f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(6100f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(7800f, 0f), 96f), // Dry gap in the trail
+                    new Hazard(HazardType.Pit, new Spot(8400f, 0f), 64f), // Dry gap in the trail
+                    new Hazard(HazardType.Spikes, new Spot(1000f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(5500f, 0f), 32f), // Spike strip
+                    new Hazard(HazardType.Spikes, new Spot(9250f, 0f), 32f), // Spike strip
+                }, // Ends the list
+                new[] // Draft lines for the Result Screen
+                { // Opens the list
+                    "The Tibetan Plateau is the highest plateau.", // Draft result review line
+                    "Its salt lakes leave halite behind.", // Draft result review line
+                    "Chromite and serpentinite come from deep rock.", // Draft result review line
+                }, // Ends the list
+                new LevelLayout(9600f, LevelTheme.RoofOfWorld, // Hard width and theme
+                    new[] { B(400f, BoulderSize.Small), B(1150f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(4600f, BoulderSize.Big), B(5200f, BoulderSize.Small), B(7550f, BoulderSize.Big), B(8700f, BoulderSize.Small) }, // Boulders in trail order
+                    new[] { L(2040f, 112f, 64f), L(3948f, 112f, 176f), L(6540f, 96f, 48f), L(7040f, 144f, 56f) }, // Ledges from the checked layout
+                    windZones: new[] // Gusts push left on the shared wind rule
+                    { // Opens the placements
+                        new WindZone(3300f, 500f, 1.0f), // Placement from the checked layout
+                        new WindZone(4250f, 350f, 0.5f), // Placement from the checked layout
+                        new WindZone(8100f, 400f, 1.5f), // Placement from the checked layout
+                    }, // Ends the placements
+                    iceZones: new[] // Ice stretches along the trail
+                    { // Opens the placements
+                        new IceZone(500f, 400f), // Placement from the checked layout
+                        new IceZone(4200f, 400f), // Placement from the checked layout
+                        new IceZone(5000f, 400f), // Placement from the checked layout
+                        new IceZone(8550f, 350f), // Placement from the checked layout
+                    }, // Ends the placements
+                    updrafts: new[] // Columns beside their landing ledges
+                    { // Opens the placements
+                        new Updraft(2000f, 116f), // Placement from the checked layout
+                        new Updraft(7000f, 148f), // Placement from the checked layout
+                    }, // Ends the placements
+                    crumbleLedges: new[] // Bridge pieces and steps that break
+                    { // Opens the placements
+                        new CrumbleLedge(1500f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(1532f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(1564f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6100f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6132f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6164f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(7800f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(7832f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(7864f, 0f), // Placement from the checked layout
+                        new CrumbleLedge(6400f, 40f), // Placement from the checked layout
+                        new CrumbleLedge(6470f, 64f), // Placement from the checked layout
+                    }, // Ends the placements
+                    bats: new[] // Ground herds use the bat rule
+                    { // Opens the placements
+                        new Bat(1300f, 6f, 48f, 0f, 4.6f, 0f), // Placement from the checked layout
+                        new Bat(2700f, 6f, 48f, 0f, 4.8f, 0.5f), // Placement from the checked layout
+                        new Bat(5800f, 6f, 48f, 0f, 4.4f, 0.8f), // Placement from the checked layout
+                    }, // Ends the placements
+                    movingPlatforms: new[] // Sandstone slabs use the moving-platform rule
+                    { // Opens the placements
+                        MovingPlatform.Vertical(3900f, 24f, 120f, 0f), // Placement from the checked layout
+                    }), // Ends the placements
+                "Tibetan Plateau"), // Start banner
         }; // Ends the catalog
 
         static LevelData PlateausNormal(int number, Lesson lesson, Pickup[] pickups, Hazard[] hazards, string[] review, LevelLayout layout, string banner) // Uses the shared Normal start, flags and goal
@@ -2713,6 +3165,13 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         static LevelData PlainsHard(int number, Lesson lesson, Pickup[] pickups, Hazard[] hazards, string[] review, LevelLayout layout, string banner) // Uses the shared Hard start, flags and goal for Plains (D-071)
         { // Opens the trail setup
             return new LevelData(Episode.Plains, Difficulty.Hard, number, lesson, pickups, new Spot(40f, 0f), // Starts near the left
+                new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Uses the three Hard flags
+                hazards, new Spot(9440f, 0f), review, layout, banner); // Ends at the shared goal
+        } // Ends the trail setup
+
+        static LevelData PlateausHard(int number, Lesson lesson, Pickup[] pickups, Hazard[] hazards, string[] review, LevelLayout layout, string banner) // Uses the shared Hard start, flags and goal for Plateaus (D-074)
+        { // Opens the trail setup
+            return new LevelData(Episode.Plateaus, Difficulty.Hard, number, lesson, pickups, new Spot(40f, 0f), // Starts near the left
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Uses the three Hard flags
                 hazards, new Spot(9440f, 0f), review, layout, banner); // Ends at the shared goal
         } // Ends the trail setup

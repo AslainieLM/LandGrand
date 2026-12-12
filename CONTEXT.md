@@ -35,6 +35,7 @@ Domain words used in the game, its code and its planning notes. The project vaul
 - **Moving platform**: a slab that travels back and forth and carries an explorer standing on it.
 - **Market boat**: a moving platform drawn as a river boat that carries the explorer across water.
 - **Cable car** — a moving platform drawn as a cable car hanging from a cable.
+- **Hot-spring vent**: a steam vent drawn as a rocky hot pool. It warns with a small wisp, then puffs and lifts the explorer.
 - **Wind gust**: a brief leftward push within a marked stretch of trail, preceded by visible wind streaks.
 - **Normal checkpoints**: the two safe flags in each Normal level. Hazards return the explorer to the furthest flag reached, or the start before either flag.
 - **Rolling boulder**: a trap that warns before rolling left along the ground. It skips a roll if the explorer is too close to its starting point.
@@ -49,6 +50,7 @@ Domain words used in the game, its code and its planning notes. The project vaul
 - **Straw bounce pile**: a low pile of rice straw. Landing on its top bounces the explorer high. Walking into its side does nothing.
 - **Hay bale**: a rolling log drawn as a round bale of hay.
 - **Herd**: a gentle bat drawn as a grazing animal that walks on the ground and nudges the explorer away.
+- **Gelada troop**: a herd drawn as geladas with a chatter sound when it nudges the explorer.
 - **Llama herd** — a gentle herd drawn as llamas that nudges the explorer away.
 - **Hot-air balloon**: a moving platform that rises and falls. The explorer can stand on the basket's rim.
 - **Cliff updraft**: a column of rising wind at a plateau cliff. Standing in it lifts the explorer to its top, where the explorer hovers.
@@ -58,6 +60,7 @@ Domain words used in the game, its code and its planning notes. The project vaul
 
 - **Plateau**: a high landform with a flat top and steep sides.
 - **Landform Description Screen**: the screen that reviews a completed landform, shows the explorer's trip totals and names the next landform.
+- **Completion Screen**: the ending after the explorer clears all four landforms. It shows the total stars, rocks and minerals, and badges. The final landform book can reopen it.
 - **Episode complete**: the explorer has cleared all 15 levels of one landform across Easy, Normal and Hard.
 - **Hills complete** means the explorer has cleared all 15 Hills levels. Next Episode after Hills Hard 7 opens the Hills Landform Description Screen. Plains unlocks and shows "Coming soon" on the map.
 - **Unlock animation**: the opening padlock, fading grey and sparkles that the map shows the first time a landform opens.

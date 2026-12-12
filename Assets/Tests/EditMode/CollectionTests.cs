@@ -85,7 +85,7 @@ namespace LandGrand.Rules.Tests // Test code lives here
             Assert.IsFalse(shelves[2].IsComingSoon); // Plains has its Easy kinds
             CollectionAssert.AreEqual(new[] { "granite", "quartz", "feldspar", "mica", "andesite", "pumice", "sandstone", "clay", "conglomerate", "shale", "limestone", "gold", "tuff", "calcite", "dacite", "siltstone", "halite", "gypsum", "mudstone", "peat", "laterite", "chalk", "loess", "flint" }, shelves[2].Slots.Select(slot => slot.Kind.Id)); // The full Plains shelf of 24 kinds in catalog order
             Assert.IsFalse(shelves[3].IsComingSoon); // Plateaus has its Easy kinds now (D-072)
-            Assert.AreEqual(24, shelves[3].Slots.Count); // Plateaus Easy and Normal kinds share this shelf
+            Assert.AreEqual(36, shelves[3].Slots.Count); // All Plateaus kinds share this shelf
         }
 
         [Test] // Runs the Plains kind check
@@ -119,12 +119,15 @@ namespace LandGrand.Rules.Tests // Test code lives here
         [Test] // Runs the Plains Hard kind check
         public void PlainsHardKinds_AppendAfterThePlainsNormalKinds() // Keeps the saved catalog order
         { // Starts the kind check
-            Assert.AreEqual(64, ItemCatalog.All.Count); // Plateaus Easy and Normal kinds follow the Plains Hard kinds
+            Assert.AreEqual(67, ItemCatalog.All.Count); // Plateaus kinds follow the Plains Hard kinds
             var kinds = ItemCatalog.All.Skip(56).Take(3).ToArray(); // Reads the three Plains Hard kinds
             CollectionAssert.AreEqual(new[] { "chalk", "loess", "flint" }, kinds.Select(k => k.Id)); // Keeps the new kind order
             CollectionAssert.AreEqual(new[] { "Chalk", "Loess", "Flint" }, kinds.Select(k => k.Name)); // Checks the names
             CollectionAssert.AreEqual(new[] { "chalk", "loess", "flint" }, kinds.Select(k => k.Picture)); // Checks the picture names
-            Assert.IsTrue(kinds.All(k => k.IsRock && k.IsDraft && k.Landforms.SequenceEqual(new[] { Episode.Plains }))); // Each is a draft rock on the Plains shelf only
+            Assert.IsTrue(kinds.All(k => k.IsRock && k.IsDraft)); // All three kinds are draft rocks
+            CollectionAssert.AreEqual(new[] { Episode.Plains }, kinds[0].Landforms); // Chalk stays on Plains only
+            CollectionAssert.AreEqual(new[] { Episode.Plains, Episode.Plateaus }, kinds[1].Landforms); // Loess keeps Plains and joins Plateaus
+            CollectionAssert.AreEqual(new[] { Episode.Plains }, kinds[2].Landforms); // Flint stays on Plains only
             Assert.AreEqual("A soft, white rock made of the tiny shells of sea plankton. An old sea once covered the Great Plains.", kinds[0].Description); // Chalk text from the spec
             Assert.AreEqual("Fine yellow dust carried by the wind and laid down in thick layers. It is not a true rock, but it makes rich farm soil.", kinds[1].Description); // Loess text says it is not a true rock
             Assert.AreEqual("A very hard stone made of tiny quartz grains. People made tools from it and struck it to make sparks.", kinds[2].Description); // Flint text from the spec
@@ -135,7 +138,7 @@ namespace LandGrand.Rules.Tests // Test code lives here
         { // Starts the theme order check
             var expected = new[] { LevelTheme.FloatingMarket, LevelTheme.Prairie, LevelTheme.Savanna, LevelTheme.Pampas, LevelTheme.FrozenPlain, LevelTheme.LimestonePlain, LevelTheme.GangesPlain, LevelTheme.Steppe }; // The last Normal theme and the seven additions
             CollectionAssert.AreEqual(new[] { 36, 37, 38, 39, 40, 41, 42, 43 }, expected.Select(theme => (int)theme)); // Keeps the saved numeric order
-            Assert.AreEqual(52, System.Enum.GetValues(typeof(LevelTheme)).Length); // Plateaus Easy and Normal themes follow the Plains Hard themes
+            Assert.AreEqual(59, System.Enum.GetValues(typeof(LevelTheme)).Length); // Plateaus themes follow the Plains Hard themes
         } // Ends the theme order check
 
         [Test] // Checks shelves for the kinds that join Plains Hard
@@ -143,9 +146,9 @@ namespace LandGrand.Rules.Tests // Test code lives here
         { // Starts the shelf check
             CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Plains, Episode.Plateaus }, ItemCatalog.Granite.Landforms); // Keeps Mountains and Plains when Granite joins Plateaus
             CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Plains, Episode.Plateaus }, ItemCatalog.Tuff.Landforms); // Tuff stays on Mountains and Plains and joins Plateaus (D-072)
-            CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Hills, Episode.Plains }, ItemCatalog.Calcite.Landforms); // Calcite stays on Mountains and Hills
-            CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Plains }, ItemCatalog.Mica.Landforms); // Mica stays on Mountains
-            CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Hills, Episode.Plains }, ItemCatalog.Feldspar.Landforms); // Feldspar stays on Mountains and Hills
+            CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus }, ItemCatalog.Calcite.Landforms); // Calcite keeps its shelves and joins Plateaus
+            CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Plains, Episode.Plateaus }, ItemCatalog.Mica.Landforms); // Mica keeps its shelves and joins Plateaus
+            CollectionAssert.AreEqual(new[] { Episode.Mountains, Episode.Hills, Episode.Plains, Episode.Plateaus }, ItemCatalog.Feldspar.Landforms); // Feldspar keeps its shelves and joins Plateaus
         } // Ends the shelf check
 
         [Test] // Unity runs this method as a Test
@@ -154,7 +157,7 @@ namespace LandGrand.Rules.Tests // Test code lives here
             var p = new PlayerProgress(); // A brand new profile
             Assert.IsTrue(Collection.Shelves(p).SelectMany(s => s.Slots).All(slot => !slot.IsFound)); // No slot is found
             Assert.AreEqual(0, Collection.FoundCount(p)); // Nothing found
-            Assert.AreEqual(64, Collection.TotalCount); // Includes the new ulexite kind
+            Assert.AreEqual(67, Collection.TotalCount); // Counts all known kinds once
         }
 
         [Test] // Unity runs this method as a Test

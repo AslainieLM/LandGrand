@@ -90,7 +90,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         { // Starts the theme check
             var expected = new[] { LevelTheme.Steppe, LevelTheme.PineapplePlateau, LevelTheme.LakePlateau, LevelTheme.FallsEdge }; // The last Plains theme and the three additions
             CollectionAssert.AreEqual(new[] { 43, 44, 45, 46 }, expected.Select(theme => (int)theme)); // Keeps the saved numeric order
-            Assert.AreEqual(52, System.Enum.GetValues(typeof(LevelTheme)).Length); // The five Normal themes follow the Easy themes
+            Assert.AreEqual(59, System.Enum.GetValues(typeof(LevelTheme)).Length); // Normal and Hard themes follow the Easy themes
             var old = new[] { "Meadow", "Volcanic", "FoldedRock", "PineForest", "AshGorge", "MossyForest", "SnowPeak", "LavaSlope", "StormRidge", "EagleForest", "BonsaiForest", "GlacierHorn", "EquatorSummit", "SeaPeak", "ChocolateHills", "RollingPasture", "SandDunes", "IslandHills", "LimestoneCave", "RiverGorge", "RiceTerraces", "FairyChimneys", "TarsierForest", "RainySlope", "KarstRidge", "WindHills", "DrumlinBay", "CityHills", "KarstTowers", "RicePlain", "SaltBeds", "RiverPlain", "CandabaWetland", "LaharPlain", "RiverDelta", "FloatingVillage", "FloatingMarket", "Prairie", "Savanna", "Pampas", "FrozenPlain", "LimestonePlain", "GangesPlain", "Steppe" }; // The 44 themes before Plateaus
             for (int i = 0; i < old.Length; i++) Assert.AreEqual(old[i], ((LevelTheme)i).ToString(), "theme " + i); // Each old theme keeps its saved number
         } // Ends the theme check
@@ -107,8 +107,8 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         { // Starts the kind order check
             var old = new[] { "granite", "quartz", "feldspar", "mica", "andesite", "obsidian", "pumice", "slate", "marble", "garnet", "sandstone", "clay", "conglomerate", "shale", "basalt", "magnetite", "sulfur", "pyrite", "limestone", "gneiss", "scoria", "hornblende", "diorite", "gold", "tuff", "hematite", "serpentinite", "chromite", "schist", "calcite", "trachyte", "tanzanite", "gabbro", "olivine", "coral_stone", "limonite", "kaolinite", "aragonite", "coquina", "flowstone", "dripstone", "volcanic_breccia", "ignimbrite", "zeolite", "peridotite", "chlorite", "dacite", "quartzite", "travertine", "leucite", "siltstone", "halite", "gypsum", "mudstone", "peat", "laterite", "chalk", "loess", "flint" }; // The 59 kinds before Plateaus
             CollectionAssert.AreEqual(old, ItemCatalog.All.Take(59).Select(k => k.Id)); // Same ids in the same places
-            CollectionAssert.AreEqual(new[] { "halloysite", "goethite", "gibbsite", "cristobalite", "ulexite" }, ItemCatalog.All.Skip(59).Select(k => k.Id)); // The four Easy kinds keep their places and ulexite comes last
-            Assert.AreEqual(64, Collection.TotalCount); // Counts every kind once
+            CollectionAssert.AreEqual(new[] { "halloysite", "goethite", "gibbsite", "cristobalite", "ulexite", "coal", "meteorite", "opal" }, ItemCatalog.All.Skip(59).Select(k => k.Id)); // Easy and Normal kinds stay in place before the Hard kinds
+            Assert.AreEqual(67, Collection.TotalCount); // Counts every kind once
         } // Ends the kind order check
 
         [Test] // Checks the four new kinds
@@ -136,11 +136,11 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         } // Ends the shared kind check
 
         [Test] // Checks the Plateaus shelf
-        public void PlateausShelf_HasTwentyFourKindsInCatalogOrder() // Checks the full Easy and Normal shelf
+        public void PlateausShelf_HasThirtySixKindsInCatalogOrder() // Checks the full Plateaus shelf
         { // Starts the shelf check
             var shelf = Collection.Shelves(new PlayerProgress())[(int)Episode.Plateaus]; // The Plateaus shelf of a fresh profile
             Assert.AreEqual(Episode.Plateaus, shelf.Landform); // It is the Plateaus shelf
-            CollectionAssert.AreEqual(new[] { "granite", "quartz", "andesite", "sandstone", "conglomerate", "shale", "basalt", "limestone", "gneiss", "tuff", "hematite", "schist", "volcanic_breccia", "ignimbrite", "quartzite", "siltstone", "halite", "gypsum", "laterite", "halloysite", "goethite", "gibbsite", "cristobalite", "ulexite" }, shelf.Slots.Select(s => s.Kind.Id)); // The exact list in catalog order
+            CollectionAssert.AreEqual(new[] { "granite", "quartz", "feldspar", "mica", "andesite", "sandstone", "clay", "conglomerate", "shale", "basalt", "limestone", "gneiss", "tuff", "hematite", "serpentinite", "chromite", "schist", "calcite", "olivine", "volcanic_breccia", "ignimbrite", "zeolite", "quartzite", "siltstone", "halite", "gypsum", "laterite", "loess", "halloysite", "goethite", "gibbsite", "cristobalite", "ulexite", "coal", "meteorite", "opal" }, shelf.Slots.Select(s => s.Kind.Id)); // The exact list in catalog order
             Assert.IsFalse(shelf.IsComingSoon); // It is not "Coming soon"
         } // Ends the shelf check
 
@@ -148,7 +148,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         public void OlderShelves_KeepTheirSizes() // Only Plateaus grew
         { // Starts the size check
             var shelves = Collection.Shelves(new PlayerProgress()); // Every shelf of a fresh profile
-            CollectionAssert.AreEqual(new[] { 34, 23, 24, 24 }, shelves.Select(s => s.Slots.Count)); // Mountains, Hills, Plains and Plateaus
+            CollectionAssert.AreEqual(new[] { 34, 23, 24, 36 }, shelves.Select(s => s.Slots.Count)); // Mountains, Hills, Plains and Plateaus
         } // Ends the size check
 
         [Test] // Checks the new theme values
@@ -162,7 +162,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         public void Ulexite_IsADraftMineralOnThePlateausShelfOnly() // Reads the item through its saved id
         { // Starts the mineral check
             var mineral = ItemCatalog.Find("ulexite"); // Finds the new kind by id
-            Assert.AreSame(ItemCatalog.All.Last(), mineral); // Keeps it at the end of the catalog
+            Assert.AreSame(ItemCatalog.All[63], mineral); // Keeps its original place in the catalog
             Assert.AreEqual("Ulexite", mineral.Name); // Checks the card name
             Assert.AreEqual("ulexite", mineral.Picture); // Checks the sprite name
             Assert.AreEqual("A soft white mineral made of thin fibres. Light passes through it, so it is called TV rock.", mineral.Description); // Checks the approved draft wording
@@ -188,6 +188,56 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         { // Starts the shelf check
             CollectionAssert.AreEqual(oldShelves.Append(Episode.Plateaus), ItemCatalog.Find(id).Landforms); // Adds Plateaus after the original shelves
         } // Ends the shelf check
+
+        [TestCase(0, false, 0)] // A fresh save has no clears
+        [TestCase(1, false, 45)] // One finished landform is not enough
+        [TestCase(4, true, 180)] // All four finished landforms complete the game
+        public void CompletionSummaryCountsProgressAcrossLandforms(int clearedEpisodes, bool complete, int stars) // Checks the ending rule and totals
+        { // Opens the completion check
+            var progress = new PlayerProgress(); // Starts with an empty save
+            for (int i = 0; i < clearedEpisodes; i++) ClearEpisode(progress, (Episode)i, 3); // Clears each chosen landform with three stars
+            Assert.AreEqual(complete, progress.IsGameComplete); // Reads the game completion rule
+            var summary = CompletionSummary.For(progress); // Counts the values for this save
+            Assert.AreEqual(stars, summary.Stars); // Adds each landform's stars
+            Assert.AreEqual(180, summary.MaxStars); // Four landforms have 45 stars each
+            Assert.AreEqual(0, summary.KindsFound); // No kinds have been found in this save
+            Assert.AreEqual(67, summary.TotalKinds); // Counts each kind once
+            Assert.AreEqual(46, summary.TotalBadges); // Uses the existing badge list
+            Assert.AreEqual(AchievementCatalog.EarnedCount(progress), summary.BadgesEarned); // Uses the same badge rules as the Profile
+            Assert.AreEqual(complete, Earned("land_grand_champion", progress)); // The Champion badge agrees with completion
+        } // Ends the completion check
+
+        [Test] // Checks shared and unknown kinds in the ending totals
+        public void CompletionSummaryCountsKnownKindsOnce() // Reads kinds by their saved ids
+        { // Opens the count check
+            var progress = new PlayerProgress(); // Starts with an empty save
+            progress.RecordFoundKind("feldspar"); // Shared by all four shelves
+            progress.RecordFoundKind("feldspar"); // The same kind was found again
+            progress.RecordFoundKind("opal"); // A Plateaus-only kind
+            progress.RecordFoundKind("unknown_kind"); // An id missing from the catalog
+            Assert.AreEqual(2, CompletionSummary.For(progress).KindsFound); // Counts only the two known kinds
+        } // Ends the count check
+
+        [Test] // Checks the appended theme values
+        public void PlateausHardThemes_AppendAfterSaltFlat() // Old theme values stay in place
+        { // Opens the theme check
+            var themes = new[] { LevelTheme.DeccanTraps, LevelTheme.SimienHighlands, LevelTheme.SandstoneArches, LevelTheme.CliffDwellings, LevelTheme.IcePlateau, LevelTheme.LoessTerraces, LevelTheme.RoofOfWorld }; // Lists the seven new themes
+            CollectionAssert.AreEqual(new[] { 52, 53, 54, 55, 56, 57, 58 }, themes.Select(theme => (int)theme)); // All seven come after the old themes
+        } // Ends the theme check
+
+        [TestCase("coal", "Coal", true, "A black rock made from old plants pressed for a very long time. People burn it for heat.")] // Draft coal card
+        [TestCase("meteorite", "Meteorite", true, "A rock that fell from space. Thousands are found on Antarctic ice, where they are easy to see.")] // Draft meteorite card
+        [TestCase("opal", "Opal", false, "A gem that flashes rainbow colours. Ethiopia has opal in old volcanic layers.")] // Draft opal card
+        public void PlateausHardKinds_UseSpecCards(string id, string name, bool rock, string description) // Checks the new draft cards
+        { // Opens the card check
+            var kind = ItemCatalog.Find(id); // Reads the kind by saved id
+            Assert.AreEqual(name, kind.Name); // Shows the planned name
+            Assert.AreEqual(id, kind.Picture); // Uses the planned picture
+            Assert.AreEqual(rock, kind.IsRock); // Uses the planned rock or mineral label
+            Assert.AreEqual(description, kind.Description); // Keeps the draft wording
+            Assert.IsTrue(kind.IsDraft); // Needs teacher review
+            CollectionAssert.AreEqual(new[] { Episode.Plateaus }, kind.Landforms); // Starts on the Plateaus shelf only
+        } // Ends the card check
 
         [Test] // Checks the saved badge order
         public void OlderBadgeIds_DidNotMove() // The Plateaus badges come last
@@ -301,6 +351,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         { // Starts the collection check
             var p = new PlayerProgress(); // A brand new profile
             var kinds = ItemCatalog.All.Where(k => k.BelongsTo(Episode.Plateaus)).ToArray(); // The Plateaus shelf
+            Assert.AreEqual(36, kinds.Length); // All 36 kinds are needed
             foreach (var kind in kinds.Take(kinds.Length - 1)) p.RecordFoundKind(kind.Id); // Finds all but the last kind
             Assert.IsFalse(Earned("plateau_collector", p)); // One kind is still missing
             p.RecordFoundKind(kinds.Last().Id); // Finds the last kind
