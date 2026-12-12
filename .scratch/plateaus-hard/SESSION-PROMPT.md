@@ -1,3 +1,5 @@
+> **Superseded (2026-11-24):** the user chose a Codex build. Use `CODEX-PROMPT.md` and `CODEX-START.md`. This file is kept only as a record.
+
 # Next session: build Plateaus Hard 1–7 and the Completion Screen (D-074)
 
 Paste everything below the line into a fresh Claude Code session in `D:\LandGrand\LandGrand`. Paste it again after each `/clear`; the prompt finds the next ticket by itself.

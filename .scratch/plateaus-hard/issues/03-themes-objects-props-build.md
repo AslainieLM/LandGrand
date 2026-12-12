@@ -11,13 +11,13 @@
 7. **Regression check:** compare against `HEAD` the Mountains Easy 2 and Mossy Forest scenes (vents), the Mountains Normal gust scenes, the Hills Easy 3 and Plateaus Normal 2 scenes (sand), Plains Hard (herds, frost) and Plateaus Normal (llamas, salt crust, cable cars). Positions, sprites and timings must be identical (ignore the order the scene file lists objects in). Report the result.
 
 **Checklist**
-- [ ] `PlateausHard1`–`PlateausHard7` are built and in Build Settings, with `bgm_plateaus` and `amb_highwind_hard`
-- [ ] Old vents, gusts, sand, herds, ice and platforms unchanged
-- [ ] No per-level or per-theme `if` in play scripts
-- [ ] EditMode tests pass (report the count)
+- [x] `PlateausHard1`–`PlateausHard7` are built and in Build Settings, with `bgm_plateaus` and `amb_highwind_hard`
+- [x] Old vents, gusts, sand, herds, ice and platforms unchanged
+- [x] No per-level or per-theme `if` in play scripts
+- [x] EditMode tests pass (report the count)
 
 **Blocked by:** 01, 02
 
-**Status:** open
+**Status:** done (2026-11-24, 585 tests)
 
 **Builder to run:** **LandGrand > Build Levels**, **Build Lesson Scene**, **Build Selection Scenes**

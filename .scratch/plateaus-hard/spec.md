@@ -2,7 +2,7 @@
 
 Planned on 2026-11-24 in a grilling session (16 questions), from the D-072 outline. The user accepted every recommendation: "Go with your recommendations for Q1 to Q16, and choose the best option", then "Yes, record and plan".
 
-**Build split:** Claude made the art, backgrounds, sounds and bot-checked layouts. **Claude Code sessions build the C#**, one ticket per session, from `SESSION-PROMPT.md` / `BUILD-START.md` (the Plains Hard route). Then a `/code-review`, then the user plays the checklist.
+**Build split:** Claude made the art, backgrounds, sounds and bot-checked layouts. **Codex builds the C#** from `CODEX-PROMPT.md` / `CODEX-START.md` (the Plateaus Normal route; the user switched from Claude Code sessions on 2026-11-24: "Yes, write for Codex"). Then a Claude review, then the user plays the checklist.
 
 This is the last episode. After Plateaus Hard 7 every landform can be complete, and the **Completion Screen** ends the playthrough (manuscript P069, Figure 4E).
 

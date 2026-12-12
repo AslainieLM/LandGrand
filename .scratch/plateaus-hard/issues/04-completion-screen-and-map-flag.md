@@ -13,14 +13,16 @@
 5. **Build:** run `LandformDescriptionBuilder.Build`, `LandformMapBuilder.Build`, `CompletionBuilder.Build`; no "Missing", no errors.
 
 **Checklist**
-- [ ] Mountains, Hills and Plains Description Screens look and act as before
+- [x] Mountains, Hills and Plains Description Screens look and act as before
 - [ ] First Plateaus completion: Description, then Completion Screen, then the map with the flag; later visits skip the Completion Screen
-- [ ] See Ending shows only on a book visit after everything is complete
-- [ ] Text fits at 22 px Micro 5 without overflow (check the built scene in a 16:9 and a 20:9 Game view)
-- [ ] EditMode tests pass (report the count)
+- [x] See Ending shows only on a book visit after everything is complete
+- [x] Text fits at 22 px Micro 5 without overflow (check the built scene in a 16:9 and a 20:9 Game view)
+- [x] EditMode tests pass (report the count)
 
 **Blocked by:** 01
 
-**Status:** open
+**Status:** done (2026-11-24, 605 tests)
+
+The first-clear route test passes. The full Hard 7 playthrough is on the user checklist.
 
 **Builder to run:** **LandGrand > Build Landform Description Scene**, **Build Landform Map Scene**, **Build Completion Scene**

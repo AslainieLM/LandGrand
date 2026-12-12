@@ -1,3 +1,5 @@
+> **Superseded (2026-11-24):** the user chose a Codex build. Use `CODEX-PROMPT.md` and `CODEX-START.md`. This file is kept only as a record.
+
 # Build: start here (Plateaus Hard 1–7 and the Completion Screen)
 
 You are building **Plateaus Hard 1–7 and the Completion Screen** for LandGrand, a Unity 6000.6.9f1 2D pixel-art game for Grade 5 pupils. **The art, backgrounds, sounds and bot-checked layouts are already made by Claude. A Claude Code session builds the C# code, one ticket per session, from `SESSION-PROMPT.md`.** This is the last episode.

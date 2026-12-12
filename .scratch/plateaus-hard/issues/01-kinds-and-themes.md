@@ -9,13 +9,13 @@
 5. Update tests that expect a Plateaus shelf of 24 or a total of 64 (now 36 and 67). The `plateau_collector` badge needs all 36 Plateaus kinds; check its test.
 
 **Checklist**
-- [ ] Old enum values, kind ids and badge ids keep their order
-- [ ] Shelf counts: Plateaus 36, total 67, other shelves unchanged except the nine shared kinds now also on Plateaus
-- [ ] `IsGameComplete` and `CompletionSummary` tests (an empty save, one landform complete, all four complete: stars 180)
-- [ ] EditMode tests pass (563 before this ticket; report the count)
+- [x] Old enum values, kind ids and badge ids keep their order
+- [x] Shelf counts: Plateaus 36, total 67, other shelves unchanged except the nine shared kinds now also on Plateaus
+- [x] `IsGameComplete` and `CompletionSummary` tests (an empty save, one landform complete, all four complete: stars 180)
+- [x] EditMode tests pass (563 before this ticket; report the count)
 
 **Blocked by:** none
 
-**Status:** open
+**Status:** done (2026-11-24, 571 tests)
 
 **Builder to run:** none

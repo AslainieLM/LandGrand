@@ -7,12 +7,12 @@
 3. `PlateausHardLevelsTests.cs` like `PlainsHardLevelsTests.cs`: sizes, checkpoints, 9 pickups, one secret at y >= 72, the kinds per level, banner and goal text, lesson lines at most 44 characters, the Plateaus Hard badges now reachable (`mesa_ranger`, `world_plateaus`, `steady_plateaus`, `plateau_master`, `land_grand_champion`).
 
 **Checklist**
-- [ ] Every number matches `layouts.md` (report any change and why; never change one silently)
-- [ ] Next Level and Next Episode: Plateaus Hard 7 has no next landform, so the Result Screen shows no Next Episode button; check `NextPlayableAfter`
-- [ ] EditMode tests pass (report the count)
+- [x] Every number matches `layouts.md` (report any change and why; never change one silently)
+- [x] Next Level and Next Episode: Plateaus Hard 7 has no next landform, so the Result Screen shows no Next Episode button; check `NextPlayableAfter`
+- [x] EditMode tests pass (report the count)
 
 **Blocked by:** 01
 
-**Status:** open
+**Status:** done (2026-11-24, 579 tests)
 
 **Builder to run:** none
