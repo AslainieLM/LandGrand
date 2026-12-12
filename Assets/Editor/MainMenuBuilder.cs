@@ -74,6 +74,7 @@ public static class MainMenuBuilder
         ppc.refResolutionY = 270; // Screen is 270 pixels tall
         ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture; // Draw small, then scale up evenly
         ppc.cropFrame = PixelPerfectCamera.CropFrame.None; // Fill the whole phone screen
+        camGo.AddComponent<LandGrand.ScreenFit>(); // Fills any phone or tablet
         camGo.AddComponent<AudioListener>(); // Lets the player hear sounds
 
         CampBackground(); // The base camp in golden afternoon light (D-054)
@@ -89,13 +90,13 @@ public static class MainMenuBuilder
 
         // No title here: the Start Screen shows the LAND GRAND title, so the menu stays clean (D-054).
 
-        // Music: the calm menu loop (a quieter relative of Quest) and the wind-and-birds ambience.
+        // Music: the jolly menu loop (D-081) and the wind-and-birds ambience.
         var music = new GameObject("Music").AddComponent<StartScreenMusic>(); // Music player
-        music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "bgm_mainmenu.ogg"); // Calm menu music, made by Tools/Audio/make_menu_music.py
+        music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "bgm_mainmenu.ogg"); // Menu music, made by Tools/Audio/make_game_music.py
         music.ambience = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "amb_wind_birds.ogg"); // Wind and birds
-        music.musicVolume = 0.40f; // Base music loudness: about 2 dB softer than Quest on the start screen
+        music.musicVolume = 0.40f; // Base music loudness: softer than the start screen
         music.ambienceVolume = 0.30f; // Base ambience loudness, a little lower so the menu stays calm
-        if (music.music == null) Debug.LogError($"Missing {AudioFolder}bgm_mainmenu.ogg. Run Tools/Audio/make_menu_music.py."); // Warn if the music file is missing
+        if (music.music == null) Debug.LogError($"Missing {AudioFolder}bgm_mainmenu.ogg. Run: python Tools/Audio/make_game_music.py"); // Warn if the music file is missing
         if (music.ambience == null) Debug.LogError($"Missing {AudioFolder}amb_wind_birds.ogg"); // Warn if the ambience file is missing
 
         // Event system: sends taps and clicks to the buttons.
@@ -124,7 +125,7 @@ public static class MainMenuBuilder
 
         // Player badge (D-052, D-054): portrait, name, stars and found items. The whole card opens the Profile.
         var badgeC = new Vector2(81f, 28f); // Middle of the badge, x 6 to 156, y 6 to 50
-        var badge = Panel("Player badge", mainButtons, badgeC, new Vector2(150f, 44f)); // Cream card
+        var badge = Panel("Player badge", PixelSceneKit.Dock("Badge Dock", mainButtons, -1, 1), badgeC, new Vector2(150f, 44f)); // Cream card
         var profile = badge.gameObject.AddComponent<Button>(); // The whole card is one button
         profile.transition = Selectable.Transition.None; // The card keeps its colour; a tint would turn it grey while the menu turns taps off during its entrance
         profile.navigation = new Navigation { mode = Navigation.Mode.None }; // No arrow-key moving between buttons
@@ -138,13 +139,14 @@ public static class MainMenuBuilder
         var profileFound = ReadingLabel("Found", badge, "0/0", new Vector2(132f, 39f), badgeC, new Vector2(44f, 22f), Ink, TextAlignmentOptions.MidlineLeft); // Item kinds found out of all, x 110 to 154, same font
 
         // Icon buttons top-right, each with its name under it, 62 apart so "Settings" and "Tutorial" never touch.
-        var settings = IconButton("Settings", mainButtons, "settings_icon", 330f); // Gear: opens Settings
-        var tutorial = IconButton("Tutorial", mainButtons, "tutorial_icon", 392f); // Open book: opens Tutorial
-        var exit = IconButton("Exit", mainButtons, "exit_icon", 454f); // Door: asks "Exit game?"
+        var iconDock = PixelSceneKit.Dock("Icon Dock", mainButtons, 1, 1); // Moves the icons to the top-right corner of the phone
+        var settings = IconButton("Settings", iconDock, "settings_icon", 330f); // Gear: opens Settings
+        var tutorial = IconButton("Tutorial", iconDock, "tutorial_icon", 392f); // Open book: opens Tutorial
+        var exit = IconButton("Exit", iconDock, "exit_icon", 454f); // Door: asks "Exit game?"
 
         // Big PLAY at the bottom, over the grass. It sits in a holder that bobs by one pixel, so it gently calls the player.
         var playC = new Vector2(240f, 236f); // Middle of PLAY, x 172 to 308, y 218 to 254
-        var playHolder = Rect("Play holder", mainButtons, playC, CanvasCenter); // Bobs; PLAY itself slides in on entry
+        var playHolder = Rect("Play holder", PixelSceneKit.Dock("Play Dock", mainButtons, 0, -1), playC, CanvasCenter); // Bobs; PLAY itself slides in on entry
         var bob = playHolder.gameObject.AddComponent<PixelBob>(); // Up and down by one pixel
         bob.pixelsPerUnit = 1f; // UI units are pixels
         bob.periodSeconds = 1.6f; // A little quicker than the old title bob
@@ -283,7 +285,7 @@ public static class MainMenuBuilder
     internal static void CampBackground() // Makes the camp layers and its small animations
     {
         var camp = new GameObject("Base camp").transform; // Parent for everything in the camp
-        Still("Sky", "C0_sky", 0, camp); // Sky and sun
+        Still("Sky", "C0_sky_wide", 0, camp); // Sky and sun
         var clouds = new GameObject("Clouds").AddComponent<ParallaxLayer>(); // Drifts the clouds sideways
         clouds.transform.SetParent(camp, false); // Keep it in the camp
         clouds.speedPixelsPerSecond = 1.5f; // Slow drift
@@ -291,9 +293,9 @@ public static class MainMenuBuilder
         clouds.widthPixels = 960f; // The cloud strip is two screens wide and loops
         clouds.pixelsPerUnit = PPU; // Same pixel size as the sprites
         Renderer("Art", S("Camp/C1_clouds"), 10, clouds.transform); // The cloud picture
-        Still("Peaks", "C2_peaks", 20, camp); // Snowy peaks
-        Still("Forest", "C3_forest", 30, camp); // Pine band
-        Still("Camp", "C4_camp", 40, camp); // Clearing, tent, map board, log and fire pit
+        Still("Peaks", "C2_peaks_wide", 20, camp); // Snowy peaks
+        Still("Forest", "C3_forest_wide", 30, camp); // Pine band
+        Still("Camp", "C4_camp_wide", 40, camp); // Clearing, tent, map board, log and fire pit
         Animated("Campfire", "fire_", 4, 8f, new Vector2(172f, 188f), 50, camp); // Flames on the fire pit (logs at y 197)
         Animated("Sparks", "embers_", 6, 8f, new Vector2(172f, 162f), 51, camp); // Sparks rising above the flames
         Animated("Explorer", "explorer_stand_", 2, 1.5f, new Vector2(118f, 180f), 52, camp); // The start-screen explorer standing on the grass a little away from the fire (feet at y 202), facing it, breathing slowly
@@ -308,7 +310,7 @@ public static class MainMenuBuilder
         fill.topY = -135f / PPU; // Starts at the bottom edge of the art
     }
 
-    static void Still(string name, string sprite, int order, Transform parent) // One still 480x270 camp layer, centred on the screen
+    static void Still(string name, string sprite, int order, Transform parent) // One still 672x360 camp layer, wide and tall enough for any phone or tablet, centred on the screen
     {
         Renderer(name, S("Camp/" + sprite), order, parent).transform.position = Px(240f, 135f); // Its middle is the middle of the screen
     }

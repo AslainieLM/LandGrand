@@ -49,6 +49,7 @@ public static class StartScreenBuilder
         ppc.refResolutionY = 270; // Screen is 270 pixels tall
         ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture; // Draw small, then scale up evenly
         ppc.cropFrame = PixelPerfectCamera.CropFrame.None; // Fill the whole phone screen
+        camGo.AddComponent<LandGrand.ScreenFit>(); // Fills any phone or tablet
         camGo.AddComponent<AudioListener>(); // Lets the player hear sounds
 
         // Background layers.
@@ -141,7 +142,7 @@ public static class StartScreenBuilder
 
         // Background music and ambience (seamless loops, fade in on start, fade out on tap).
         var music = new GameObject("Music").AddComponent<StartScreenMusic>(); // Music player
-        music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "bgm_startscreen.ogg"); // Quest music
+        music.music = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "bgm_startscreen.ogg"); // Start-screen music, made by Tools/Audio/make_game_music.py (D-079)
         music.ambience = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "amb_wind_birds.ogg"); // Wind and birds
         music.musicVolume = 0.55f; // Base music loudness
         music.ambienceVolume = 0.35f; // Base ambience loudness
