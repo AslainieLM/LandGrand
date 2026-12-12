@@ -45,6 +45,8 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         /// <summary>True when all 15 levels of this landform are cleared.</summary>
         public bool IsEpisodeComplete(Episode e) => AllCleared(e, Difficulty.Easy) && AllCleared(e, Difficulty.Normal) && AllCleared(e, Difficulty.Hard); // Needs all three difficulties
 
+        public bool IsGameComplete => ((Episode[])Enum.GetValues(typeof(Episode))).All(IsEpisodeComplete); // Every landform must be clear
+
         /// <summary>True when this landform can be opened from the map.</summary>
         public bool IsEpisodeUnlocked(Episode e) => e == Episode.Mountains || (e > Episode.Mountains && e <= Episode.Plateaus && IsEpisodeComplete(e - 1)); // Mountains starts open; the others need the earlier landform
 
