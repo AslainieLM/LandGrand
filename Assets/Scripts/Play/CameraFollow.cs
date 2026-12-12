@@ -10,7 +10,6 @@ namespace LandGrand.Play // Level play scripts live here
     {
         public ExplorerMotor target; // The explorer to follow
         public LevelGeometry geometry; // Gives the level width
-        public float viewWidth = 480f; // Screen width in pixels
         public float centerY = 85f; // Camera middle height in level pixels (puts the ground line 50 pixels above the bottom)
         public float lookAhead = 40f; // How far right of the explorer the camera looks (the trail goes right)
         public float smoothSeconds = 0.15f; // How quickly the camera catches up
@@ -23,13 +22,13 @@ namespace LandGrand.Play // Level play scripts live here
         void LateUpdate() // Runs after the explorer moved this frame
         {
             x = Mathf.SmoothDamp(x, Target(), ref speed, smoothSeconds); // Glide toward the target
-            var p = LevelGeometry.ToWorld(Mathf.Round(x), centerY); // Whole pixels only
+            var p = LevelGeometry.ToWorld(Mathf.Round(x), centerY + (ScreenFit.View.Height - LandGrand.Rules.ScreenView.BaseHeight) / 2); // Whole pixels only; a tablet shows its extra height as sky
             transform.position = new Vector3(p.x, p.y, transform.position.z); // Keep the camera's distance
         }
 
         float Target() // Where the camera middle should be
         {
-            float half = viewWidth / 2f; // Half the screen
+            float half = ScreenFit.View.Width / 2f; // Half of what this phone shows
             float want = target.Position.x + lookAhead; // A little ahead of the explorer
             return Mathf.Clamp(want, half, Mathf.Max(half, geometry.width - half)); // Never show past the level's ends
         }

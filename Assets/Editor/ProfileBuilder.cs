@@ -210,7 +210,7 @@ public static class ProfileBuilder // Makes the Profile scene
     {
         var c = K.CanvasCenter; // The card is centred on the screen
         var holder = M.Rect("Item card", root, c, c); // Holder: dark backdrop and the card
-        holder.sizeDelta = new Vector2(480f, 270f); // Covers the screen
+        K.CoverScreen(holder); // Covers the screen
         var dim = holder.gameObject.AddComponent<Image>(); // Dark backdrop
         dim.color = new Color(0f, 0f, 0f, 0.55f); // See-through black, as in the level
         dim.raycastTarget = true; // Catches taps outside the card
@@ -237,7 +237,7 @@ public static class ProfileBuilder // Makes the Profile scene
     {
         var c = K.CanvasCenter; // Full-screen holder centre
         var holder = M.Rect("Name", root, c, c); // Holder: dark backdrop and the panel
-        holder.sizeDelta = new Vector2(480f, 270f); // Covers the screen
+        K.CoverScreen(holder); // Covers the screen
         var dim = holder.gameObject.AddComponent<Image>(); // Dark backdrop
         dim.color = new Color32(31, 26, 36, 140); // Same see-through dark as the Main Menu
         dim.raycastTarget = true; // Blocks taps on the Profile while the panel is open

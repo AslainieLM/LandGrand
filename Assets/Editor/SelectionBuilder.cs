@@ -94,7 +94,7 @@ public static class SelectionBuilder // Makes the difficulty and level selection
         controller.title = title; // Title picture
         controller.titles = Landforms.Select(n => S($"Titles/title_{n}")).ToArray(); // One title per landform
         controller.backButton = K.BackIcon(root); // Back icon, top-left corner (made last, so it is on top)
-        controller.bookButton = DescriptionArt.Button("Book", root, "btn_book_icon", new Vector2(462f, 16f)); // Mirrors the Back icon
+        controller.bookButton = DescriptionArt.Button("Book", K.Dock("Book Dock", root, 1, 1), "btn_book_icon", new Vector2(462f, 16f)); // Mirrors the Back icon
         Save(scene, DifficultyPath, MapPath); // Save and add to the build list after the map
     }
 
@@ -139,11 +139,11 @@ public static class SelectionBuilder // Makes the difficulty and level selection
     internal static Transform Backdrop(string canvasName, out LandGrand.StartScreen.StartScreenMusic music, out CanvasGroup group) // Shared start of both scenes (the Lesson Screen uses it too)
     {
         var ppc = K.Camera(); // The same 480x270 pixel-perfect view as the other screens
-        var picture = M.Renderer("Landform", S("bg_mountains"), 0, null); // The landform picture; Mountains until the screen opens
+        var picture = M.Renderer("Landform", S("bg_mountains_wide"), 0, null); // The landform picture; Mountains until the screen opens
         picture.transform.position = M.Px(240f, 135f); // It fills the screen
         var backdrop = picture.gameObject.AddComponent<LandGrand.LandformBackdrop>(); // Shows the picked landform's picture and life when the screen opens (D-063)
         backdrop.picture = picture; // The picture to swap
-        backdrop.pictures = Landforms.Select(n => S("bg_" + n)).ToArray(); // Mountains, Hills, Plains, Plateaus, in Episode order
+        backdrop.pictures = Landforms.Select(n => S("bg_" + n + "_wide")).ToArray(); // Mountains, Hills, Plains, Plateaus, in Episode order
         backdrop.lifeSets = MenuLife(); // One life set per landform, in the same order
         music = K.MenuMusic(); // Calm menu music and wind-and-birds ambience
         K.Events(); // Sends taps to the buttons

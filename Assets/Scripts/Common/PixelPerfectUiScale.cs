@@ -5,8 +5,8 @@ using UnityEngine.UI; // Gives access to CanvasScaler
 namespace LandGrand
 {
     /// <summary>
-    /// Scales the UI by the same whole number as the Pixel Perfect Camera scales the game art.
-    /// Then one UI pixel is always exactly one art pixel, so pixel letters never come out uneven.
+    /// Scales the UI by the same zoom as ScreenFit gives the game art, so both fill the phone.
+    /// Then one UI pixel is always exactly one art pixel. On some phones the zoom is not a whole number.
     /// </summary>
     [RequireComponent(typeof(CanvasScaler))] // This script needs a CanvasScaler on the same object
     public class PixelPerfectUiScale : MonoBehaviour
@@ -29,12 +29,7 @@ namespace LandGrand
 
         void Apply() // Gives the UI the same zoom as the camera
         {
-            // Work out the zoom the same way the Pixel Perfect Camera does (PixelPerfectCameraInternal).
-            // Reading pixelCamera.pixelRatio here crashed: in Awake the camera may not have set itself up yet.
-            int refX = pixelCamera != null ? pixelCamera.refResolutionX : 480; // Game width in art pixels
-            int refY = pixelCamera != null ? pixelCamera.refResolutionY : 270; // Game height in art pixels
-            int zoom = Mathf.Min(Screen.width / refX, Screen.height / refY); // Biggest whole zoom that fits both ways
-            if (zoom < 1) zoom = 1; // Never smaller than one
+            float zoom = ScreenFit.View.Scale; // The same zoom the camera uses to fill the phone
             if (!Mathf.Approximately(scaler.scaleFactor, zoom)) scaler.scaleFactor = zoom; // Only change it when it is different
         }
     }
