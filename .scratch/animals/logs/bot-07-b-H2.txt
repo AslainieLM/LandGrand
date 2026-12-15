@@ -1,0 +1,6 @@
+   H2 Sierra Madre proposal: pickup ledge 620,88 (from 1732); shortcut ledge 5860,88 width 160
+H2 Sierra Madre proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 119.9-123.6 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: diorite@652
+   cover H2 Sierra Madre proposal: fairness PASS, targets met
+      traps 31 (added 5); combinations 5 [Monitor@500+gust, Monitor@5700+pit, Monitor@8600+pit, LuzonHornbill@7400+spikes, LuzonHornbill@3300+gust]; final challenge yes; animal types 2
+      bounce pickups [diorite@652]; bounce shortcut ledges [5860]; hidden [gold@7804]; flees in 16 runs 0; late player caught by an animal 0/16

@@ -55,7 +55,7 @@ namespace LandGrand.Rules.Tests // Tests the plain level data
         { // Opens the check
             var level = Normal(number); // Reads the described trail
             var layout = level.Layout; // Reads each object list
-            var batSpans = layout.Bats.Select(b => (Left: b.Center.X - b.RadiusX - Bat.Width / 2, Width: b.RadiusX * 2 + Bat.Width)).ToArray(); // Covers the full reach of each loop
+            var batSpans = layout.Animals.Select(a => (Left: a.X0 - AnimalRun.GroundWidth / 2f, Width: a.X1 - a.X0 + AnimalRun.GroundWidth)).ToArray(); // Covers the full reach of each loop; bats are animals since D-087
             foreach (Spot flag in level.Checkpoints) // Checks both safe flags
             { // Opens one flag
                 Assert.IsFalse(level.Hazards.Any(h => Overlaps(flag.X - 100f, flag.X + 100f, h.Place.X, h.Width))); // Pits and spikes stay away
@@ -90,9 +90,9 @@ namespace LandGrand.Rules.Tests // Tests the plain level data
             Assert.AreEqual(pool.X, raft.WaterX); // This raft floats over the pool
             Assert.IsFalse(island.Hazards.Any(h => Overlaps(pool.X - 80f, pool.X + pool.Width + 80f, h.Place.X, h.Width))); // The pool is safe and clear
             var cave = Normal(2); // First gentle bat level
-            var bat = cave.Layout.Bats.First(); // The practice bat
-            float batReach = bat.RadiusX + Bat.Width / 2f + 80f; // Covers the bat's hit box and surrounding path
-            Assert.IsFalse(cave.Hazards.Any(h => Overlaps(bat.Center.X - batReach, bat.Center.X + batReach, h.Place.X, h.Width))); // Has clear ground both ways
+            var bat = cave.Layout.Animals.First(); // The practice bat
+            float batReach = AnimalRun.FlitterWidth / 2f + 80f; // Covers the bat's hit box and surrounding path
+            Assert.IsFalse(cave.Hazards.Any(h => Overlaps(bat.X0 - batReach, bat.X1 + batReach, h.Place.X, h.Width))); // Has clear ground both ways
             Assert.AreEqual(1, Normal(3).Layout.Currents.First().Direction); // The first current helps travel to the right
             var chimney = Normal(5); // First balloon level
             var balloon = chimney.Layout.MovingPlatforms.First(); // The practice balloon
@@ -103,7 +103,7 @@ namespace LandGrand.Rules.Tests // Tests the plain level data
         public void WaterBatsCurrentsAndBalloonsAreOnTheirAuthoredTrails() // Checks the mix without placing anything on old trails
         { // Opens the check
             CollectionAssert.AreEqual(new[] { 4, 0, 0, 1, 0 }, All.Select(l => l.Layout.Floats.Count)); // Rafts in N1 and N4
-            CollectionAssert.AreEqual(new[] { 0, 3, 0, 1, 0 }, All.Select(l => l.Layout.Bats.Count)); // Bats in N2 and N4
+            CollectionAssert.AreEqual(new[] { 0, 3, 0, 1, 0 }, All.Select(l => l.Layout.Animals.Count(a => a.Kind == AnimalKind.Bat))); // Bats in N2 and N4
             CollectionAssert.AreEqual(new[] { 0, 0, 3, 1, 0 }, All.Select(l => l.Layout.Currents.Count)); // Currents in N3 and N4
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 4 }, All.Select(l => l.Layout.MovingPlatforms.Count)); // Balloons in N5 alone
             CollectionAssert.AreEqual(new[] { 3, 0, 0, 1, 0 }, All.Select(l => l.Hazards.Count(h => h.IsWater && h.Type == HazardType.Pit))); // Marks the four water pits
@@ -152,7 +152,7 @@ namespace LandGrand.Rules.Tests // Tests the plain level data
                 var layout = level.Layout; // Reads its object data
                 Assert.IsEmpty(layout.Pools, level.SceneName); // No practice water
                 Assert.IsEmpty(layout.Floats, level.SceneName); // No rafts
-                Assert.IsEmpty(layout.Bats, level.SceneName); // No gentle bats
+                Assert.IsFalse(layout.Animals.Any(a => a.Kind == AnimalKind.Bat), level.SceneName); // No gentle bats
                 Assert.IsEmpty(layout.Currents, level.SceneName); // No river strips
                 Assert.IsFalse(layout.MovingPlatforms.Any(p => p.IsVertical), level.SceneName); // No balloons
                 Assert.IsNull(layout.AmbienceOverride, level.SceneName); // Keeps its table ambience

@@ -1,0 +1,98 @@
+MountainsHard1: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 98.5-100.3 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+   ledges that need the vent: 3900 4040 4180; goal without vent: goal
+   cover MountainsHard1: fairness PASS, targets not met
+      traps 20 (added 0); combinations 5 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target no bounce shortcut
+MountainsHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 114.2-118.0 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+   ledges that need the vent: 2240; goal without vent: goal
+   cover MountainsHard7: fairness PASS, targets not met
+      traps 29 (added 5); combinations 5 [Nene@480+spikes, Nene@5150+spikes, Nene@7400+gust, Hawk@6800+spikes, Hawk@4400+ice]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges [5310]; hidden [gabbro@6732]; flees in 16 runs 64; late player caught by an animal 0/16
+      target no bounce pickup
+HillsEasy1: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 49.8-49.8 s; pickups 5/5 ; unreachable ledges []; lint [5 pickups, needs 9; Hard needs 3 checkpoints]
+   cover HillsEasy1: fairness FAIL, targets not met
+      traps 3 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: 5 pickups, needs 9
+      FAIL lint: Hard needs 3 checkpoints
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 0 animal type (want 2)
+HillsNormal3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 73.6-73.6 s; pickups 7/7 ; unreachable ledges []; lint []
+   cover HillsNormal3: fairness PASS, targets not met
+      traps 6 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 2-3)
+      target no combination
+      target no animal
+HillsHard4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 111.8-115.5 s; pickups 9/9 ; unreachable ledges []; lint []
+   cover HillsHard4: fairness PASS, targets not met
+      traps 20 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 0 animal type (want 2)
+PlainsEasy1: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 49.8-49.8 s; pickups 5/5 ; unreachable ledges []; lint [5 pickups, needs 9; Hard needs 3 checkpoints]
+   cover PlainsEasy1: fairness FAIL, targets not met
+      traps 3 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: 5 pickups, needs 9
+      FAIL lint: Hard needs 3 checkpoints
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 0 animal type (want 2)
+PlainsNormal3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 74.7-74.7 s; pickups 7/7 ; unreachable ledges []; lint []
+   cover PlainsNormal3: fairness PASS, targets not met
+      traps 6 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 2-3)
+      target no combination
+      target no animal
+PlainsHard4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 98.6-98.6 s; pickups 9/9 ; unreachable ledges []; lint []
+   cover PlainsHard4: fairness PASS, targets not met
+      traps 20 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 0 animal type (want 2)
+PlateausHard1: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 98.6-98.6 s; pickups 9/9 ; unreachable ledges []; lint []
+   ledges that need the vent: 1840 5040 8260; goal without vent: goal
+   cover PlateausHard1: fairness PASS, targets not met
+      traps 18 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 0 animal type (want 2)
+PlateausHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 103.4-107.2 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+   cover PlateausHard7: fairness PASS, targets not met
+      traps 22 (added 0); combinations 0 []; final challenge no; animal types 1
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 53; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 1 animal type (want 2)

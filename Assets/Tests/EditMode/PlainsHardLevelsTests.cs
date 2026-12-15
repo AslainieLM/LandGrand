@@ -60,21 +60,21 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
             Assert.AreEqual(800f, hay.End); // Ends on the left
             Assert.AreEqual(-1, hay.Direction); // Rolls toward the explorer
             Assert.IsFalse(Hard(1).Hazards.Any(h => Overlaps(680f, 1120f, h.Place.X, h.Width))); // Leaves clear practice ground
-            var herd = Hard(2).Layout.Bats.First(); // Reads the first herd
-            Assert.AreEqual(new Spot(650f, 6f), herd.Center); // Walks on the practice stretch
+            var herd = Hard(2).Layout.Animals.First(); // Reads the first herd
+            Assert.AreEqual((AnimalKind.Wildebeest, 602f, 698f), (herd.Kind, herd.X0, herd.X1)); // Walks on the practice stretch, 48 px each side of 650 (D-087)
             Assert.IsEmpty(Hard(2).Layout.Logs); // Herds are the only new object in the Serengeti
         } // Ends the check
 
         [Test] // Checks every herd shape
-        public void HerdsWalkOnTheGround() // A herd is the bat rule on the ground
+        public void HerdsWalkOnTheGround() // A herd is a gentle walker on the ground (D-087)
         { // Opens the check
-            foreach (var number in new[] { 2, 3, 7 }) // The three herd trails
+            foreach (var (number, kind) in new[] { (2, AnimalKind.Wildebeest), (3, AnimalKind.Cattle), (7, AnimalKind.Horse) }) // The three herd trails
             { // Opens the trail check
-                var herds = Hard(number).Layout.Bats; // Reads the herds
+                var herds = Hard(number).Layout.Animals; // Reads the herds
                 Assert.IsNotEmpty(herds); // Each herd trail has herds
-                Assert.IsTrue(herds.All(h => h.Center.Y == 6f && h.RadiusY == 0f && h.RadiusX == 48f)); // Centre y 6, no up-down move, 48 px sideways
+                Assert.IsTrue(herds.All(h => h.Kind == kind && h.Move == AnimalMove.Walker && !h.Dangerous && h.X1 - h.X0 == 2f * Animal.HerdReach)); // Gentle walkers, 48 px each side
             } // Ends the trail check
-            Assert.IsTrue(Hard(5).Layout.Bats.All(b => b.Center.Y == 16f && b.RadiusX == 24f && b.RadiusY == 12f)); // Nullarbor keeps flying bats
+            Assert.IsTrue(Hard(5).Layout.Animals.All(b => b.Kind == AnimalKind.Bat && b.Move == AnimalMove.Flitter && b.FlyY == 16f && b.X1 - b.X0 == 48f && b.RadiusY == 12f)); // Nullarbor keeps flying bats
         } // Ends the check
 
         [Test] // Checks the hay directions in trail order
@@ -103,7 +103,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
                 float x = flag.X; // Measures from the flag
                 Assert.IsFalse(level.Hazards.Any(h => Overlaps(x - 100f, x + 100f, h.Place.X, h.Width))); // Keeps pits and spikes away
                 Assert.IsFalse(layout.CrumbleLedges.Any(c => Overlaps(x - 100f, x + 100f, c.X, CrumbleLedge.Width))); // Keeps crumbling ledges away
-                Assert.IsFalse(layout.Bats.Any(b => Overlaps(x - 100f, x + 100f, b.Center.X - b.RadiusX - Bat.Width / 2f, b.RadiusX * 2f + Bat.Width))); // Covers each full bat or herd walk
+                Assert.IsFalse(layout.Animals.Any(a => Overlaps(x - 100f, x + 100f, a.X0 - AnimalRun.GroundWidth / 2f, a.X1 - a.X0 + AnimalRun.GroundWidth))); // Covers each full bat or herd walk; both are animals since D-087
                 Assert.IsFalse(layout.IceZones.Any(i => Overlaps(x - 40f, x + 40f, i.X, i.Width))); // Keeps frozen ground away
                 Assert.IsFalse(layout.Currents.Any(c => Overlaps(x - 40f, x + 40f, c.X, c.Width))); // Keeps currents away
                 Assert.IsFalse(layout.Boulders.Any(b => b.X <= x && x <= b.X + b.Width)); // Keeps the flag off boulders
@@ -129,7 +129,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         { // Opens the check
             CollectionAssert.AreEqual(new[] { 9, 0, 5, 0, 0, 0, 4 }, All.Select(l => l.Layout.Logs.Count)); // Counts the hay bales
             CollectionAssert.AreEqual(new[] { 3, 0, 0, 0, 0, 0, 0 }, All.Select(l => l.Layout.StrawPiles.Count)); // Counts the straw piles
-            CollectionAssert.AreEqual(new[] { 0, 6, 3, 0, 6, 0, 2 }, All.Select(l => l.Layout.Bats.Count)); // Counts the herds and bats
+            CollectionAssert.AreEqual(new[] { 0, 6, 3, 0, 6, 0, 2 }, All.Select(l => l.Layout.Animals.Count)); // Counts the herds and bats, which are animals since D-087
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 7, 0, 0, 4 }, All.Select(l => l.Layout.IceZones.Count)); // Counts the frozen stretches
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 2, 0, 12, 0 }, All.Select(l => l.Layout.Floats.Count)); // Counts the floats
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 11, 0, 11 }, All.Select(l => l.Layout.CrumbleLedges.Count)); // Counts the crumble ledges
@@ -208,7 +208,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
             var earlier = LevelCatalog.All.Except(All).Where(l => l.Episode != Episode.Plateaus).ToArray(); // Gets the older trails; Plateaus came after Plains Hard (D-072)
             Assert.AreEqual(38, earlier.Length); // Mountains 15, Hills 15, Plains Easy 3 and Plains Normal 5
             Assert.IsTrue(earlier.All(l => l.Layout.Theme < LevelTheme.Prairie)); // No old trail uses a Plains Hard theme
-            Assert.IsTrue(earlier.SelectMany(l => l.Layout.Bats).All(b => b.RadiusY > 0f)); // Old bats keep flying loops
+            Assert.IsTrue(earlier.SelectMany(l => l.Layout.Animals).Where(a => a.Kind == AnimalKind.Bat).All(a => a.Move == AnimalMove.Flitter && a.RadiusY > 0f)); // Old bats keep flying loops
             Assert.IsFalse(earlier.SelectMany(l => l.Pickups).Any(p => new[] { "chalk", "loess", "flint" }.Contains(p.Kind.Id))); // The new kinds only lie on Plains Hard
             Assert.AreEqual(0, earlier.Count(l => l.Episode == Episode.Plains && l.Difficulty == Difficulty.Hard)); // No older Plains Hard trail
         } // Ends the check

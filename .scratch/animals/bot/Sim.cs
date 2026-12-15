@@ -1,4 +1,4 @@
-using LandGrand.Rules; // the real Animal rule from the game (D-082)
+using Animal = LandGrand.Rules.Animal; using AnimalRun = LandGrand.Rules.AnimalRun; using AnimalTouch = LandGrand.Rules.AnimalTouch; using AnimalKind = LandGrand.Rules.AnimalKind; using AnimalMove = LandGrand.Rules.AnimalMove; using AnimalPose = LandGrand.Rules.AnimalPose; // only the animal types, so the bot's own records keep their names
 // Scratch physics bot for the animal trial, copied from Plateaus Hard (D-074): the Plateaus Normal sim unchanged, plus a vent launch counter.
 // Earlier note: scratch physics bot for Plateaus Easy (not project code). Plains Easy bot plus the cliff updraft (D-072).
 // Earlier note: scratch physics bot for Plains Easy. Hills Hard bot plus the straw bounce pile (D-069).
@@ -21,7 +21,7 @@ record Vent(float X);
 record Roller(float Spawn, float End, float Offset, int Dir = -1); // middle starts at Spawn, rolls toward End (Dir -1 left, +1 right), gone when the middle passes End
 record Ice(float X, float W);                        // icy ground from X to X + W
 record Sand(float X, float W);                       // soft sand from X to X + W
-record Pickup(string Kind, float X, float Y, bool Secret = false);
+record Pickup(string Kind, float X, float Y, bool Secret = false) { public bool Hidden { get; init; } } // Hidden: under leaves, shown by a perching bird (D-087)
 // New in Hills Normal:
 record Updraft(float X, float Top);                  // Plateaus Easy: cliff updraft, 32 wide from X; lifts the feet up to Top, then hovers
 record Straw(float X);                               // Plains Easy: straw bounce pile, solid 48x16, left edge X; landing on top launches the explorer
@@ -92,13 +92,14 @@ static class Rules {
 
 class Sim {
     public Lvl L; public float px, py, vx, vy, t, baseVx; public bool grounded, jumpedFromGround, airJumpUsed; float lastGrounded = -1;
-    public const float W = 12, H = 26, walk = 84, g = 900, maxFall = 420, jump = 290, dj = 230, coyote = 0.08f;
+    public const float W = 12, H = 26, walk = 96, g = 900, maxFall = 420, jump = 300, dj = 230, coyote = 0.08f;
     List<R> statics = new(); public List<R> spikes = new();
     float[] crumbleTouched; float[] crumbleBroke; int standingPlatform = -1; long[] rollSkipped;
     // new objects
     public float[] floatDepth, floatStand, floatOff; public int standFloat = -1, standBalloon = -1;
-    public AnimalRun[] animals; public int Calms, AnimalPushes; public bool HitByAnimal; float pushSpeed;
+    public AnimalRun[] animals; public int Calms, AnimalPushes, Landings; public bool HitByAnimal; float pushSpeed;
     public float[] batLast; public int[] batPushes; float pushLeft; int pushDir;
+    public static bool NoCalm; public int Flees; // NoCalm: landings on animals never count, so the goal must be reached without calming (D-087)
     public Sim(Lvl l, float t0 = 0) {
         L = l; t = t0; crumbleTouched = Enumerable.Repeat(-1f, l.Crumbles.Length).ToArray(); crumbleBroke = Enumerable.Repeat(-99f, l.Crumbles.Length).ToArray(); rollSkipped = Enumerable.Repeat(long.MinValue, l.Rollers.Length).ToArray();
         floatDepth = new float[l.Floats.Length]; floatStand = new float[l.Floats.Length]; floatOff = Enumerable.Repeat(99f, l.Floats.Length).ToArray();
@@ -184,13 +185,14 @@ class Sim {
             }
         }
         foreach (var a in animals) {
-            a.Update(dt, px); bool falling = vyMove < 0 && !wasGrounded;
+            a.Update(dt, px); bool falling = vyMove < 0 && !wasGrounded && !NoCalm;
             switch (a.Touch(px, py, W, H, falling)) {
                 case AnimalTouch.Calmed: Launch(AnimalRun.BounceSpeed); Calms++; break;
                 case AnimalTouch.Trap: HitByAnimal = true; break;
-                case AnimalTouch.Push: AnimalPushes++; pushLeft = AnimalRun.PushSeconds; pushSpeed = AnimalRun.PushDistance / AnimalRun.PushSeconds; pushDir = px < a.X ? -1 : 1; break;
+                case AnimalTouch.Push: AnimalPushes++; pushLeft = AnimalRun.PushSeconds; pushSpeed = a.Animal.PushDistance / AnimalRun.PushSeconds; pushDir = px < a.X ? -1 : 1; break;
             }
         }
+        if (!wasGrounded && grounded) { Landings++; foreach (var a in animals) { bool ran = a.Pose == AnimalPose.Run; a.Startle(px); if (!ran && a.Pose == AnimalPose.Run) Flees++; } } // D-087: a landing scares shy walkers within 80 px
         if (grounded && Math.Abs(py - (Rules.StrawH - 1)) < 0.5f && L.Straws.Any(k => px + W / 2 > k.X + 1 && px - W / 2 < k.X + Rules.StrawW - 1)) { Launch(Rules.StrawBounce); Bounces++; }
         if (grounded) foreach (var v in L.Vents) if (px > v.X && px < v.X + 24 && Math.Abs(py) < 0.5f && Rules.VentPuff(t)) { Launch(Rules.VentLaunch); VentLaunches++; }
     }

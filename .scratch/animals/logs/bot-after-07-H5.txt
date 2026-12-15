@@ -1,0 +1,5 @@
+MountainsHard5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 118.0-121.5 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: schist@662
+   cover MountainsHard5: fairness PASS, targets met
+      traps 31 (added 4); combinations 5 [Ibex@600+ice, Ibex@5200+ice, Ibex@8000+spikes, Chough@5850+pit, Chough@3300+ice]; final challenge yes; animal types 2
+      bounce pickups [schist@662]; bounce shortcut ledges [8160]; hidden [schist@5504]; flees in 16 runs 38; late player caught by an animal 0/16

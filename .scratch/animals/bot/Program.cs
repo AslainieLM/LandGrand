@@ -9,10 +9,10 @@
 // Earlier note: Hills Hard bot driver, reach searches, lint and self-checks (scratch, not project code).
 // Copied from the Hills Normal Program with: rolling logs in both directions, slippery mud stats, the Hard lint (9 pickups,
 // log runs on plain ground, nothing within 100 px of a checkpoint, a secret on a high ledge) and the Mountains Hard re-run.
-using LandGrand.Rules;
-static class Program {
+using Animal = LandGrand.Rules.Animal; using AnimalRun = LandGrand.Rules.AnimalRun; using AnimalTouch = LandGrand.Rules.AnimalTouch; using AnimalKind = LandGrand.Rules.AnimalKind; using AnimalMove = LandGrand.Rules.AnimalMove; using AnimalPose = LandGrand.Rules.AnimalPose; // only the animal types, so the bot's own records keep their names
+static partial class Program {
     public const float Limit = 240f;
-    public class Stats { public float[] FloatTime, CurrentTime, BalloonTime, BatTime; public int[] BatPushes; public float MudTime, WindTime, WaitTime, SandTime; public int LogJumps, LogDodges, VentLaunches; }
+    public class Stats { public float[] FloatTime, CurrentTime, BalloonTime, BatTime; public int[] BatPushes; public float MudTime, WindTime, WaitTime, SandTime; public int LogJumps, LogDodges, VentLaunches, Flees; }
     static bool LogAheadComing(Sim s, Lvl l) => Enumerable.Range(0, l.Rollers.Length).Any(i => { float x = s.RollerXNow(i); return l.Rollers[i].Dir < 0 && !float.IsNaN(x) && x - s.px > 0 && x - s.px < 44; });
     static float LogBehindGap(Sim s, Lvl l) { float best = float.MaxValue; for (int i = 0; i < l.Rollers.Length; i++) { float x = s.RollerXNow(i); if (l.Rollers[i].Dir > 0 && !float.IsNaN(x) && s.px - x > -8 && s.px - x < 44 && l.Rollers[i].End + Rules.RollSize / 2 > s.px - Sim.W / 2) best = Math.Min(best, s.px - x); } return best; }
     static readonly List<(float key, float at, float s)> pauses = new(); static readonly Dictionary<int, int> tries = new(); public static int Waits; static Random noise; static int lagLeft = -1; // noise: a player who presses jump late by a random 0 to 9 frames
@@ -74,7 +74,7 @@ static class Program {
                 if (d < 0 && d > -40 && a.Pose == AnimalPose.Run && a.Facing > 0 && s.grounded) animalAhead = true; }
             bool want = animalAhead || forceJump || dodgeJump || ((wall || pitAhead || spikeAhead || rollerAhead) && s.grounded && !holdJump);
             bool dbl = !s.grounded && !s.airJumpUsed && s.vy <= 0 && !dodging && (!s.GroundAt(s.px + 10) || s.spikes.Any(k => k.x - s.px < 30 && k.xMax > s.px) || s.BlockedAhead(4));
-            if (noise != null && s.grounded) { if (!want) lagLeft = -1; else { if (lagLeft < 0) lagLeft = noise.Next(0, 10); if (lagLeft-- > 0) want = false; } }
+            if (noise != null && s.grounded) { if (!want) lagLeft = -1; else { if (lagLeft < 0) lagLeft = FixedLag >= 0 ? FixedLag : noise.Next(0, 10); if (lagLeft-- > 0) want = false; } }
             if (!s.grounded) dir = dodging ? 0 : 1;
             bool press = (want || dbl) && !prev; prev = press;
             if (press && rollerAhead && s.grounded) st.LogJumps++;
@@ -92,7 +92,7 @@ static class Program {
             if (s.InPit) return (false, s.t, $"pit at x={s.px:F0}", st);
             if (s.Push() != 0) st.WindTime += 1f / 60f;
             if (dir == 0 && s.grounded) st.WaitTime += 1f / 60f;
-            if (s.px >= l.Goal - 8) { st.BatPushes = s.batPushes; st.VentLaunches = s.VentLaunches; st.SandTime = s.SandTime; return (true, s.t, "goal", st); }
+            if (s.px >= l.Goal - 8) { st.BatPushes = s.batPushes; st.VentLaunches = s.VentLaunches; st.SandTime = s.SandTime; st.Flees = s.Flees; return (true, s.t, "goal", st); }
             if (Math.Abs(s.px - stuckX) < 0.5f) { stuckT += 1f / 60f; if (stuckT > 12f) return (false, s.t, $"stuck at x={s.px:F0},y={s.py:F0}", st); } else { stuckX = s.px; stuckT = 0; }
         }
         return (false, s.t, "time", st);
@@ -269,11 +269,7 @@ static class Program {
         }
     }
 
-    static void Report(Lvl l, bool normal) {
-        var ok = ReachableLedges(l); var miss = l.Pickups.Where(k => !Reach(l, k, ok)).Select(k => $"{k.Kind}@{k.X}").ToList();
-        var ledges = Enumerable.Range(0, l.Ledges.Length).Where(i => !ok.Contains(i)).Select(i => l.Ledges[i].X).ToList();
-        var runs = Enumerable.Range(0, 16).Select(k => (t0: k * 0.25f, r: Bot(l, k * 0.25f), w: Waits)).ToList(); var good = runs.Where(x => x.r.ok).ToList();
-        var lint = normal ? NormalLint(l) : HardLint(l); lint.RemoveAll(x => x.Contains("secret"));
+    public static List<string> AnimalLint(Lvl l) { var lint = new List<string>();
         foreach (var a in l.Animals) { float m = a.Move == AnimalMove.Swooper ? 10 : 12;
             foreach (var c in l.Checkpoints.Append(l.Goal).Append(40f)) if (Near(a.X0 - m, a.X1 + m, c, c, 100)) lint.Add($"{a.Kind} {a.X0} within 100 px of {c}");
             if (a.Move != AnimalMove.Swooper) { if (l.Pits.Any(p => Near(a.X0 - m, a.X1 + m, p.X, p.X + p.W, 0))) lint.Add($"{a.Kind} {a.X0} walks into a pit");
@@ -281,6 +277,16 @@ static class Program {
                 if (l.Boulders.Any(o => Near(a.X0 - m, a.X1 + m, o.X, o.X + (o.Big ? 48 : 32), 0))) lint.Add($"{a.Kind} {a.X0} walks into a boulder");
                 if (l.Rollers.Any(r => Near(a.X0 - m, a.X1 + m, Run(r).a - 7, Run(r).b + 7, 0))) lint.Add($"{a.Kind} {a.X0} on a boulder run"); } }
         foreach (var g in l.Animals.GroupBy(a => a.Kind)) { var f = g.OrderBy(a => a.X0).First(); if (l.Pits.Any(p => Near(f.X0, f.X1, p.X, p.X + p.W, 80)) || l.Spikes.Any(p => Near(f.X0, f.X1, p, p + 32, 80))) lint.Add($"first {g.Key} is not alone on flat ground"); }
+        return lint; }
+    public static HashSet<int> ReachLedges(Lvl l) => new HashSet<int>(ReachableLedges(l));
+    public static bool ReachPublic(Lvl l, Pickup k) => Reach(l, k, ReachableLedges(l));
+    public static void ReportPublic(Lvl l, bool normal) => Report(l, normal);
+    static void Report(Lvl l, bool normal) {
+        var ok = ReachableLedges(l); var miss = l.Pickups.Where(k => !Reach(l, k, ok)).Select(k => $"{k.Kind}@{k.X}").ToList();
+        var ledges = Enumerable.Range(0, l.Ledges.Length).Where(i => !ok.Contains(i)).Select(i => l.Ledges[i].X).ToList();
+        var runs = Enumerable.Range(0, 16).Select(k => (t0: k * 0.25f, r: Bot(l, k * 0.25f), w: Waits)).ToList(); var good = runs.Where(x => x.r.ok).ToList();
+        var lint = normal ? NormalLint(l) : HardLint(l); lint.RemoveAll(x => x.Contains("secret"));
+        lint.AddRange(AnimalLint(l));
         Console.WriteLine($"{l.Name}: {good.Count}/16 start times reach the goal (extra waits needed: {string.Join(",", runs.Select(x => x.w))}), {(good.Count > 0 ? $"{good.Min(x => x.r.t):F1}-{good.Max(x => x.r.t):F1} s" : "-")}; pickups {l.Pickups.Length - miss.Count}/{l.Pickups.Length} {string.Join(" ", miss)}; unreachable ledges [{string.Join(" ", ledges)}]; lint [{string.Join("; ", lint)}]");
         foreach (var x in runs.Where(x => !x.r.ok)) Console.WriteLine($"   fail t0={x.t0}: {x.r.why}");
         if (l.Animals.Length > 0) { var w = l with { Animals = new Animal[0] }; var okw = ReachableLedges(w); Console.WriteLine($"   needs an animal: {string.Join(" ", l.Pickups.Where(k => !Reach(w, k, okw)).Select(k => $"{k.Kind}@{k.X}"))}"); }
@@ -293,6 +299,17 @@ static class Program {
         noise = null; from = 0; Console.WriteLine($"   {l.Name}: late-jumping player caught per section: {string.Join(", ", parts)}");
     }
     static float from = 0;
-    static void Main() { if (Environment.GetCommandLineArgs().Contains("sloppy")) { foreach (var l in new[] { TrialLevels.N1Before, TrialLevels.N1, TrialLevels.H1Before, TrialLevels.H1 }) Sloppy(l); return; }
+    static void Main() { var args = Environment.GetCommandLineArgs();
+        int ci = Array.IndexOf(args, "catalog"); // D-087: check real game levels by scene name, e.g. "catalog HillsNormal2 PlainsHard5"
+        if (ci >= 0) { foreach (var d in Catalog.Named(args.Skip(ci + 1))) { var l = Catalog.From(d); bool n = d.Difficulty == LandGrand.Rules.Difficulty.Normal; Report(l, n); Cover(l, n, Baseline(d.SceneName)); } return; }
+        if (args.Contains("baseline")) { SaveBaseline(); return; }
+        if (args.Contains("cover")) { CoverTrials(); return; }
+        if (args.Contains("mn")) { MountainsNormalLevels.Check(); return; }
+        if (args.Contains("mh")) { MountainsHardLevels.Check(args); return; }
+        if (args.Contains("secret")) { var g = Trial("PlainsEasy3");  var t = g with { Ledges = g.Ledges.Select(q => q.X == 3360 ? q with { Top = 100 } : q).ToArray(), Pickups = g.Pickups.Select(k => k.X == 3388 ? k with { Y = 100 } : k).ToArray() };
+            var k2 = t.Pickups.First(k => k.X == 3388); Console.WriteLine($"with straw {ReachPublic(t, k2)}; without straw {ReachPublic(t with { Straws = new Straw[0] }, k2)}"); return; }
+        if (args.Contains("pass")) { var l = Trial(args[^2]); float x = float.Parse(args[^1]); var ok = ReachableLedges(l); Console.WriteLine($"{args[^2]} past {x}: {Search(l, x - 60, ok, s => s.grounded && s.px > x, false)}"); return; }
+        if (args.Contains("refit")) { int r = Array.IndexOf(args, "refit"); MountainsHardLevels.Refit(args[r + 1], float.Parse(args[r + 2]), args.Length > r + 3 ? float.Parse(args[r + 3]) : 0); return; }
+        if (Environment.GetCommandLineArgs().Contains("sloppy")) { foreach (var l in new[] { TrialLevels.N1Before, TrialLevels.N1, TrialLevels.H1Before, TrialLevels.H1 }) Sloppy(l); return; }
         Report(TrialLevels.N1Before, true); Report(TrialLevels.N1, true); Report(TrialLevels.H1Before, false); Report(TrialLevels.H1, false); }
 }

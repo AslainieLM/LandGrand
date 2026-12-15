@@ -52,34 +52,13 @@ public static partial class LevelBuilder // Builds water, bats, currents and bal
         } // Ends one raft
     } // Ends the raft builder
 
-    static void BuildBatsAndCurrents(LevelLayout layout, LevelGeometry geometry, LevelController controller) // Adds the two optional level parts
+    static void BuildBatsAndCurrents(LevelLayout layout, LevelGeometry geometry, LevelController controller) // Adds the river current part; bats are animals since D-087
     { // Opens the part builder
-        if (layout.Bats.Count > 0) // This trail has bat loops
-        { // Opens the flock builder
-            var art = ArtFor(layout.Theme); // The theme names the bat or herd art (D-071)
-            var flock = controller.gameObject.AddComponent<BatFlock>(); // One optional part keeps all bats
-            flock.flap = ThemeSound(art.UsedBatSound, art.BatSoundScript ?? HillsNormalAudioScript); // Loads the soft touch sound
-            string prefix = art.UsedBatFrames; // The theme's frames, or the bat
-            int count = art.UsedBatFrameCount; // The theme's frame count, or three
-            string artScript = art.BatArtScript ?? K.HillsNormalArtScript; // The script that draws those frames
-            flock.frames = Enumerable.Range(0, count).Select(i => K.Sprite(SpriteFolder, $"{prefix}_{i:00}", artScript)).ToArray(); // Reads all the poses
-            flock.artLift = art.BatArtLift; // Raises the picture over the touch box
-            flock.artFacesLeft = art.BatArtFacesLeft; // Reverses the flip for left-facing frames
-            flock.bats = layout.Bats.Select(rule => BuildBat(rule, flock.frames[0], art.BatArtLift, geometry.transform)).ToArray(); // Draws each placed bat
-        } // Ends the flock builder
         if (layout.Currents.Count == 0) return; // A trail without river strips needs no current part
         var watcher = controller.gameObject.AddComponent<CurrentWatcher>(); // One part supplies the ground push
         watcher.frames = Enumerable.Range(0, 2).Select(i => HillsNormalSprite($"current_mark_{i:00}")).ToArray(); // Loads the two moving marks
         watcher.strips = layout.Currents.Select(zone => BuildCurrentStrip(zone, watcher.frames[0], geometry.transform)).ToArray(); // Draws the marks for each strip
     } // Ends the part builder
-
-    static SpriteRenderer BuildBat(Bat rule, Sprite sprite, float lift, Transform parent) // Builds one visible bat in its start pose
-    { // Opens the bat build
-        var art = M.Renderer("Gentle Bat", sprite, 19, parent); // Draws it just behind the explorer
-        var start = rule.PositionAt(0f); // Shows the first loop position
-        art.transform.position = LevelGeometry.ToWorld(Mathf.Round(start.X), Mathf.Round(start.Y) + lift); // Starts on a whole pixel, raised by the theme's lift
-        return art; // Gives the flock this view
-    } // Ends the bat build
 
     static CurrentWatcher.Strip BuildCurrentStrip(CurrentZone zone, Sprite sprite, Transform parent) // Gives one strip its repeating marks
     { // Opens the mark build

@@ -37,13 +37,6 @@ public static partial class LevelBuilder // The theme half of the level builder
         public string RollerSound; // File of the rolling loop; null uses "sfx_log_roll.wav"
         public string RollerSoundScript; // Script that makes the rolling loop; null uses the Hills Hard audio script
         public bool ClearPropHerdLoops; // Gives decoration extra space around a ground herd
-        public string BatFrames; // Prefix of the bat or herd frames; null uses "bat"
-        public int BatFrameCount; // Number of those frames; 0 uses 3
-        public string BatArtScript; // Script that draws those frames; null uses the Hills Normal art script
-        public string BatSound; // File of the touch sound; null uses "sfx_bat_flap.wav"
-        public string BatSoundScript; // Script that makes the touch sound; null uses the Hills Normal audio script
-        public float BatArtLift; // Pixels the picture sits above the rule's centre; the touch box does not move
-        public bool BatArtFacesLeft; // True when the frames face left, so the flip is reversed
         public string IceTop; // Top tile of icy ground; null uses "ice_top"
         public string IceTopScript; // Script that draws that tile; null uses the Hard art script
         public string VentRim; // The vent rim picture, or null for vent
@@ -61,9 +54,6 @@ public static partial class LevelBuilder // The theme half of the level builder
         public string UsedRollerFrames => RollerFrames ?? DefaultRollerFrames; // Roll frames after the default
         public string UsedRollerWarnFrames => RollerWarnFrames ?? DefaultRollerWarnFrames; // Warning frames after the default
         public string UsedRollerSound => RollerSound ?? DefaultRollerSound; // Rolling loop after the default
-        public string UsedBatFrames => BatFrames ?? DefaultBatFrames; // Bat frames after the default
-        public int UsedBatFrameCount => BatFrameCount > 0 ? BatFrameCount : DefaultBatFrameCount; // Frame count after the default
-        public string UsedBatSound => BatSound ?? DefaultBatSound; // Touch sound after the default
         public string UsedIceTop => IceTop ?? DefaultIceTop; // Ice tile after the default
         public string UsedVentRim => VentRim ?? "vent"; // Gives vent rim picture after the default
         public string UsedVentSteamFrames => VentSteamFrames ?? "Props/steam"; // Gives prefix of the vent puff frames after the default
@@ -76,9 +66,6 @@ public static partial class LevelBuilder // The theme half of the level builder
     const string DefaultRollerFrames = "log"; // The Hills Hard log frames
     const string DefaultRollerWarnFrames = "log_warn"; // The Hills Hard warning dust
     const string DefaultRollerSound = "sfx_log_roll.wav"; // The wooden rumble
-    const string DefaultBatFrames = "bat"; // The Hills Normal bat
-    const int DefaultBatFrameCount = 3; // Three wing poses
-    const string DefaultBatSound = "sfx_bat_flap.wav"; // The soft wings
     const string DefaultIceTop = "ice_top"; // The Mountains Hard ice tile
     const string HillsHardAudioScript = "Tools/Audio/make_hills_hard_audio.py"; // Makes the log roll sound
     const string HillsNormalAudioScript = "Tools/Audio/make_hills_normal_audio.py"; // Makes the bat flap sound
@@ -88,15 +75,13 @@ public static partial class LevelBuilder // The theme half of the level builder
     /// <summary>The themes made before Plains Hard that set any roller, bat or ice field. Old themes must keep today's art, so this list stays empty (D-071).</summary>
     internal static List<LevelTheme> OldThemesWithNewArt() => Themes.Where(t => t.Key < LevelTheme.Prairie).Where(t => // Checks every older theme
         t.Value.RollerFrames != null || t.Value.RollerWarnFrames != null || t.Value.RollerArtScript != null || t.Value.RollerSound != null || t.Value.RollerSoundScript != null // Roller fields stay empty
-        || t.Value.BatFrames != null || t.Value.BatFrameCount != 0 || t.Value.BatArtScript != null || t.Value.BatSound != null || t.Value.BatSoundScript != null || t.Value.BatArtLift != 0f || t.Value.BatArtFacesLeft // Bat fields stay empty
         || t.Value.IceTop != null || t.Value.IceTopScript != null).Select(t => t.Key).ToList(); // Ice fields stay empty
 
-    /// <summary>The roller, bat and ice picture names one theme uses after the defaults are applied.</summary>
+    /// <summary>The roller and ice picture names one theme uses after the defaults are applied; bats and herds are animals since D-087.</summary>
     internal static string[] ObjectArtNames(LevelTheme theme) // Lists the names in a fixed order for checks
     { // Opens the lookup
         var art = ArtFor(theme); // Finds the theme entry
         return new[] { art.UsedRollerFrames, art.UsedRollerWarnFrames, art.UsedRollerSound, // Roller art and sound
-            art.UsedBatFrames, art.UsedBatFrameCount.ToString(), art.UsedBatSound, art.BatArtLift.ToString(), art.BatArtFacesLeft.ToString(), // Bat art and sound
             art.UsedIceTop }; // Ice tile
     } // Ends the lookup
 
@@ -304,12 +289,12 @@ public static partial class LevelBuilder // The theme half of the level builder
         [LevelTheme.FloatingVillage] = TrailTheme(LevelTheme.FloatingVillage, "agusan", "Floating House", "floating_house", 24f, PixelSceneKit.PlainsNormalArtScript, PlainsNormalBackdropScript, MarshProps), // Agusan Marsh
         [LevelTheme.FloatingMarket] = TrailTheme(LevelTheme.FloatingMarket, "mekong", "Market Pier", "market_pier", 24f, PixelSceneKit.PlainsNormalArtScript, PlainsNormalBackdropScript, MarketProps, platformSprite: "market_boat", platformLandSound: "sfx_boat_bump.wav", platformLandSoundScript: "Tools/Audio/make_plains_normal_audio.py"), // Mekong Delta
         [LevelTheme.Prairie] = PlainsHardTheme(LevelTheme.Prairie, "prairie", "Hay Barn", "hay_barn", PrairieProps, hay: true), // Great Plains (D-071)
-        [LevelTheme.Savanna] = PlainsHardTheme(LevelTheme.Savanna, "savanna", "Kopje", "kopje", SavannaProps, herd: "wildebeest"), // Serengeti
-        [LevelTheme.Pampas] = PlainsHardTheme(LevelTheme.Pampas, "pampas", "Estancia Gate", "estancia_gate", PampasProps, hay: true, herd: "cattle"), // Pampas
+        [LevelTheme.Savanna] = PlainsHardTheme(LevelTheme.Savanna, "savanna", "Kopje", "kopje", SavannaProps), // Serengeti
+        [LevelTheme.Pampas] = PlainsHardTheme(LevelTheme.Pampas, "pampas", "Estancia Gate", "estancia_gate", PampasProps, hay: true), // Pampas
         [LevelTheme.FrozenPlain] = PlainsHardTheme(LevelTheme.FrozenPlain, "siberia", "Winter Hut", "winter_hut", FrozenPlainProps, frost: true), // West Siberian Plain
         [LevelTheme.LimestonePlain] = PlainsHardTheme(LevelTheme.LimestonePlain, "nullarbor", "Cave Entrance", "nullarbor_cave", LimestonePlainProps), // Nullarbor Plain; its bats stay bats
         [LevelTheme.GangesPlain] = PlainsHardTheme(LevelTheme.GangesPlain, "ganges", "Stilt House", "stilt_house", GangesPlainProps), // Indo-Gangetic Plain
-        [LevelTheme.Steppe] = PlainsHardTheme(LevelTheme.Steppe, "steppe", "Ger", "ger", SteppeProps, hay: true, herd: "horse", frost: true), // Mongolian Steppe
+        [LevelTheme.Steppe] = PlainsHardTheme(LevelTheme.Steppe, "steppe", "Ger", "ger", SteppeProps, hay: true, frost: true), // Mongolian Steppe
         [LevelTheme.PineapplePlateau] = TrailTheme(LevelTheme.PineapplePlateau, "pineapple", "Farm Lookout", "farm_lookout", 24f, PixelSceneKit.PlateausEasyArtScript, PlateausEasyBackdropScript, PineapplePlateauProps), // Bukidnon Plateau (D-072)
         [LevelTheme.LakePlateau] = TrailTheme(LevelTheme.LakePlateau, "lake", "Torogan", "torogan", 24f, PixelSceneKit.PlateausEasyArtScript, PlateausEasyBackdropScript, LakePlateauProps), // Lake Lanao
         [LevelTheme.FallsEdge] = TrailTheme(LevelTheme.FallsEdge, "falls", "Falls Viewing Deck", "falls_deck", 24f, PixelSceneKit.PlateausEasyArtScript, PlateausEasyBackdropScript, FallsEdgeProps), // Maria Cristina Falls
@@ -664,14 +649,11 @@ public static partial class LevelBuilder // The theme half of the level builder
     static ThemeArt SaltFlatArt() // Sets the salt crust and llama art
     { // Opens the theme
         var art = PlateausNormalTheme(LevelTheme.SaltFlat, "saltflat", "Salt Hotel", "salt_hotel", SaltFlatProps); // Loads the salt flat theme
-        art.BatFrames = "llama"; art.BatFrameCount = 3; art.BatArtScript = PixelSceneKit.PlateausNormalArtScript; // Draws the herd with three poses
-        art.BatSound = "sfx_llama.wav"; art.BatSoundScript = PlateausNormalAudioScript; // Uses the llama hum on contact
-        art.BatArtLift = 2f; art.BatArtFacesLeft = false; // Lifts the right-facing art above the rule's centre
         art.IceTop = "salt_crust_top"; art.IceTopScript = PixelSceneKit.PlateausNormalArtScript; // Draws salt crust over the shared ice rule
         return art; // Gives the builder the finished theme
     } // Ends the theme
 
-    static ThemeArt PlainsHardTheme(LevelTheme theme, string tile, string goalName, string goalSprite, System.Action<LevelData, List<Hazard>, Transform, ExplorerMotor> props, bool hay = false, string herd = null, bool frost = false) // A Plains Hard theme with its optional hay, herd and frost art (D-071)
+    static ThemeArt PlainsHardTheme(LevelTheme theme, string tile, string goalName, string goalSprite, System.Action<LevelData, List<Hazard>, Transform, ExplorerMotor> props, bool hay = false, bool frost = false) // A Plains Hard theme with its optional hay, herd and frost art (D-071)
     { // Opens the theme
         var art = TrailTheme(theme, tile, goalName, goalSprite, 24f, PixelSceneKit.PlainsHardArtScript, PlainsHardBackdropScript, props); // Ground, goal, props and backdrop
         if (hay) // The theme draws its rollers as hay bales
@@ -679,12 +661,6 @@ public static partial class LevelBuilder // The theme half of the level builder
             art.RollerFrames = "hay"; art.RollerWarnFrames = "hay_warn"; art.RollerArtScript = PixelSceneKit.PlainsHardArtScript; // Hay frames and their script
             art.RollerSound = "sfx_hay_roll.wav"; art.RollerSoundScript = PlainsHardAudioScript; // Soft rustle and its script
         } // Ends the hay art
-        if (herd != null) // The theme draws its bats as a grazing herd
-        { // Opens the herd art
-            art.BatFrames = herd; art.BatFrameCount = 3; art.BatArtScript = PixelSceneKit.PlainsHardArtScript; // Three walk frames and their script
-            art.BatSound = "sfx_herd_hooves.wav"; art.BatSoundScript = PlainsHardAudioScript; // Soft hooves and their script
-            art.BatArtLift = 2f; art.BatArtFacesLeft = true; // Feet on the ground line; the frames face left
-        } // Ends the herd art
         if (frost) { art.IceTop = "frost_top"; art.IceTopScript = PixelSceneKit.PlainsHardArtScript; } // Frozen ground tile and its script
         return art; // Ready to build
     } // Ends the theme
@@ -845,7 +821,7 @@ public static partial class LevelBuilder // The theme half of the level builder
         return PropFits(level, x, halfWidth) // Pits, pickups, flags, boulders and the rest
             && !layout.Ledges.Any(l => Overlaps(l.X, l.X + l.Width)) // No prop under a ledge
             && !layout.SandZones.Any(s => Overlaps(s.X, s.X + (clearFullZones ? s.Width : Mathf.Min(16f, s.Width)))) // Respects the trail cover needed for soft sand
-            && (!ArtFor(layout.Theme).ClearPropHerdLoops || !layout.Bats.Any(b => Overlaps(b.Center.X - b.RadiusX - Bat.Width / 2f, b.Center.X + b.RadiusX + Bat.Width / 2f))) // Keeps the full herd loop and its touch margin clear
+            && (!ArtFor(layout.Theme).ClearPropHerdLoops || !layout.Animals.Any(a => Overlaps(a.X0 - 8f, a.X1 + 8f))) // Keeps the full herd walk and the old 8 px touch margin clear, so props stay where they were (D-087)
             && !layout.Pools.Any(p => Overlaps(p.X, p.X + p.Width)) // Keeps safe water clear as well as water pits
             && !layout.MudZones.Any(m => Overlaps(m.X, m.X + m.Width)) // Leaves the whole mud stretch visible
             && !layout.Logs.Any(l => Overlaps(Mathf.Min(l.Spawn, l.End) - 8f, Mathf.Max(l.Spawn, l.End) + 8f)) // Keeps the log route and its edges clear

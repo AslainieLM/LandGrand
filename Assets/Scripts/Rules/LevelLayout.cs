@@ -66,7 +66,6 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
 
         public IReadOnlyList<ShallowPool> Pools { get; } // Safe water with a floor
         public IReadOnlyList<SinkingFloat> Floats { get; } // Rafts on pools or pits
-        public IReadOnlyList<Bat> Bats { get; } // Gentle bats that circle the trail
         public IReadOnlyList<CurrentZone> Currents { get; } // Water strips that push the explorer
         public IReadOnlyList<MudZone> MudZones { get; } // Slippery mud stretches on the trail
         public IReadOnlyList<RollingLog> Logs { get; } // Logs that roll along the trail
@@ -75,7 +74,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         public IReadOnlyList<Animal> Animals { get; } // Animals to dodge or calm (D-082)
         public string AmbienceOverride { get; } // Optional ambience file name without its extension
 
-        public LevelLayout(float width, LevelTheme theme, Boulder[] boulders, Ledge[] ledges, SteamVent[] vents = null, CrumbleLedge[] crumbleLedges = null, Rockfall[] rockfalls = null, MovingPlatform[] movingPlatforms = null, WindZone[] windZones = null, RollingBoulder[] rollingBoulders = null, IceZone[] iceZones = null, SandZone[] sandZones = null, SinkingFloat[] floats = null, Bat[] bats = null, CurrentZone[] currents = null, string ambienceOverride = null, ShallowPool[] pools = null, MudZone[] mudZones = null, RollingLog[] logs = null, StrawPile[] strawPiles = null, Updraft[] updrafts = null, Animal[] animals = null) // Makes a layout; the newest parts come last so old callers do not change
+        public LevelLayout(float width, LevelTheme theme, Boulder[] boulders, Ledge[] ledges, SteamVent[] vents = null, CrumbleLedge[] crumbleLedges = null, Rockfall[] rockfalls = null, MovingPlatform[] movingPlatforms = null, WindZone[] windZones = null, RollingBoulder[] rollingBoulders = null, IceZone[] iceZones = null, SandZone[] sandZones = null, SinkingFloat[] floats = null, CurrentZone[] currents = null, string ambienceOverride = null, ShallowPool[] pools = null, MudZone[] mudZones = null, RollingLog[] logs = null, StrawPile[] strawPiles = null, Updraft[] updrafts = null, Animal[] animals = null) // Makes a layout; the newest parts come last so old callers do not change
         {
             Animals = (animals ?? new Animal[0]).ToArray(); // Copy the animals; most levels have none
             Updrafts = (updrafts ?? new Updraft[0]).ToArray(); // Copy the updrafts; most levels have none
@@ -84,7 +83,6 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
             StrawPiles = (strawPiles ?? new StrawPile[0]).ToArray(); // Copy the straw piles
             Pools = (pools ?? new ShallowPool[0]).ToArray(); // Copy the safe pools
             Floats = (floats ?? new SinkingFloat[0]).ToArray(); // Copy the rafts
-            Bats = (bats ?? new Bat[0]).ToArray(); // Copy the bat loops
             Currents = (currents ?? new CurrentZone[0]).ToArray(); // Copy the water strips
             AmbienceOverride = ambienceOverride; // Save the optional sound name
             SandZones = (sandZones ?? new SandZone[0]).ToArray(); // Copy the soft sand; most levels have none

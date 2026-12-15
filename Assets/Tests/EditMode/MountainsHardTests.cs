@@ -77,6 +77,39 @@ namespace LandGrand.Rules.Tests // Holds plain rule tests
             } // Ends the trail checks
         } // Ends the checkpoint check
 
+        [TestCase(2, AnimalKind.Monitor, AnimalKind.LuzonHornbill, 692f, 5860f, 7804f)] // Sierra Madre
+        [TestCase(3, AnimalKind.Deer, AnimalKind.PhilippineEagle, 662f, 7860f, 0f)] // Kitanglad: the rare eagle shows nothing
+        [TestCase(4, AnimalKind.Macaque, AnimalKind.MindanaoHornbill, 2642f, 5260f, 4932f)] // Hamiguitan
+        [TestCase(5, AnimalKind.Ibex, AnimalKind.Chough, 662f, 8160f, 5504f)] // Matterhorn
+        [TestCase(6, AnimalKind.BlueMonkey, AnimalKind.Raven, 622f, 6060f, 8632f)] // Kilimanjaro
+        [TestCase(7, AnimalKind.Nene, AnimalKind.Hawk, 542f, 5310f, 6732f)] // Mauna Kea
+        public void RolloutGivesTwoAnimalTypesABounceLedgeAShortcutAndABirdHint(int number, AnimalKind walker, AnimalKind bird, float bounceX, float shortcutX, float hiddenX) // Ticket 07 (D-087)
+        { // Starts the check
+            var level = LevelCatalog.Find(Episode.Mountains, Difficulty.Hard, number); // The trail
+            var animals = level.Layout.Animals; // Its animals
+            Assert.AreEqual(3, animals.Count(a => a.Kind == walker)); // Three ground animals
+            Assert.AreEqual(2, animals.Count(a => a.Kind == bird)); // Two birds
+            Assert.AreEqual(5, animals.Count); // Nothing else
+            var pickup = level.Pickups.Single(p => p.Place.X == bounceX); // The moved pickup
+            Assert.AreEqual(88f, pickup.Place.Y); // Too high for a jump from the ground
+            Assert.IsTrue(level.Layout.Ledges.Any(l => l.Top == 88f && bounceX >= l.X && bounceX <= l.X + l.Width)); // It lies on the bounce ledge
+            Assert.IsTrue(level.Layout.Ledges.Any(l => l.X == shortcutX && l.Top >= 88f && l.Width >= 128f)); // The bounce shortcut ledge
+            if (hiddenX == 0f) { Assert.IsFalse(level.Pickups.Any(p => p.Hidden)); Assert.IsTrue(animals.All(a => a.Perch == null)); return; } // No gentle bird, no hint
+            var hidden = level.Pickups.Single(p => p.Hidden); // The one hidden pickup
+            Assert.AreEqual(hiddenX, hidden.Place.X); // The planned one
+            Assert.AreEqual(1, animals.Count(a => a.Perch.HasValue && a.Perch.Value.X == hidden.Place.X && a.Perch.Value.Y == hidden.Place.Y)); // One bird lands on it
+        } // Ends the check
+
+        [Test] // Runs the goal-side check
+        public void OldTrapsNearTheGoalAndFlagWereMovedBack() // The user's fixes (D-087): "Yes, apply both"
+        { // Starts the check
+            var hamiguitan = LevelCatalog.Find(Episode.Mountains, Difficulty.Hard, 4); // Mount Hamiguitan
+            Assert.IsTrue(hamiguitan.Hazards.All(h => h.Place.X + h.Width <= hamiguitan.Goal.X - 120f)); // Spikes end 120 px before the goal
+            var matterhorn = LevelCatalog.Find(Episode.Mountains, Difficulty.Hard, 5); // Matterhorn
+            Assert.IsTrue(matterhorn.Layout.WindZones.All(w => w.X + w.Width <= matterhorn.Goal.X - 120f)); // Gusts end 120 px before the goal
+            Assert.IsTrue(matterhorn.Layout.RollingBoulders.Any(r => r.Spawn == 4680f && r.End == 4460f)); // The boulder run moved 20 px left
+        } // Ends the check
+
         static bool Overlaps(float left, float right, float x, float width) => left <= x + width && x <= right; // Checks whether two stretches touch
     } // Ends the checks
 } // Ends the tests

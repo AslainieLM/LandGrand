@@ -1,0 +1,42 @@
+N2 Pinatubo proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 83.8-83.8 s; pickups 6/7 quartz@3282; unreachable ledges [3250]; lint []
+   needs an animal: quartz@3282
+   cover N2 Pinatubo proposal: fairness FAIL, targets met
+      traps 11 (added 3); combinations 2 [WildPig@3240+pit, WildPig@5600+spikes]; final challenge yes; animal types 1
+      bounce pickups [quartz@3282]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL pickup quartz@3282 unreachable
+N3 Matutum proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 99.9-103.6 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: basalt@662
+   cover N3 Matutum proposal: fairness PASS, targets met
+      traps 10 (added 2); combinations 2 [Macaque@2750+spikes, Macaque@5850+pit]; final challenge yes; animal types 1
+      bounce pickups [basalt@662]; bounce shortcut ledges []; hidden []; flees in 16 runs 40; late player caught by an animal 0/16
+N4 Apo proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 85.4-89.1 s; pickups 6/7 obsidian@2092; unreachable ledges [2060]; lint []
+   needs an animal: obsidian@2092
+   ledges that need the vent: 2940; goal without vent: goal
+   cover N4 Apo proposal: fairness FAIL, targets met
+      traps 12 (added 3); combinations 2 [WildPig@4200+spikes, WildPig@5700+pit]; final challenge yes; animal types 1
+      bounce pickups [obsidian@2092]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL pickup obsidian@2092 unreachable
+N5 Everest proposal: 0/16 start times reach the goal (extra waits needed: 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1), -; pickups 7/7 ; unreachable ledges []; lint [wind on checkpoint 2400]
+   fail t0=0: spikes at x=6114
+   fail t0=0.25: spikes at x=6114
+   fail t0=0.5: spikes at x=6114
+   fail t0=0.75: spikes at x=6114
+   fail t0=1: spikes at x=6114
+   fail t0=1.25: spikes at x=6114
+   fail t0=1.5: spikes at x=6114
+   fail t0=1.75: spikes at x=6114
+   fail t0=2: spikes at x=6114
+   fail t0=2.25: spikes at x=6114
+   fail t0=2.5: spikes at x=6114
+   fail t0=2.75: spikes at x=6114
+   fail t0=3: spikes at x=6114
+   fail t0=3.25: spikes at x=6114
+   fail t0=3.5: spikes at x=6114
+   fail t0=3.75: spikes at x=6114
+   needs an animal: limestone@362
+   cover N5 Everest proposal: fairness FAIL, targets met
+      traps 17 (added 3); combinations 2 [Yak@4300+spikes, Yak@5850+gust]; final challenge yes; animal types 1
+      bounce pickups [limestone@362]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL goal from 0/16 start times (spikes at x=6114)
+      FAIL goal without calming fails: spikes at x=6114
+      FAIL lint: wind on checkpoint 2400

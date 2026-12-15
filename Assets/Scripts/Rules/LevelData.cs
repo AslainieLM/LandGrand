@@ -60,8 +60,9 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
     {
         public ItemKind Kind { get; } // The shared kind
         public Spot Place { get; } // Where it lies
+        public bool Hidden { get; } // True when it lies hidden under leaves and a bird shows where it is (D-087)
 
-        public Pickup(ItemKind kind, Spot place) { Kind = kind; Place = place; } // Makes a pickup
+        public Pickup(ItemKind kind, Spot place, bool hidden = false) { Kind = kind; Place = place; Hidden = hidden; } // Makes a pickup
     }
 
     /// <summary>The kinds of danger in a level. Both send the explorer back to the last checkpoint (D-040).</summary>
@@ -407,24 +408,25 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new Pickup(ItemCatalog.Conglomerate, new Spot(1100f, 0f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Shale, new Spot(2232f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Pumice, new Spot(2528f, 48f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Quartz, new Spot(3000f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Quartz, new Spot(3412f, 88f)), // Moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Conglomerate, new Spot(4340f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Shale, new Spot(5430f, 0f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Pumice, new Spot(6232f, 40f)), // Pickup from the checked layout
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f) }, // Two safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(800f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(2500f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(3500f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(5100f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(6200f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4440f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6880f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(800f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(2500f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(3500f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(5100f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(6200f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4440f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6880f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5480f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(7040f, 0f), // Goal
                 new[] { "Erosion carries rock and soil to new places.", "Rivers round pebbles that end up in conglomerate.", "Mud that settles can harden into shale." }, // Exact draft review
                 new LevelLayout(7200f, LevelTheme.AshGorge, // Checked trail width
                     new[] { B(500f, BoulderSize.Small), B(1500f, BoulderSize.Big), B(2700f, BoulderSize.Small), B(4000f, BoulderSize.Big), B(4600f, BoulderSize.Small), B(5900f, BoulderSize.Big), B(6700f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(2200f, 40f, 64f), new Ledge(4300f, 48f, 80f) }, // Fixed ledges
+                    new[] { new Ledge(2200f, 40f, 64f), new Ledge(4300f, 48f, 80f), new Ledge(3380f, 88f, 64f) }, // Fixed ledges; the last is the bounce ledge (D-087), moved 20 px right for the faster walk (D-088)
                     vents: new SteamVent[0], // Steam vents
                     crumbleLedges: new CrumbleLedge[0], // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
                     movingPlatforms: new MovingPlatform[0], // Moving crossings
-                    windZones: new WindZone[0]), // Gust areas
+                    windZones: new WindZone[0], // Gust areas
+                    animals: new[] { Animal.Of(AnimalKind.WildPig, 1000f, 1160f), Animal.Of(AnimalKind.WildPig, 3240f, 3380f), Animal.Of(AnimalKind.WildPig, 5600f, 5740f) }), // Dangerous wild pigs; the middle one lifts the explorer to the quartz ledge (D-087)
                 "Mount Pinatubo"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Normal, 3, // Mount Matutum
                 new Lesson("Mountains and Water", new[] // Four draft lesson sentences
@@ -436,7 +438,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_matutum", true), // Lesson picture and draft mark
                 new[] // Seven placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Basalt, new Spot(1292f, 72f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Basalt, new Spot(662f, 88f)), // Moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Magnetite, new Spot(2100f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Andesite, new Spot(3016f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Basalt, new Spot(3732f, 40f)), // Pickup from the checked layout
@@ -446,17 +448,18 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f) }, // Two safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(2000f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(3400f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(5200f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(6100f, 0f), 200f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6600f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(2000f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(3400f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(5200f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(6100f, 0f), 200f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4050f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6400f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(7040f, 0f), // Goal
                 new[] { "Forests on mountains hold soil and store water.", "Rivers can carry black magnetite sand.", "Caring for forests protects our water." }, // Exact draft review
                 new LevelLayout(7200f, LevelTheme.MossyForest, // Checked trail width
                     new[] { B(450f, BoulderSize.Small), B(1600f, BoulderSize.Big), B(2700f, BoulderSize.Small), B(3900f, BoulderSize.Big), B(4450f, BoulderSize.Small), B(5700f, BoulderSize.Big), B(6750f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(1260f, 72f, 64f), new Ledge(3700f, 40f, 64f), new Ledge(4200f, 48f, 48f) }, // Fixed ledges
+                    new[] { new Ledge(1260f, 72f, 64f), new Ledge(3700f, 40f, 64f), new Ledge(4200f, 48f, 48f), new Ledge(630f, 88f, 64f) }, // Fixed ledges; the last is the bounce ledge (D-087)
                     vents: new SteamVent[0], // Steam vents
                     crumbleLedges: new CrumbleLedge[0], // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks
                     movingPlatforms: new[] { new MovingPlatform(1000f, 1200f, 40f), new MovingPlatform(2000f, 2152f, 0f), new MovingPlatform(5200f, 5392f, 0f), new MovingPlatform(6100f, 6252f, 0f) }, // Moving crossings
-                    windZones: new WindZone[0]), // Gust areas
+                    windZones: new WindZone[0], // Gust areas
+                    animals: new[] { Animal.Of(AnimalKind.Macaque, 600f, 720f), Animal.Of(AnimalKind.Macaque, 2750f, 2880f), Animal.Of(AnimalKind.Macaque, 5850f, 5980f) }), // Gentle long-tailed macaques; the first one lifts the explorer to the basalt ledge (D-087)
                 "Mount Matutum"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Normal, 4, // Mount Apo
                 new Lesson("Minerals from Mountains", new[] // Four draft lesson sentences
@@ -469,7 +472,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 new[] // Seven placed pickups
                 { // Opens the pickup list
                     new Pickup(ItemCatalog.Pyrite, new Spot(1560f, 48f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Obsidian, new Spot(2200f, 0f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Obsidian, new Spot(2192f, 88f)), // Moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Sulfur, new Spot(2976f, 100f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Quartz, new Spot(3632f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Pyrite, new Spot(4082f, 48f)), // Pickup from the checked layout
@@ -478,17 +481,18 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f) }, // Two safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(800f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(1500f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(5400f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(6300f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1100f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6700f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(800f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(1500f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(5400f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(6300f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1100f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2750f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4470f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6000f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(7040f, 0f), // Goal
                 new[] { "Mountains hold many minerals we use.", "Sulfur is used to make medicine and fertilizer.", "Pyrite looks like gold, but it is not gold." }, // Exact draft review
                 new LevelLayout(7200f, LevelTheme.MossyForest, // Checked trail width
                     new[] { B(500f, BoulderSize.Small), B(1900f, BoulderSize.Big), B(2600f, BoulderSize.Small), B(3300f, BoulderSize.Big), B(4600f, BoulderSize.Small), B(5000f, BoulderSize.Big), B(6500f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(2940f, 100f, 72f), new Ledge(4050f, 48f, 64f) }, // Fixed ledges
+                    new[] { new Ledge(2940f, 100f, 72f), new Ledge(4050f, 48f, 64f), new Ledge(2160f, 88f, 64f) }, // Fixed ledges; the last is the bounce ledge (D-087), moved 40 px right for the faster walk (D-088)
                     vents: new[] { new SteamVent(2900f) }, // Steam vents
                     crumbleLedges: new[] { new CrumbleLedge(1500f, 0f), new CrumbleLedge(1532f, 0f), new CrumbleLedge(1564f, 0f) }, // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
                     movingPlatforms: new[] { new MovingPlatform(5400f, 5552f, 0f) }, // Moving crossings
-                    windZones: new WindZone[0]), // Gust areas
+                    windZones: new WindZone[0], // Gust areas
+                    animals: new[] { Animal.Of(AnimalKind.WildPig, 2000f, 2150f), Animal.Of(AnimalKind.WildPig, 4200f, 4350f), Animal.Of(AnimalKind.WildPig, 5700f, 5850f) }), // Dangerous Philippine warty pigs; the first one lifts the explorer to the obsidian ledge (D-087)
                 "Mount Apo"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Normal, 5, // Mount Everest
                 new Lesson("The Highest Mountain", new[] // Four draft lesson sentences
@@ -500,7 +504,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_everest", true), // Lesson picture and draft mark
                 new[] // Seven placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Limestone, new Spot(1232f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Limestone, new Spot(362f, 88f)), // Moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Gneiss, new Spot(2224f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Marble, new Spot(2916f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Garnet, new Spot(3528f, 40f)), // Pickup from the checked layout
@@ -510,17 +514,18 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f) }, // Two safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(2200f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(3500f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(4000f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5500f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6500f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(2200f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(3500f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(4000f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5500f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3150f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4480f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(7040f, 0f), // Goal
                 new[] { "Moving plates lift mountains very slowly.", "Limestone at Everest's top holds old sea fossils.", "Heat and squeezing turn rock into gneiss." }, // Exact draft review
                 new LevelLayout(7200f, LevelTheme.SnowPeak, // Checked trail width
                     new[] { B(600f, BoulderSize.Small), B(1700f, BoulderSize.Big), B(2700f, BoulderSize.Small), B(3800f, BoulderSize.Big), B(4600f, BoulderSize.Small), B(6000f, BoulderSize.Big), B(6800f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(1200f, 48f, 64f), new Ledge(4700f, 40f, 64f), new Ledge(4780f, 72f, 48f) }, // Fixed ledges
+                    new[] { new Ledge(1200f, 48f, 64f), new Ledge(4700f, 40f, 64f), new Ledge(4780f, 72f, 48f), new Ledge(330f, 88f, 64f) }, // Fixed ledges; the last is the bounce ledge (D-087)
                     vents: new SteamVent[0], // Steam vents
                     crumbleLedges: new[] { new CrumbleLedge(4000f, 0f), new CrumbleLedge(4032f, 0f), new CrumbleLedge(4064f, 0f) }, // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
                     movingPlatforms: new MovingPlatform[0], // Moving crossings
-                    windZones: new[] { new WindZone(900f, 500f, 0f), new WindZone(2000f, 400f, 1f), new WindZone(3300f, 600f, 2f), new WindZone(5300f, 500f, 0.5f), new WindZone(6200f, 500f, 1.5f) }), // Gust areas
+                    windZones: new[] { new WindZone(900f, 500f, 0f), new WindZone(2000f, 360f, 1f), new WindZone(3300f, 600f, 2f), new WindZone(5300f, 500f, 0.5f), new WindZone(6200f, 500f, 1.5f) }, // Gust areas
+                    animals: new[] { Animal.Of(AnimalKind.Yak, 300f, 420f), Animal.Of(AnimalKind.Yak, 4300f, 4420f), Animal.Of(AnimalKind.Yak, 5850f, 5960f) }), // Gentle yaks; the first one lifts the explorer to the limestone ledge (D-087)
                 "Mount Everest"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 1, // Mount Mayon
                 new Lesson("Volcano Safety", new[] // Four draft lesson sentences
@@ -537,7 +542,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new Pickup(ItemCatalog.Scoria, new Spot(2600f, 0f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Andesite, new Spot(3732f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Hornblende, new Spot(4232f, 40f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Scoria, new Spot(6332f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Scoria, new Spot(6332f, 40f), hidden: true), // Hidden under leaves; the first kite lands on it (D-087)
                     new Pickup(ItemCatalog.Hornblende, new Spot(6404f, 72f)), // Secret pickup
                     new Pickup(ItemCatalog.Scoria, new Spot(8732f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Hornblende, new Spot(9216f, 24f)), // Pickup from the checked layout
@@ -554,7 +559,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     crumbleLedges: new[] { new CrumbleLedge(8200f, 0f), new CrumbleLedge(8232f, 0f), new CrumbleLedge(8264f, 0f) }, // Crumbling bridge under the second kite (D-082)
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
                     rollingBoulders: new[] { new RollingBoulder(900f, 700f, 0f), new RollingBoulder(2000f, 1800f, 1f), new RollingBoulder(3600f, 3380f, 0f), new RollingBoulder(5200f, 4980f, 2f), new RollingBoulder(6200f, 5980f, 0.5f), new RollingBoulder(7800f, 7580f, 1.5f), new RollingBoulder(9000f, 8780f, 0f) }, // Rolling boulders
-                    animals: new[] { Pig(470f, 650f), Pig(4295f, 4455f), Kite(5560f, 5700f, 0f), Kite(8180f, 8320f, 1f), Pig(9050f, 9180f) }), // Dangerous wild pigs and gentle kites (D-082)
+                    animals: new[] { Pig(470f, 650f), Pig(4295f, 4455f), Kite(5560f, 5700f, 0f, new Spot(6332f, 40f)), Kite(8180f, 8320f, 1f), Pig(9050f, 9180f) }), // Dangerous wild pigs and gentle kites; the first kite shows the hidden pickup (D-082, D-087)
                 "Mount Mayon"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 2, // Sierra Madre
                 new Lesson("Mountain Ranges", new[] // Four draft lesson sentences
@@ -566,27 +571,28 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_sierra_madre", true), // Lesson picture and draft mark
                 new[] // Nine placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Diorite, new Spot(1732f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Diorite, new Spot(692f, 88f)), // Pickup from the checked layout; moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Gold, new Spot(2932f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Diorite, new Spot(3232f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Granite, new Spot(3974f, 36f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Gold, new Spot(5086f, 64f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Diorite, new Spot(6832f, 40f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Gold, new Spot(7804f, 72f)), // Secret pickup
+                    new Pickup(ItemCatalog.Gold, new Spot(7804f, 72f), hidden: true), // Secret pickup; hidden under leaves, a gentle bird lands on it (D-087)
                     new Pickup(ItemCatalog.Diorite, new Spot(8532f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Gold, new Spot(8966f, 24f)), // Pickup from the checked layout
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1300f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(2900f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(4100f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(5600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6800f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(8500f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3650f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8300f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1300f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(2900f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(4100f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(5600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6800f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(8500f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3650f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6650f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8820f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(9440f, 0f), // Goal
                 new[] { "Mountains in a row make a mountain range.", "The Sierra Madre helps slow typhoon winds and rain.", "Its forests need our care too." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.StormRidge, // Checked trail width
                     new[] { B(450f, BoulderSize.Small), B(1600f, BoulderSize.Big), B(3100f, BoulderSize.Small), B(3950f, BoulderSize.Big), B(5300f, BoulderSize.Small), B(6500f, BoulderSize.Big), B(7000f, BoulderSize.Small), B(8000f, BoulderSize.Big), B(8950f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(1700f, 40f, 64f), new Ledge(3200f, 48f, 64f), new Ledge(7700f, 40f, 64f), new Ledge(7780f, 72f, 48f) }, // Fixed ledges
+                    new[] { new Ledge(1700f, 40f, 64f), new Ledge(3200f, 48f, 64f), new Ledge(7700f, 40f, 64f), new Ledge(7780f, 72f, 48f), new Ledge(660f, 88f, 64f), new Ledge(5860f, 88f, 128f) }, // Fixed ledges; the last two are the bounce ledge and the bounce shortcut (D-087); for the faster walk the first moved 40 px right and the shortcut is 128 wide (D-088)
                     crumbleLedges: new[] { new CrumbleLedge(2900f, 0f), new CrumbleLedge(2932f, 0f), new CrumbleLedge(2964f, 0f), new CrumbleLedge(6800f, 0f), new CrumbleLedge(6832f, 0f), new CrumbleLedge(6864f, 0f), new CrumbleLedge(5000f, 40f), new CrumbleLedge(5070f, 64f) }, // Breakable slabs
                     windZones: new[] { new WindZone(700f, 500f, 0f), new WindZone(1900f, 400f, 1f), new WindZone(3300f, 250f, 2f), new WindZone(5800f, 320f, 0.5f), new WindZone(7600f, 600f, 1.5f), new WindZone(8800f, 400f, 0f) }, // Gust areas
-                    rollingBoulders: new[] { new RollingBoulder(2200f, 2000f, 0f), new RollingBoulder(4600f, 4380f, 1f), new RollingBoulder(9300f, 9080f, 2f) }), // Rolling boulders
+                    rollingBoulders: new[] { new RollingBoulder(2200f, 2000f, 0f), new RollingBoulder(4600f, 4380f, 1f), new RollingBoulder(9300f, 9080f, 2f) }, // Rolling boulders
+                    animals: new[] { Animal.Of(AnimalKind.Monitor, 500f, 650f), Animal.Of(AnimalKind.Monitor, 5700f, 5850f), Animal.Of(AnimalKind.Monitor, 8600f, 8750f), Animal.Of(AnimalKind.LuzonHornbill, 7400f, 7540f, 0f, new Spot(7804f, 72f)), Animal.Of(AnimalKind.LuzonHornbill, 3300f, 3440f, 1f) }), // Dangerous forest monitors and gentle Luzon hornbills; the first hornbill shows the hidden gold (D-087)
                 "Sierra Madre"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 3, // Kitanglad Range
                 new Lesson("Mountains Are Homes", new[] // Four draft lesson sentences
@@ -598,7 +604,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_kitanglad", true), // Lesson picture and draft mark
                 new[] // Nine placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Tuff, new Spot(1292f, 72f)), // Secret pickup
+                    new Pickup(ItemCatalog.Tuff, new Spot(662f, 88f)), // Secret pickup; moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Hematite, new Spot(1900f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Tuff, new Spot(2786f, 64f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Hematite, new Spot(3724f, 40f)), // Pickup from the checked layout
@@ -610,15 +616,16 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1800f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(3300f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(4000f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(5600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6400f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(8000f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(8900f, 0f), 56f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8700f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1800f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(3300f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(4000f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(5600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6400f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(8000f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(8900f, 0f), 56f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(830f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3100f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9050f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(9440f, 0f), // Goal
                 new[] { "Mountain forests are homes for plants and animals.", "The Philippine eagle nests in tall trees.", "Saving forests saves their homes." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.EagleForest, // Checked trail width
                     new[] { B(450f, BoulderSize.Small), B(1300f, BoulderSize.Big), B(2550f, BoulderSize.Small), B(3800f, BoulderSize.Big), B(4500f, BoulderSize.Small), B(5800f, BoulderSize.Big), B(6800f, BoulderSize.Small), B(7300f, BoulderSize.Big), B(8500f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(1260f, 72f, 64f), new Ledge(3700f, 40f, 64f), new Ledge(5400f, 48f, 48f) }, // Fixed ledges
+                    new[] { new Ledge(1260f, 72f, 64f), new Ledge(3700f, 40f, 64f), new Ledge(5400f, 48f, 48f), new Ledge(630f, 88f, 64f), new Ledge(7860f, 88f, 128f) }, // Fixed ledges; the last two are the bounce ledge and the bounce shortcut (D-087)
                     crumbleLedges: new[] { new CrumbleLedge(2700f, 40f), new CrumbleLedge(2770f, 64f), new CrumbleLedge(7500f, 40f), new CrumbleLedge(7570f, 64f) }, // Breakable slabs
                     movingPlatforms: new[] { new MovingPlatform(1000f, 1200f, 40f), new MovingPlatform(1800f, 1952f, 0f), new MovingPlatform(4000f, 4192f, 0f), new MovingPlatform(6400f, 6552f, 0f), new MovingPlatform(8000f, 8192f, 0f) }, // Moving crossings
-                    rollingBoulders: new[] { new RollingBoulder(3000f, 2850f, 0f), new RollingBoulder(5300f, 5080f, 1.5f), new RollingBoulder(9300f, 9100f, 0.5f) }), // Rolling boulders
+                    rollingBoulders: new[] { new RollingBoulder(3000f, 2850f, 0f), new RollingBoulder(5300f, 5080f, 1.5f), new RollingBoulder(9300f, 9100f, 0.5f) }, // Rolling boulders
+                    animals: new[] { Animal.Of(AnimalKind.Deer, 600f, 720f), Animal.Of(AnimalKind.Deer, 3400f, 3520f), Animal.Of(AnimalKind.Deer, 7700f, 7820f), Animal.Of(AnimalKind.PhilippineEagle, 4500f, 4640f, 0f), Animal.Of(AnimalKind.PhilippineEagle, 8600f, 8740f, 1f) }), // Gentle deer and rare Philippine eagles that are only dodged (D-087)
                 "Kitanglad Range"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 4, // Mount Hamiguitan
                 new Lesson("Caring for Mountains", new[] // Four draft lesson sentences
@@ -630,27 +637,28 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_hamiguitan", true), // Lesson picture and draft mark
                 new[] // Nine placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Serpentinite, new Spot(1432f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Serpentinite, new Spot(2642f, 88f)), // Pickup from the checked layout; moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Chromite, new Spot(1932f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Serpentinite, new Spot(2600f, 0f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Chromite, new Spot(3586f, 64f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Magnetite, new Spot(4332f, 40f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Serpentinite, new Spot(4932f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Serpentinite, new Spot(4932f, 48f), hidden: true), // Pickup from the checked layout; hidden under leaves, a gentle bird lands on it (D-087)
                     new Pickup(ItemCatalog.Chromite, new Spot(6632f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Serpentinite, new Spot(8332f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Chromite, new Spot(8886f, 64f)), // Secret pickup
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1100f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(1900f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(4300f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5600f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(6600f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(8300f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9300f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1100f, 0f), 48f), new Hazard(HazardType.Pit, new Spot(1900f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(4300f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5600f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(6600f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(8300f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1500f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9250f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7600f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087) and the goal spikes moved from 9300 to 9250 (user: "Yes, apply both")
                 new Spot(9440f, 0f), // Goal
                 new[] { "Protected mountains keep forests safe.", "Tree roots hold soil so rain does not wash it away.", "We can help by not cutting trees." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.BonsaiForest, // Checked trail width
                     new[] { B(450f, BoulderSize.Small), B(1300f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3800f, BoulderSize.Big), B(4650f, BoulderSize.Small), B(5400f, BoulderSize.Big), B(7400f, BoulderSize.Small), B(8600f, BoulderSize.Big) }, // Boulders
-                    new[] { new Ledge(1400f, 40f, 64f), new Ledge(4900f, 48f, 64f) }, // Fixed ledges
+                    new[] { new Ledge(1400f, 40f, 64f), new Ledge(4900f, 48f, 64f), new Ledge(2610f, 88f, 64f), new Ledge(5260f, 88f, 160f) }, // Fixed ledges; the last two are the bounce ledge and the bounce shortcut (D-087)
                     crumbleLedges: new[] { new CrumbleLedge(1900f, 0f), new CrumbleLedge(1932f, 0f), new CrumbleLedge(1964f, 0f), new CrumbleLedge(4300f, 0f), new CrumbleLedge(4332f, 0f), new CrumbleLedge(4364f, 0f), new CrumbleLedge(6600f, 0f), new CrumbleLedge(6632f, 0f), new CrumbleLedge(6664f, 0f), new CrumbleLedge(3500f, 40f), new CrumbleLedge(3570f, 64f), new CrumbleLedge(8800f, 40f), new CrumbleLedge(8870f, 64f) }, // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
-                    rollingBoulders: new[] { new RollingBoulder(3000f, 2800f, 0.5f), new RollingBoulder(6200f, 5980f, 1f), new RollingBoulder(8100f, 7880f, 2f) }), // Rolling boulders
+                    rollingBoulders: new[] { new RollingBoulder(3000f, 2800f, 0.5f), new RollingBoulder(6200f, 5980f, 1f), new RollingBoulder(8100f, 7880f, 2f) }, // Rolling boulders
+                    animals: new[] { Animal.Of(AnimalKind.Macaque, 2550f, 2680f), Animal.Of(AnimalKind.Macaque, 5100f, 5230f), Animal.Of(AnimalKind.Macaque, 8900f, 9020f), Animal.Of(AnimalKind.MindanaoHornbill, 4400f, 4540f, 0f, new Spot(4932f, 48f)), Animal.Of(AnimalKind.MindanaoHornbill, 2950f, 3080f, 1f) }), // Gentle macaques and Mindanao hornbills; one hornbill shows the hidden serpentinite (D-087)
                 "Mount Hamiguitan"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 5, // Matterhorn
                 new Lesson("Glaciers Shape Mountains", new[] // Four draft lesson sentences
@@ -662,28 +670,29 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_matterhorn", true), // Lesson picture and draft mark
                 new[] // Nine placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Schist, new Spot(2032f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Schist, new Spot(662f, 88f)), // Pickup from the checked layout; moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Calcite, new Spot(2632f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Schist, new Spot(3832f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Calcite, new Spot(4116f, 24f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Gneiss, new Spot(5432f, 40f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Schist, new Spot(5504f, 72f)), // Secret pickup
+                    new Pickup(ItemCatalog.Schist, new Spot(5504f, 72f), hidden: true), // Secret pickup; hidden under leaves, a gentle bird lands on it (D-087)
                     new Pickup(ItemCatalog.Calcite, new Spot(7432f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Schist, new Spot(8432f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Calcite, new Spot(8832f, 48f)), // Pickup from the checked layout
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1300f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(2600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(3800f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5000f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(6100f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(7400f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(8800f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9020f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1300f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(2600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(3800f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5000f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(6100f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(7400f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(8800f, 0f), 64f), new Hazard(HazardType.Spikes, new Spot(1600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5900f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9020f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3950f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4250f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7900f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(9440f, 0f), // Goal
                 new[] { "Glaciers are rivers of ice that move very slowly.", "As they move, they scrape and carve rock.", "Glaciers gave the Matterhorn its sharp shape." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.GlacierHorn, // Checked trail width
                     new[] { B(450f, BoulderSize.Small), B(1400f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4100f, BoulderSize.Small), B(5500f, BoulderSize.Big), B(6300f, BoulderSize.Small), B(7700f, BoulderSize.Big), B(8300f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(2000f, 48f, 64f), new Ledge(5400f, 40f, 64f), new Ledge(5480f, 72f, 48f), new Ledge(8400f, 48f, 64f) }, // Fixed ledges
+                    new[] { new Ledge(2000f, 48f, 64f), new Ledge(5400f, 40f, 64f), new Ledge(5480f, 72f, 48f), new Ledge(8400f, 48f, 64f), new Ledge(630f, 88f, 64f), new Ledge(8160f, 96f, 128f) }, // Fixed ledges; the last two are the bounce ledge and the bounce shortcut (D-087)
                     crumbleLedges: new[] { new CrumbleLedge(3800f, 0f), new CrumbleLedge(3832f, 0f), new CrumbleLedge(3864f, 0f), new CrumbleLedge(7400f, 0f), new CrumbleLedge(7432f, 0f), new CrumbleLedge(7464f, 0f) }, // Breakable slabs
-                    windZones: new[] { new WindZone(1800f, 500f, 0f), new WindZone(4200f, 500f, 1f), new WindZone(6500f, 500f, 2f), new WindZone(9080f, 300f, 0.5f) }, // Gust areas
-                    rollingBoulders: new[] { new RollingBoulder(4700f, 4480f, 0f), new RollingBoulder(7000f, 6780f, 1.5f), new RollingBoulder(9300f, 9100f, 0.5f) }, // Rolling boulders
-                    iceZones: new[] { new IceZone(600f, 600f), new IceZone(1800f, 500f), new IceZone(3000f, 700f), new IceZone(5200f, 600f), new IceZone(6500f, 500f), new IceZone(8000f, 700f) }), // Icy ground
+                    windZones: new[] { new WindZone(1800f, 500f, 0f), new WindZone(4200f, 500f, 1f), new WindZone(6500f, 500f, 2f), new WindZone(9080f, 240f, 0.5f) }, // Gust areas; the last now ends at 9320 (user: "Yes, apply both")
+                    rollingBoulders: new[] { new RollingBoulder(4680f, 4460f, 0f), new RollingBoulder(7000f, 6780f, 1.5f), new RollingBoulder(9300f, 9100f, 0.5f) }, // Rolling boulders; the 4700 run moved 20 px left, away from the 4800 flag (user: "Yes, apply both")
+                    iceZones: new[] { new IceZone(600f, 600f), new IceZone(1800f, 500f), new IceZone(3000f, 700f), new IceZone(5200f, 600f), new IceZone(6500f, 500f), new IceZone(8000f, 700f) }, // Icy ground
+                    animals: new[] { Animal.Of(AnimalKind.Ibex, 600f, 720f), Animal.Of(AnimalKind.Ibex, 5200f, 5330f), Animal.Of(AnimalKind.Ibex, 8000f, 8120f), Animal.Of(AnimalKind.Chough, 5850f, 5990f, 0f, new Spot(5504f, 72f)), Animal.Of(AnimalKind.Chough, 3300f, 3440f, 1f) }), // Gentle Alpine ibex and alpine choughs; one chough shows the hidden schist (D-087)
                 "Matterhorn"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 6, // Mount Kilimanjaro
                 new Lesson("Climbing Changes Weather", new[] // Four draft lesson sentences
@@ -696,29 +705,30 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 new[] // Nine placed pickups
                 { // Opens the pickup list
                     new Pickup(ItemCatalog.Trachyte, new Spot(1576f, 100f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Tanzanite, new Spot(2100f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Tanzanite, new Spot(622f, 88f)), // Pickup from the checked layout; moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Trachyte, new Spot(2700f, 0f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Tanzanite, new Spot(3776f, 100f)), // Secret pickup
                     new Pickup(ItemCatalog.Obsidian, new Spot(4332f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Trachyte, new Spot(5332f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Tanzanite, new Spot(6800f, 32f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Trachyte, new Spot(8632f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Trachyte, new Spot(8632f, 48f), hidden: true), // Pickup from the checked layout; hidden under leaves, a gentle bird lands on it (D-087)
                     new Pickup(ItemCatalog.Tanzanite, new Spot(9028f, 48f)), // Pickup from the checked layout
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1100f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(2000f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(3100f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(4300f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5300f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6700f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(7600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(9000f, 0f), 56f), new Hazard(HazardType.Spikes, new Spot(800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4650f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6550f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7400f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1100f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(2000f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(3100f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(4300f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(5300f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(6700f, 0f), 240f), new Hazard(HazardType.Pit, new Spot(7600f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(9000f, 0f), 56f), new Hazard(HazardType.Spikes, new Spot(800f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2600f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4650f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6550f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7400f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1750f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5150f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7800f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(9440f, 0f), // Goal
                 new[] { "The higher you climb, the colder it gets.", "Kilimanjaro has farms, forest and snow on one mountain.", "Its snow and ice are shrinking." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.EquatorSummit, // Checked trail width
                     new[] { B(450f, BoulderSize.Small), B(1300f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3450f, BoulderSize.Big), B(4550f, BoulderSize.Small), B(5450f, BoulderSize.Big), B(6200f, BoulderSize.Small), B(7000f, BoulderSize.Big), B(8500f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(1540f, 100f, 72f), new Ledge(3740f, 100f, 72f), new Ledge(8600f, 48f, 64f) }, // Fixed ledges
+                    new[] { new Ledge(1540f, 100f, 72f), new Ledge(3740f, 100f, 72f), new Ledge(8600f, 48f, 64f), new Ledge(590f, 88f, 64f), new Ledge(6060f, 88f, 160f) }, // Fixed ledges; the last two are the bounce ledge and the bounce shortcut (D-087)
                     vents: new[] { new SteamVent(1500f), new SteamVent(3700f) }, // Steam vents
                     crumbleLedges: new[] { new CrumbleLedge(4300f, 0f), new CrumbleLedge(4332f, 0f), new CrumbleLedge(4364f, 0f) }, // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
                     movingPlatforms: new[] { new MovingPlatform(2000f, 2152f, 0f), new MovingPlatform(6700f, 6892f, 0f) }, // Moving crossings
                     rollingBoulders: new[] { new RollingBoulder(4250f, 4060f, 1f), new RollingBoulder(5800f, 5580f, 0f), new RollingBoulder(9300f, 9080f, 2f) }, // Rolling boulders
-                    iceZones: new[] { new IceZone(6000f, 500f), new IceZone(8200f, 700f) }), // Icy ground
+                    iceZones: new[] { new IceZone(6000f, 500f), new IceZone(8200f, 700f) }, // Icy ground
+                    animals: new[] { Animal.Of(AnimalKind.BlueMonkey, 560f, 680f), Animal.Of(AnimalKind.BlueMonkey, 5900f, 6030f), Animal.Of(AnimalKind.BlueMonkey, 8000f, 8120f), Animal.Of(AnimalKind.Raven, 8300f, 8440f, 0f, new Spot(8632f, 48f)), Animal.Of(AnimalKind.Raven, 2750f, 2880f, 1f) }), // Gentle blue monkeys and white-necked ravens; one raven shows the hidden trachyte (D-087)
                 "Mount Kilimanjaro"), // Start banner
             new LevelData(Episode.Mountains, Difficulty.Hard, 7, // Mauna Kea
                 new Lesson("Mountains Under the Sea", new[] // Four draft lesson sentences
@@ -730,31 +740,32 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, "lesson_mauna_kea", true), // Lesson picture and draft mark
                 new[] // Nine placed pickups
                 { // Opens the pickup list
-                    new Pickup(ItemCatalog.Gabbro, new Spot(1932f, 40f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Gabbro, new Spot(542f, 88f)), // Pickup from the checked layout; moved to a high ledge that only a bounce on an animal reaches (D-087)
                     new Pickup(ItemCatalog.Olivine, new Spot(2276f, 100f)), // Secret pickup
                     new Pickup(ItemCatalog.Gabbro, new Spot(3100f, 40f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Olivine, new Spot(4516f, 24f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Basalt, new Spot(5532f, 40f)), // Pickup from the checked layout
-                    new Pickup(ItemCatalog.Gabbro, new Spot(6732f, 48f)), // Pickup from the checked layout
+                    new Pickup(ItemCatalog.Gabbro, new Spot(6732f, 48f), hidden: true), // Pickup from the checked layout; hidden under leaves, a gentle bird lands on it (D-087)
                     new Pickup(ItemCatalog.Olivine, new Spot(7716f, 24f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Gabbro, new Spot(8032f, 48f)), // Pickup from the checked layout
                     new Pickup(ItemCatalog.Olivine, new Spot(9032f, 40f)), // Pickup from the checked layout
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Start
                 new[] { new Spot(2400f, 0f), new Spot(4800f, 0f), new Spot(7200f, 0f) }, // Three safe flags
-                new[] { new Hazard(HazardType.Pit, new Spot(1000f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(1900f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3000f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(4200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(5500f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(6400f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(8000f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(8900f, 0f), 56f), new Hazard(HazardType.Spikes, new Spot(700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2750f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9200f, 0f), 32f) }, // Pits and spikes
+                new[] { new Hazard(HazardType.Pit, new Spot(1000f, 0f), 56f), new Hazard(HazardType.Pit, new Spot(1900f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(3000f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(4200f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(5500f, 0f), 96f), new Hazard(HazardType.Pit, new Spot(6400f, 0f), 200f), new Hazard(HazardType.Pit, new Spot(8000f, 0f), 64f), new Hazard(HazardType.Pit, new Spot(8900f, 0f), 56f), new Hazard(HazardType.Spikes, new Spot(700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2750f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(4000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(5000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(7000f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8300f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(9200f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(1700f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(2550f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(3350f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(6100f, 0f), 32f), new Hazard(HazardType.Spikes, new Spot(8150f, 0f), 32f) }, // Pits and spikes; the last spikes were added for the animal rollout (D-087)
                 new Spot(9440f, 0f), // Goal
                 new[] { "Some mountains start at the bottom of the sea.", "From its base, Mauna Kea is over 10,000 m tall.", "Its top is a good place to watch stars." }, // Exact draft review
                 new LevelLayout(9600f, LevelTheme.SeaPeak, // Checked trail width
                     new[] { B(400f, BoulderSize.Small), B(1250f, BoulderSize.Big), B(2850f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4500f, BoulderSize.Small), B(6200f, BoulderSize.Big), B(7700f, BoulderSize.Small), B(8750f, BoulderSize.Small) }, // Boulders
-                    new[] { new Ledge(2240f, 100f, 72f), new Ledge(6700f, 48f, 64f), new Ledge(9000f, 40f, 64f) }, // Fixed ledges
+                    new[] { new Ledge(2240f, 100f, 72f), new Ledge(6700f, 48f, 64f), new Ledge(9000f, 40f, 64f), new Ledge(510f, 88f, 64f), new Ledge(5310f, 88f, 160f) }, // Fixed ledges; the last two are the bounce ledge and the bounce shortcut (D-087)
                     vents: new[] { new SteamVent(2200f) }, // Steam vents
                     crumbleLedges: new[] { new CrumbleLedge(1900f, 0f), new CrumbleLedge(1932f, 0f), new CrumbleLedge(1964f, 0f), new CrumbleLedge(5500f, 0f), new CrumbleLedge(5532f, 0f), new CrumbleLedge(5564f, 0f) }, // Breakable slabs
                     rockfalls: new Rockfall[0], // Falling rocks removed (D-084)
                     movingPlatforms: new[] { new MovingPlatform(3000f, 3152f, 0f), new MovingPlatform(6400f, 6552f, 0f) }, // Moving crossings
                     windZones: new[] { new WindZone(7400f, 500f, 0f) }, // Gust areas
                     rollingBoulders: new[] { new RollingBoulder(1600f, 1400f, 0f), new RollingBoulder(3900f, 3680f, 1f), new RollingBoulder(6000f, 5780f, 2f), new RollingBoulder(8600f, 8380f, 0.5f) }, // Rolling boulders
-                    iceZones: new[] { new IceZone(4400f, 300f), new IceZone(7500f, 400f) }), // Icy ground
+                    iceZones: new[] { new IceZone(4400f, 300f), new IceZone(7500f, 400f) }, // Icy ground
+                    animals: new[] { Animal.Of(AnimalKind.Nene, 480f, 600f), Animal.Of(AnimalKind.Nene, 5150f, 5280f), Animal.Of(AnimalKind.Nene, 7400f, 7520f), Animal.Of(AnimalKind.Hawk, 6800f, 6940f, 0f, new Spot(6732f, 48f)), Animal.Of(AnimalKind.Hawk, 4400f, 4540f, 1f) }), // Gentle nene geese and Hawaiian hawks; one hawk shows the hidden gabbro (D-087)
                 "Mauna Kea"), // Start banner
             // Hills, Easy 1 to 3 (D-066, spec section 6). Drafts like the rest (Q-04). E3 has four soft sand zones.
             new LevelData(Episode.Hills, Difficulty.Easy, 1, // Hills, Easy, level 1: Chocolate Hills
@@ -933,7 +944,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 new LevelLayout(7200f, LevelTheme.LimestoneCave, // Width and theme
                     new[] { B(500f, BoulderSize.Small), B(2000f, BoulderSize.Big), B(2700f, BoulderSize.Small), B(4200f, BoulderSize.Big), B(4500f, BoulderSize.Small), B(5200f, BoulderSize.Big), B(6700f, BoulderSize.Small) }, // Boulders in trail order
                     new[] { L(1088f, 40f, 64f), L(5000f, 40f, 64f), L(5080f, 84f, 64f) }, // Ledges from the checked layout
-                    bats: new[] { new Bat(1350f, 16f, 24f, 12f, 3f, 0f), new Bat(3800f, 16f, 24f, 12f, 2.6f, 0.5f), new Bat(6000f, 16f, 24f, 12f, 3.2f, 1.2f) }, // Three bat loops
+                    animals: new[] { Animal.Flitter(AnimalKind.Bat, 1350f, 16f, 24f, 12f, 3f, 0f), Animal.Flitter(AnimalKind.Bat, 3800f, 16f, 24f, 12f, 2.6f, 0.5f), Animal.Flitter(AnimalKind.Bat, 6000f, 16f, 24f, 12f, 3.2f, 1.2f) }, // Three bat loops
                     ambienceOverride: "amb_cave_drips"), // The cave has its own ambience
                 "Callao Cave"), // Start banner
             new LevelData(Episode.Hills, Difficulty.Normal, 3, // Pagsanjan Gorge
@@ -1017,7 +1028,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new[] { B(500f, BoulderSize.Small), B(1500f, BoulderSize.Big), B(2650f, BoulderSize.Small), B(3800f, BoulderSize.Big), B(4550f, BoulderSize.Small), B(6200f, BoulderSize.Big), B(6750f, BoulderSize.Small) }, // Boulders in trail order
                     new[] { L(700f, 32f, 96f), L(2000f, 40f, 64f), L(4000f, 40f, 64f), L(4080f, 84f, 64f) }, // Ledges from the checked layout
                     floats: new[] { new SinkingFloat(3332f, 0f, 3300f) }, // One raft over the terrace pond
-                    bats: new[] { new Bat(2900f, 16f, 24f, 12f, 3f, 0f) }, // One bat over the trail
+                    animals: new[] { Animal.Flitter(AnimalKind.Bat, 2900f, 16f, 24f, 12f, 3f, 0f) }, // One bat over the trail
                     currents: new[] { new CurrentZone(5200f, 280f, -1) }), // One irrigation channel flows left
                 "Banaue Rice Terraces"), // Start banner
             new LevelData(Episode.Hills, Difficulty.Normal, 5, // Cappadocia
@@ -1283,14 +1294,14 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                         new CrumbleLedge(6830f, 40f), // Uses the checked placement
                         new CrumbleLedge(6900f, 64f) // Uses the checked placement
                     }, // Ends the placements
-                    bats: new[] // Bat loops
+                    animals: new[] // Bat loops
                     { // Opens the placements
-                        new Bat(1800f, 16f, 24f, 12f, 3.0f, 0f), // Uses the checked placement
-                        new Bat(2150f, 16f, 24f, 12f, 2.8f, 1.0f), // Uses the checked placement
-                        new Bat(3800f, 16f, 24f, 12f, 2.6f, 0.4f), // Uses the checked placement
-                        new Bat(4600f, 16f, 24f, 12f, 2.8f, 0.6f), // Uses the checked placement
-                        new Bat(5950f, 16f, 24f, 12f, 2.6f, 1.2f), // Uses the checked placement
-                        new Bat(9150f, 16f, 24f, 12f, 2.6f, 0.3f) // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 1800f, 16f, 24f, 12f, 3.0f, 0f), // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 2150f, 16f, 24f, 12f, 2.8f, 1.0f), // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 3800f, 16f, 24f, 12f, 2.6f, 0.4f), // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 4600f, 16f, 24f, 12f, 2.8f, 0.6f), // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 5950f, 16f, 24f, 12f, 2.6f, 1.2f), // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 9150f, 16f, 24f, 12f, 2.6f, 0.3f) // Uses the checked placement
                     }, // Ends the placements
                     mudZones: new[] // Slippery stretches
                     { // Opens the placements
@@ -1632,10 +1643,10 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                         new SinkingFloat(7832f, 0f, 7800f), // Uses the checked placement
                         new SinkingFloat(7912f, 0f, 7800f) // Uses the checked placement
                     }, // Ends the placements
-                    bats: new[] // Bat loops
+                    animals: new[] // Bat loops
                     { // Opens the placements
-                        new Bat(1300f, 16f, 24f, 12f, 2.6f, 0f), // Uses the checked placement
-                        new Bat(5800f, 16f, 24f, 12f, 2.4f, 0.8f) // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 1300f, 16f, 24f, 12f, 2.6f, 0f), // Uses the checked placement
+                        Animal.Flitter(AnimalKind.Bat, 5800f, 16f, 24f, 12f, 2.4f, 0.8f) // Uses the checked placement
                     }, // Ends the placements
                     currents: new[] // Shallow current strips
                     { // Opens the placements
@@ -1745,7 +1756,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new Pickup(ItemCatalog.Conglomerate, new Spot(366f, 24f)), // On the first boulder
                     new Pickup(ItemCatalog.Mudstone, new Spot(1272f, 96f)), // Reached from the second pile
                     new Pickup(ItemCatalog.Halite, new Spot(3066f, 0f)), // Between two spike traps
-                    new Pickup(ItemCatalog.Limestone, new Spot(3388f, 120f)), // Secret spot needs a bounce and double jump
+                    new Pickup(ItemCatalog.Limestone, new Spot(3388f, 100f)), // Secret spot needs a bounce and double jump; lowered from 120 for the faster walk (D-088)
                     new Pickup(ItemCatalog.Conglomerate, new Spot(4716f, 24f)), // On a boulder near the farm shed
                 }, // Ends the pickups
                 new Spot(40f, 0f), // Starts on the ground
@@ -1769,7 +1780,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 }, // Ends the review
                 new LevelLayout(5400f, LevelTheme.RiverPlain, // Width and theme
                     new[] { B(350f, BoulderSize.Small), B(1700f, BoulderSize.Big), B(2800f, BoulderSize.Small), B(4050f, BoulderSize.Big), B(4700f, BoulderSize.Small) }, // Ground boulders
-                    new[] { L(1240f, 96f, 64f), L(1900f, 40f, 64f), L(2300f, 28f, 80f), L(3360f, 120f, 56f) }, // Stone ledges
+                    new[] { L(1240f, 96f, 64f), L(1900f, 40f, 64f), L(2300f, 28f, 80f), L(3360f, 100f, 56f) }, // Stone ledges; the last was lowered from 120 to 100 for the faster walk (D-088)
                     strawPiles: new[] { new StrawPile(600f), new StrawPile(1200f), new StrawPile(3300f), new StrawPile(4500f) }), // Four bounce piles
                 "Isabela River Plain"), // Start banner
 
@@ -2089,14 +2100,14 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 new LevelLayout(9600f, LevelTheme.Savanna, // Hard width and theme
                     new[] { B(380f, BoulderSize.Small), B(1000f, BoulderSize.Big), B(1900f, BoulderSize.Small), B(2100f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4500f, BoulderSize.Small), B(5200f, BoulderSize.Small), B(5800f, BoulderSize.Big), B(6800f, BoulderSize.Small), B(7800f, BoulderSize.Big), B(9000f, BoulderSize.Small) }, // Boulders in trail order
                     new[] { L(2600f, 40f, 64f), L(4000f, 48f, 64f), L(6100f, 40f, 64f), L(6180f, 84f, 48f), L(8900f, 48f, 64f) }, // Ledges from the checked layout
-                    bats: new[] // Wildebeest herds on the bat rule at ground level
+                    animals: new[] // Wildebeest herds on the bat rule at ground level
                     { // Opens the herds
-                        new Bat(650f, 6f, 48f, 0f, 5.0f, 0f), // Practice herd
-                        new Bat(2000f, 6f, 48f, 0f, 4.6f, 1.0f), // Herd from the checked layout
-                        new Bat(3650f, 6f, 48f, 0f, 4.8f, 0.5f), // Herd from the checked layout
-                        new Bat(5000f, 6f, 48f, 0f, 4.4f, 2.0f), // Herd from the checked layout
-                        new Bat(6100f, 6f, 48f, 0f, 5.0f, 1.5f), // Herd from the checked layout
-                        new Bat(7600f, 6f, 48f, 0f, 4.6f, 0.8f) // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Wildebeest, 650f), // Practice herd
+                        Animal.Herd(AnimalKind.Wildebeest, 2000f), // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Wildebeest, 3650f), // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Wildebeest, 5000f), // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Wildebeest, 6100f), // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Wildebeest, 7600f) // Herd from the checked layout
                     }), // Ends the herds
                 "Serengeti"), // Start banner
 
@@ -2142,11 +2153,11 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                 new LevelLayout(9600f, LevelTheme.Pampas, // Hard width and theme
                     new[] { B(400f, BoulderSize.Small), B(800f, BoulderSize.Small), B(1050f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(4200f, BoulderSize.Small), B(5350f, BoulderSize.Big), B(6400f, BoulderSize.Small), B(8200f, BoulderSize.Big), B(8350f, BoulderSize.Small) }, // Boulders in trail order
                     new[] { L(6900f, 40f, 64f), L(6980f, 84f, 48f) }, // Ledges from the checked layout
-                    bats: new[] // Cattle herds on the bat rule at ground level
+                    animals: new[] // Cattle herds on the bat rule at ground level
                     { // Opens the herds
-                        new Bat(2740f, 6f, 48f, 0f, 4.8f, 0f), // Herd from the checked layout
-                        new Bat(5230f, 6f, 48f, 0f, 4.4f, 1.0f), // Herd from the checked layout
-                        new Bat(7560f, 6f, 48f, 0f, 5.0f, 2.0f) // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Cattle, 2740f), // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Cattle, 5230f), // Herd from the checked layout
+                        Animal.Herd(AnimalKind.Cattle, 7560f) // Herd from the checked layout
                     }, // Ends the herds
                     logs: new[] // Hay bales on the rolling-log rule
                     { // Opens the hay routes
@@ -2250,14 +2261,14 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new[] { B(400f, BoulderSize.Small), B(1000f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3600f, BoulderSize.Big), B(4300f, BoulderSize.Small), B(5300f, BoulderSize.Big), B(6900f, BoulderSize.Small), B(7400f, BoulderSize.Big), B(8400f, BoulderSize.Small) }, // Boulders in trail order
                     new[] { L(3020f, 40f, 64f), L(6980f, 96f, 48f), L(9220f, 48f, 64f) }, // Ledges from the checked layout
                     crumbleLedges: new[] { new CrumbleLedge(2800f, 0f), new CrumbleLedge(2832f, 0f), new CrumbleLedge(2864f, 0f), new CrumbleLedge(5600f, 0f), new CrumbleLedge(5632f, 0f), new CrumbleLedge(5664f, 0f), new CrumbleLedge(8000f, 0f), new CrumbleLedge(8032f, 0f), new CrumbleLedge(8064f, 0f), new CrumbleLedge(6830f, 40f), new CrumbleLedge(6900f, 64f) }, // Three bridges and two steps
-                    bats: new[] // Flying bat loops
+                    animals: new[] // Flying bat loops
                     { // Opens the bats
-                        new Bat(1800f, 16f, 24f, 12f, 3.0f, 0f), // Bat from the checked layout
-                        new Bat(2150f, 16f, 24f, 12f, 2.8f, 1.0f), // Bat from the checked layout
-                        new Bat(3800f, 16f, 24f, 12f, 2.6f, 0.4f), // Bat from the checked layout
-                        new Bat(4600f, 16f, 24f, 12f, 2.8f, 0.6f), // Bat from the checked layout
-                        new Bat(5950f, 16f, 24f, 12f, 2.6f, 1.2f), // Bat from the checked layout
-                        new Bat(9150f, 16f, 24f, 12f, 2.6f, 0.3f) // Bat from the checked layout
+                        Animal.Flitter(AnimalKind.Bat, 1800f, 16f, 24f, 12f, 3.0f, 0f), // Bat from the checked layout
+                        Animal.Flitter(AnimalKind.Bat, 2150f, 16f, 24f, 12f, 2.8f, 1.0f), // Bat from the checked layout
+                        Animal.Flitter(AnimalKind.Bat, 3800f, 16f, 24f, 12f, 2.6f, 0.4f), // Bat from the checked layout
+                        Animal.Flitter(AnimalKind.Bat, 4600f, 16f, 24f, 12f, 2.8f, 0.6f), // Bat from the checked layout
+                        Animal.Flitter(AnimalKind.Bat, 5950f, 16f, 24f, 12f, 2.6f, 1.2f), // Bat from the checked layout
+                        Animal.Flitter(AnimalKind.Bat, 9150f, 16f, 24f, 12f, 2.6f, 0.3f) // Bat from the checked layout
                     }), // Ends the bats
                 "Nullarbor Plain"), // Start banner
 
@@ -2361,7 +2372,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new[] { L(6540f, 96f, 48f) }, // The secret ledge
                     crumbleLedges: new[] { new CrumbleLedge(1500f, 0f), new CrumbleLedge(1532f, 0f), new CrumbleLedge(1564f, 0f), new CrumbleLedge(6100f, 0f), new CrumbleLedge(6132f, 0f), new CrumbleLedge(6164f, 0f), new CrumbleLedge(7800f, 0f), new CrumbleLedge(7832f, 0f), new CrumbleLedge(7864f, 0f), new CrumbleLedge(6400f, 40f), new CrumbleLedge(6470f, 64f) }, // Three bridges and two steps
                     iceZones: new[] { new IceZone(500f, 400f), new IceZone(4150f, 400f), new IceZone(5000f, 400f), new IceZone(8550f, 350f) }, // Frozen ground on the ice rule
-                    bats: new[] { new Bat(1300f, 6f, 48f, 0f, 4.6f, 0f), new Bat(5800f, 6f, 48f, 0f, 4.4f, 0.8f) }, // Horse herds on the bat rule at ground level
+                    animals: new[] { Animal.Herd(AnimalKind.Horse, 1300f), Animal.Herd(AnimalKind.Horse, 5800f) }, // Horse herds that walk and graze (D-087)
                     currents: new[] { new CurrentZone(2480f, 400f, -1), new CurrentZone(7300f, 400f, -1) }, // Both currents flow left
                     logs: new[] { new RollingLog(2000f, 1780f, -1, 0.5f), new RollingLog(4300f, 4520f, 1, 1.0f), new RollingLog(6900f, 6680f, -1, 2.0f), new RollingLog(8950f, 9170f, 1, 1.5f) }), // Hay bales on the rolling-log rule
                 "Mongolian Steppe"), // Start banner
@@ -2699,7 +2710,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                     new[] { B(400f, BoulderSize.Small), B(1000f, BoulderSize.Big), B(2200f, BoulderSize.Small), B(3500f, BoulderSize.Big), B(5500f, BoulderSize.Big), B(6700f, BoulderSize.Small) }, // Boulders in trail order
                     new[] { L(1600f, 40f, 64f), L(3600f, 40f, 64f), L(3680f, 84f, 64f), L(6300f, 28f, 64f) }, // Ledges from the checked layout
                     iceZones: new[] { new IceZone(600f, 300f), new IceZone(3900f, 400f), new IceZone(5900f, 400f) }, // Salt crust uses the ice rule
-                    bats: new[] { new Bat(1900f, 6f, 48f, 0f, 4.6f, 0f), new Bat(3000f, 6f, 48f, 0f, 4.8f, 1f), new Bat(5000f, 6f, 48f, 0f, 4.4f, 2f) }), // Three herds walk on the ground
+                    animals: new[] { Animal.Herd(AnimalKind.Llama, 1900f), Animal.Herd(AnimalKind.Llama, 3000f), Animal.Herd(AnimalKind.Llama, 5000f) }), // Three herds walk and graze on the ground
                 "Salar de Uyuni"), // Start banner
 
             PlateausHard(1, new Lesson("Lava Plateaus", new[] // Deccan Plateau draft lesson (D-074)
@@ -2819,12 +2830,12 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                         new CrumbleLedge(6532f, 0f), // Placement from the checked layout
                         new CrumbleLedge(6564f, 0f), // Placement from the checked layout
                     }, // Ends the placements
-                    bats: new[] // Ground herds use the bat rule
+                    animals: new[] // Ground herds use the bat rule
                     { // Opens the placements
-                        new Bat(650f, 6f, 48f, 0f, 5.0f, 0f), // Placement from the checked layout
-                        new Bat(2000f, 6f, 48f, 0f, 4.6f, 1.0f), // Placement from the checked layout
-                        new Bat(5000f, 6f, 48f, 0f, 4.4f, 2.0f), // Placement from the checked layout
-                        new Bat(7600f, 6f, 48f, 0f, 4.6f, 0.8f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Gelada, 650f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Gelada, 2000f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Gelada, 5000f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Gelada, 7600f), // Placement from the checked layout
                     }), // Ends the placements
                 "Ethiopian Highlands"), // Start banner
 
@@ -3139,11 +3150,11 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
                         new CrumbleLedge(6400f, 40f), // Placement from the checked layout
                         new CrumbleLedge(6470f, 64f), // Placement from the checked layout
                     }, // Ends the placements
-                    bats: new[] // Ground herds use the bat rule
+                    animals: new[] // Ground herds use the bat rule
                     { // Opens the placements
-                        new Bat(1300f, 6f, 48f, 0f, 4.6f, 0f), // Placement from the checked layout
-                        new Bat(2700f, 6f, 48f, 0f, 4.8f, 0.5f), // Placement from the checked layout
-                        new Bat(5800f, 6f, 48f, 0f, 4.4f, 0.8f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Yak, 1300f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Yak, 2700f), // Placement from the checked layout
+                        Animal.Herd(AnimalKind.Yak, 5800f), // Placement from the checked layout
                     }, // Ends the placements
                     movingPlatforms: new[] // Sandstone slabs use the moving-platform rule
                     { // Opens the placements
@@ -3184,7 +3195,7 @@ namespace LandGrand.Rules // Plain C# rules with no Unity types
         static Ledge L(float x, float top, float width) => new Ledge(x, top, width); // Short way to write a ledge
         static Animal Deer(float x0, float x1) => new Animal(AnimalKind.Deer, AnimalMove.Walker, x0, x1); // A gentle walking deer (D-082)
         static Animal Pig(float x0, float x1) => new Animal(AnimalKind.WildPig, AnimalMove.Charger, x0, x1, true); // A dangerous charging wild pig
-        static Animal Kite(float x0, float x1, float phase) => new Animal(AnimalKind.Kite, AnimalMove.Swooper, x0, x1, false, phase); // A gentle diving kite
+        static Animal Kite(float x0, float x1, float phase, Spot? perch = null) => new Animal(AnimalKind.Kite, AnimalMove.Swooper, x0, x1, false, phase, perch: perch); // A gentle diving kite; with a perch it shows a hidden pickup (D-087)
 
         /// <summary>Every level with data, in play order.</summary>
         public static IReadOnlyList<LevelData> All => Levels; // The builder makes one scene for each

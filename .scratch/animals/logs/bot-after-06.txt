@@ -1,0 +1,21 @@
+MountainsNormal2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 83.8-83.8 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: quartz@3392
+   cover MountainsNormal2: fairness PASS, targets met
+      traps 11 (added 3); combinations 2 [WildPig@3240+pit, WildPig@5600+spikes]; final challenge yes; animal types 1
+      bounce pickups [quartz@3392]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+MountainsNormal3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 99.9-103.6 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: basalt@662
+   cover MountainsNormal3: fairness PASS, targets met
+      traps 10 (added 2); combinations 2 [Macaque@2750+spikes, Macaque@5850+pit]; final challenge yes; animal types 1
+      bounce pickups [basalt@662]; bounce shortcut ledges []; hidden []; flees in 16 runs 40; late player caught by an animal 0/16
+MountainsNormal4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 85.4-89.1 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: obsidian@2152
+   ledges that need the vent: 2940; goal without vent: goal
+   cover MountainsNormal4: fairness PASS, targets met
+      traps 12 (added 3); combinations 2 [WildPig@4200+spikes, WildPig@5700+pit]; final challenge yes; animal types 1
+      bounce pickups [obsidian@2152]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+MountainsNormal5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 93.4-97.1 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: limestone@362
+   cover MountainsNormal5: fairness PASS, targets met
+      traps 17 (added 3); combinations 2 [Yak@4300+spikes, Yak@5850+gust]; final challenge yes; animal types 1
+      bounce pickups [limestone@362]; bounce shortcut ledges []; hidden []; flees in 16 runs 8; late player caught by an animal 0/16

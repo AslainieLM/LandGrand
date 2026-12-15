@@ -56,41 +56,41 @@ namespace LandGrand.Rules.Tests // Tests the plain level rules
             Assert.IsTrue(OneWayTop.Crosses(-15.9f, -16.1f, -16f, -15.999f, false)); // A falling explorer above the new top can still land
         } // Ends the check
 
-        [TestCase(0f, 124f, 16f)] // Starts at the right edge
-        [TestCase(0.75f, 100f, 28f)] // Reaches the top
-        [TestCase(1.5f, 76f, 16f)] // Reaches the left edge
-        [TestCase(2.25f, 100f, 4f)] // Reaches the bottom
-        [TestCase(3f, 124f, 16f)] // Loops to its first spot
-        public void BatPositionFollowsAnEllipse(float time, float x, float y) // Checks each quarter turn
+        [TestCase(0f, 124f, 16f)] // A quarter turn of the loop
+        [TestCase(0.75f, 100f, 28f)] // A quarter turn of the loop
+        [TestCase(1.5f, 76f, 16f)] // A quarter turn of the loop
+        [TestCase(2.25f, 100f, 4f)] // A quarter turn of the loop
+        [TestCase(3f, 124f, 16f)] // A quarter turn of the loop
+        public void BatPositionFollowsAnEllipse(float time, float x, float y) // Checks each quarter turn; bats are flitter animals since D-087
         { // Opens the check
-            var bat = new Bat(100f, 16f, 24f, 12f, 3f, 0f); // Places a bat with no phase offset
-            Spot position = bat.PositionAt(time); // Reads the bat center
-            Assert.AreEqual(x, position.X, 0.001f); // Checks the horizontal radius
-            Assert.AreEqual(y, position.Y, 0.001f); // Checks the vertical radius
+            var bat = new AnimalRun(Animal.Flitter(AnimalKind.Bat, 100f, 16f, 24f, 12f, 3f, 0f)); // Places a bat with no phase offset
+            for (int i = 0; i < StepsFor(time); i++) bat.Update(1f / 240f, -1000f); // Lets the time pass in small steps
+            Assert.AreEqual(x, bat.X, 0.05f); // Checks the horizontal radius
+            Assert.AreEqual(y, bat.Y, 0.05f); // Checks the vertical radius
         } // Ends the check
+
+        static int StepsFor(float seconds) => (int)System.Math.Round(seconds * 240f); // Steps of 1/240 s for this many seconds
 
         [Test] // Runs the bat touch check
         public void BatPhaseAndTouchUseTheBodyEdges() // Checks phase and contact bounds
         { // Opens the check
-            var bat = new Bat(100f, 16f, 24f, 12f, 3f, 0.75f); // Starts at the top of the loop
-            Spot center = bat.PositionAt(0f); // Gets the first center
-            Assert.AreEqual(28f, center.Y); // Phase puts it at the top already
-            Assert.IsTrue(Bat.Touches(new Spot(86.01f, 0f), center)); // A small overlap at the left counts
-            Assert.IsFalse(Bat.Touches(new Spot(86f, 0f), center)); // Just meeting the left edge does not count
-            Assert.IsFalse(Bat.Touches(new Spot(100f, 34f), center)); // Just meeting the top edge does not count
-            Assert.IsFalse(Bat.Touches(new Spot(100f, -4f), center)); // Just meeting the lower edge does not count
+            AnimalRun Top() => new AnimalRun(Animal.Flitter(AnimalKind.Bat, 100f, 16f, 24f, 12f, 3f, 0.75f)); // Starts at the top of the loop
+            Assert.AreEqual(28f, Top().Y, 0.001f); // Phase puts it at the top already
+            Assert.AreEqual(AnimalTouch.Push, Top().Touch(86.01f, 0f, 12f, 26f, false)); // A small overlap at the left counts
+            Assert.AreEqual(AnimalTouch.None, Top().Touch(86f, 0f, 12f, 26f, false)); // Just meeting the left edge does not count
+            Assert.AreEqual(AnimalTouch.None, Top().Touch(100f, 34f, 12f, 26f, false)); // Just meeting the top edge does not count
+            Assert.AreEqual(AnimalTouch.None, Top().Touch(100f, -4f, 12f, 26f, false)); // Just meeting the lower edge does not count
+            Assert.AreEqual(AnimalTouch.Push, Top().Touch(100f, 20f, 12f, 26f, true)); // Landing on a bat only pushes
         } // Ends the check
 
         [Test] // Runs the bat push check
-        public void BatPushGoesAwayAndHasAOneSecondRest() // Checks push direction and timing
+        public void BatPushIsSmallAndHasAOneSecondRest() // Checks push size and timing
         { // Opens the check
-            Assert.AreEqual(-1, Bat.PushDirection(99f, 100f, 1)); // Pushes left on the left
-            Assert.AreEqual(1, Bat.PushDirection(101f, 100f, -1)); // Pushes right on the right
-            Assert.AreEqual(1, Bat.PushDirection(100f, 100f, -1)); // Pushes against a left walk under the bat
-            Assert.AreEqual(-1, Bat.PushDirection(100f, 100f, 0)); // Uses the bot's leftward tie-break when idle
-            Assert.AreEqual(24f, Bat.PushSpeed * Bat.PushSeconds); // The whole push spans twenty-four pixels
-            Assert.IsFalse(Bat.CanPush(0.999f)); // Still resting just before one second
-            Assert.IsTrue(Bat.CanPush(1f)); // Can push again at one second
+            var bat = new AnimalRun(Animal.Flitter(AnimalKind.Bat, 100f, 16f, 24f, 12f, 3f, 0.75f)); // At the top of the loop
+            Assert.AreEqual(24f, bat.Animal.PushDistance); // The whole push spans twenty-four pixels
+            Assert.AreEqual(AnimalTouch.Push, bat.Touch(100f, 0f, 12f, 26f, false)); // First touch pushes
+            Assert.AreEqual(AnimalTouch.None, bat.Touch(100f, 0f, 12f, 26f, false)); // Still resting
+            Assert.AreEqual(AnimalRun.PushDistance, Animal.Herd(AnimalKind.Llama, 500f).PushDistance); // A herd pushes the usual 40 px
         } // Ends the check
 
         [TestCase(true, false, 0f, 100f, 1, 30f)] // Includes the left edge

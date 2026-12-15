@@ -1,0 +1,60 @@
+   cover MountainsNormal1: fairness PASS, targets not met
+      traps 17 (added 4); combinations 2 [Deer@5400+spikes, Deer@6370+pit]; final challenge yes; animal types 1
+      bounce pickups [granite@6472]; bounce shortcut ledges []; hidden []; flees in 16 runs 45; late player caught by an animal 0/16
+      target traps added 4 (want 2-3)
+   cover MountainsHard1: fairness PASS, targets not met
+      traps 20 (added 2); combinations 5 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   cover broken hidden: fairness FAIL, targets not met
+      traps 20 (added 2); combinations 5 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL hidden scoria@6332 has no gentle bird
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   broken "hidden pickup without a bird": caught
+   cover broken pig at pit: fairness FAIL, targets not met
+      traps 20 (added 2); combinations 6 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller, WildPig@3070+pit]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: WildPig 3070 walks into a pit
+      FAIL lint: WildPig 3070 walks into spikes
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   broken "charger right after a pit": caught
+   cover broken perch: fairness FAIL, targets not met
+      traps 20 (added 2); combinations 5 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL Kite 8180 perches where no pickup is hidden
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   broken "bird perches where nothing is hidden": caught
+   cover broken pig wall: fairness FAIL, targets not met
+      traps 20 (added 2); combinations 7 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller, WildPig@5280+spikes, WildPig@5460+spikes]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: WildPig 5280 walks into spikes
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   broken "charger guarding the only way past spikes": caught
+   cover broken kite over pit: fairness FAIL, targets not met
+      traps 20 (added 2); combinations 7 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller, Kite@3040+pit, Kite@3060+pit]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: first Kite is not alone on flat ground
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   broken "kite diving onto a pit landing": caught
+   cover broken goal: fairness FAIL, targets not met
+      traps 20 (added 2); combinations 5 [WildPig@470+roller, WildPig@4295+pit, Kite@5560+spikes, Kite@8180+pit, WildPig@9050+roller]; final challenge yes; animal types 2
+      bounce pickups []; bounce shortcut ledges []; hidden [scoria@6332]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: WildPig 9330 within 100 px of 9440
+      target no bounce pickup
+      target traps added 2 (want 4-6)
+      target no bounce shortcut
+   broken "animal near the goal": caught
+broken layouts caught: 6/6

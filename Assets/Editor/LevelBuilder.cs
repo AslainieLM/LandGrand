@@ -167,6 +167,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
             spot.index = i; // Its place in the list, so the rules know it
             spot.feet = new Vector2(pickup.Place.X, pickup.Place.Y); // Where it lies: middle of its bottom edge
             spot.art = M.Renderer("Art", Item(pickup.Kind.Picture), 12, spot.transform); // Its picture, in front of the ledges
+            if (pickup.Hidden) CoverHiddenPickup(spot); // Leaves hide it until a bird lands on it (D-087)
             spots.Add(spot); // Remember it
         }
 
@@ -207,7 +208,7 @@ public static partial class LevelBuilder // Makes the level scenes; the theme ar
         BuildHardObjects(level, geometry, explorer, controller); // Builds rolling traps and slippery surfaces from the layout
         BuildSoftSand(layout, geometry, controller); // Adds the soft sand part, its step sound and puffs (Hills Easy 3)
         BuildBatsAndCurrents(layout, geometry, controller); // Adds bat and current parts when the trail has those objects
-        BuildAnimals(layout, geometry, controller); // Adds the animals when the trail has some (D-082)
+        BuildAnimals(layout, geometry, controller, spots); // Adds the animals when the trail has some; birds find their hidden pickups (D-082, D-087)
         BuildResult(level, controller.result, root, font); // The Result Screen panel
         collector.pickups = spots.ToArray(); // The collectibles
         controller.chimes = Enumerable.Range(1, 3).Select(i => AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Audio/sfx_mineral_chime_{i}.wav")).ToArray(); // Chimes for items, stars and badges

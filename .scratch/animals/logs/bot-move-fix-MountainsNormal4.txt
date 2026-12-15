@@ -1,0 +1,6 @@
+MountainsNormal4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 75.6-79.4 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: obsidian@2192
+   ledges that need the vent: 2940; goal without vent: goal
+   cover MountainsNormal4: fairness PASS, targets met
+      traps 12 (added 3); combinations 2 [WildPig@4200+spikes, WildPig@5700+pit]; final challenge yes; animal types 1
+      bounce pickups [obsidian@2192]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16

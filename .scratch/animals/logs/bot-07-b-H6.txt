@@ -1,0 +1,10 @@
+   H6 Kilimanjaro proposal: pickup ledge 590,88 (from 2100); shortcut ledge 6060,88 width 160
+H6 Kilimanjaro proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 127.5-131.2 s; pickups 9/9 ; unreachable ledges []; lint [pit or spikes inside ice 6000; pit or spikes inside ice 8200; vent 3700 within 120 px of a pit or spikes]
+   needs an animal: tanzanite@622
+   ledges that need the vent: 1540 3740; goal without vent: goal
+   cover H6 Kilimanjaro proposal: fairness FAIL, targets met
+      traps 25 (added 5); combinations 5 [BlueMonkey@560+spikes, BlueMonkey@5900+roller, BlueMonkey@8000+spikes, Raven@8300+spikes, Raven@2750+spikes]; final challenge yes; animal types 2
+      bounce pickups [tanzanite@622]; bounce shortcut ledges [6060]; hidden [trachyte@8632]; flees in 16 runs 16; late player caught by an animal 0/16
+      FAIL lint: pit or spikes inside ice 6000
+      FAIL lint: pit or spikes inside ice 8200
+      FAIL lint: vent 3700 within 120 px of a pit or spikes

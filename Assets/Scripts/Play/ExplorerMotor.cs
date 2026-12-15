@@ -23,10 +23,10 @@ namespace LandGrand.Play // Level play scripts live here
         public Sprite[] flipFrames; // Curled-up somersault pictures for the double jump (decision D-046)
 
         [Header("Feel (pixels and seconds)")] // Inspector heading for the movement numbers
-        public float walkSpeed = 84f; // Walking speed, a little faster than the first 72
+        public float walkSpeed = 96f; // Walking speed: 72 at first, then 84, then 15% faster again (D-088)
         public float gravity = 900f; // How fast falling speeds up
         public float maxFallSpeed = 420f; // Fastest fall
-        public float jumpSpeed = 290f; // First jump: about 47 pixels high
+        public float jumpSpeed = 300f; // First jump: about 50 pixels high (was 290, about 47; D-088); with the double jump about 79, still below the 88 bounce ledges
         public float doubleJumpSpeed = 230f; // Double jump: a little lower, about 29 pixels
         public float coyoteSeconds = 0.08f; // A jump still works this long after walking off an edge
         public float jumpBufferSeconds = 0.1f; // A jump pressed this long before landing still happens
@@ -103,7 +103,6 @@ namespace LandGrand.Play // Level play scripts live here
             flipClock = -1f; // No somersault from the launch itself
         }
 
-        internal void PushFromBat(int direction) => Push(direction, Bat.PushSpeed, Bat.PushSeconds); // Starts a gentle sideways push
 
         internal void Push(int direction, float speed, float seconds) // Starts a sideways push from a bat or an animal
         { // Opens the push

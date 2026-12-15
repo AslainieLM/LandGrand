@@ -27,7 +27,7 @@ public static partial class LevelBuilder // Supplies the Plateaus Hard theme art
     static ThemeArt SimienHighlandsArt() // Uses geladas for the Ethiopian Highlands herd
     { // Opens the Simien art
         var art = PlateausHardTheme(LevelTheme.SimienHighlands, "simien", "Highland Village", "highland_village", SimienHighlandsProps); // Connects the highland terrain and goal
-        UsePlateausHardHerd(art, "gelada", "sfx_gelada.wav", PlateausHardAudioScript); // Uses the gelada pictures and chatter
+        art.ClearPropHerdLoops = true; // Leaves space around the gelada walks; the geladas are animals since D-087
         return art; // Gives the builder the finished theme
     } // Ends the Simien art
 
@@ -56,7 +56,7 @@ public static partial class LevelBuilder // Supplies the Plateaus Hard theme art
     { // Opens the Tibetan art
         var art = PlateausHardTheme(LevelTheme.RoofOfWorld, "tibet", "Summit Camp", "summit_camp", RoofOfWorldProps, "sandstone_slab"); // Connects the summit terrain, goal and slabs
         UsePlateausHardSnow(art); // Draws blue ice and snow streaks
-        UsePlateausHardHerd(art, "yak", "sfx_herd_hooves.wav", PlainsHardAudioScript); // Shares the hoof sound with Plains Hard
+        art.ClearPropHerdLoops = true; // Leaves space around the yak walks; the yaks are animals since D-087
         return art; // Gives the builder the finished theme
     } // Ends the Tibetan art
 
@@ -71,14 +71,6 @@ public static partial class LevelBuilder // Supplies the Plateaus Hard theme art
         art.IceTop = "blue_ice_top"; art.IceTopScript = K.PlateausHardArtScript; // Uses the blue ice top tile
         UsePlateausHardGust(art, "Props/gust_snow"); // Uses the snow streak frames
     } // Ends the snow art
-
-    static void UsePlateausHardHerd(ThemeArt art, string frames, string sound, string soundScript) // Sets the right-facing herd look and its sound
-    { // Opens the herd art
-        art.ClearPropHerdLoops = true; // Leaves space around the herd route and its touch margin
-        art.BatFrames = frames; art.BatFrameCount = 3; art.BatArtScript = K.PlateausHardArtScript; // Uses three walking poses
-        art.BatSound = sound; art.BatSoundScript = soundScript; // Names the contact sound and its source
-        art.BatArtLift = 2f; art.BatArtFacesLeft = false; // Lines up the feet without moving the touch box
-    } // Ends the herd art
 
     static void DeccanTrapsProps(LevelData level, List<Hazard> pits, Transform parent, ExplorerMotor explorer) // Adds dry teak and langurs
     { // Opens the Deccan props

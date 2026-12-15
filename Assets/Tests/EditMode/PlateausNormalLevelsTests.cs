@@ -92,8 +92,8 @@ namespace LandGrand.Rules.Tests // Tests for the plain rules
         { // Opens the salt flat check
             var layout = Normal(5).Layout; // Reads Salar de Uyuni
             CollectionAssert.AreEqual(new[] { (600f, 300f), (3900f, 400f), (5900f, 400f) }, layout.IceZones.Select(i => (i.X, i.Width))); // Keeps the salt strips in place
-            CollectionAssert.AreEqual(new[] { (1900f, 4.6f, 0f), (3000f, 4.8f, 1f), (5000f, 4.4f, 2f) }, layout.Bats.Select(b => (b.Center.X, b.Period, b.Phase))); // Keeps each herd's route and timing
-            Assert.IsTrue(layout.Bats.All(b => b.Center.Y == 6f && b.RadiusX == 48f && b.RadiusY == 0f)); // Keeps all three herds on the ground
+            CollectionAssert.AreEqual(new[] { (1852f, 1948f), (2952f, 3048f), (4952f, 5048f) }, layout.Animals.Select(a => (a.X0, a.X1))); // Keeps each herd's place, 48 px each side (D-087)
+            Assert.IsTrue(layout.Animals.All(a => a.Kind == AnimalKind.Llama && a.Move == AnimalMove.Walker && !a.Dangerous)); // Three gentle llama walkers
         } // Ends the salt flat check
 
         [Test] // Checks which trails use the new art roles
@@ -102,7 +102,7 @@ namespace LandGrand.Rules.Tests // Tests for the plain rules
             var layouts = Enumerable.Range(1, 5).Select(n => Normal(n).Layout).ToArray(); // Reads the layouts in trail order
             CollectionAssert.AreEqual(new[] { 4, 0, 0, 0, 0 }, layouts.Select(l => l.MovingPlatforms.Count)); // Only Table Mountain has cars
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 3 }, layouts.Select(l => l.IceZones.Count)); // Only Uyuni has salt crust
-            CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 3 }, layouts.Select(l => l.Bats.Count)); // Only Uyuni has herds
+            CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 3 }, layouts.Select(l => l.Animals.Count)); // Only Uyuni has herds
         } // Ends the trail check
 
         [Test] // Checks the route from Easy

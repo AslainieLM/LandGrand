@@ -1,0 +1,5 @@
+MountainsNormal2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 73.4-73.4 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: quartz@3412
+   cover MountainsNormal2: fairness PASS, targets met
+      traps 11 (added 3); combinations 2 [WildPig@3240+pit, WildPig@5600+spikes]; final challenge yes; animal types 1
+      bounce pickups [quartz@3412]; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16

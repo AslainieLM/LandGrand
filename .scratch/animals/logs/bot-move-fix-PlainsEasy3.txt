@@ -1,0 +1,12 @@
+PlainsEasy3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 54.5-54.5 s; pickups 5/5 ; unreachable ledges []; lint [5 pickups, needs 9; Hard needs 3 checkpoints]
+   cover PlainsEasy3: fairness FAIL, targets not met
+      traps 7 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: 5 pickups, needs 9
+      FAIL lint: Hard needs 3 checkpoints
+      target no bounce pickup
+      target traps added 0 (want 4-6)
+      target 0 combinations (want 3)
+      target no final challenge
+      target no bounce shortcut
+      target 0 animal type (want 2)

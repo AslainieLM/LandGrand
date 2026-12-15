@@ -1,5 +1,5 @@
 // The two trial layouts (D-082). "Before" is the level as it is in the game; "After" is the proposal.
-using LandGrand.Rules;
+using Animal = LandGrand.Rules.Animal; using AnimalRun = LandGrand.Rules.AnimalRun; using AnimalTouch = LandGrand.Rules.AnimalTouch; using AnimalKind = LandGrand.Rules.AnimalKind; using AnimalMove = LandGrand.Rules.AnimalMove; using AnimalPose = LandGrand.Rules.AnimalPose; // only the animal types, so the bot's own records keep their names
 static class TrialLevels {
     static Boulder S(float x) => new(x, false);
     static Boulder B(float x) => new(x, true);

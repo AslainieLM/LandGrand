@@ -1,0 +1,13 @@
+MountainsNormal1: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 83.8-84.5 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: LandGrand.Rules.ItemKind@6472
+HillsNormal2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 85.2-86.4 s; pickups 7/7 ; unreachable ledges []; lint []
+HillsNormal4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 86.1-86.8 s; pickups 7/7 ; unreachable ledges []; lint []
+HillsHard3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 115.5-117.2 s; pickups 9/9 ; unreachable ledges []; lint []
+HillsHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 131.0-134.7 s; pickups 9/9 ; unreachable ledges []; lint [herd 1300 inside a gust zone]
+PlainsHard2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 115.5-117.9 s; pickups 9/9 ; unreachable ledges []; lint []
+PlainsHard3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 114.1-115.7 s; pickups 9/9 ; unreachable ledges []; lint []
+PlainsHard5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 115.5-117.2 s; pickups 9/9 ; unreachable ledges []; lint []
+PlainsHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 118.0-119.2 s; pickups 9/9 ; unreachable ledges []; lint []
+PlateausNormal5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 85.3-86.9 s; pickups 7/7 ; unreachable ledges []; lint []
+PlateausHard2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 114.4-116.8 s; pickups 9/9 ; unreachable ledges []; lint []
+PlateausHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 119.6-124.0 s; pickups 9/9 ; unreachable ledges []; lint []

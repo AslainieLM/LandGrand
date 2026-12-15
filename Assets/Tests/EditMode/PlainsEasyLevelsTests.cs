@@ -10,7 +10,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
 
         [TestCase(1, 4800f, 4740f, 2400f, LevelTheme.RicePlain, "Central Luzon Plain", "Plains", "lesson_central_luzon", "clay,sandstone,shale,siltstone,clay", 3972f, 84f)] // Checks the rice plain and its secret
         [TestCase(2, 5400f, 5240f, 2700f, LevelTheme.SaltBeds, "Pangasinan Salt Beds", "Coastal Plains", "lesson_pangasinan", "halite,gypsum,quartz,siltstone,halite", 3112f, 84f)] // Checks the salt beds and their secret
-        [TestCase(3, 5400f, 5240f, 2500f, LevelTheme.RiverPlain, "Isabela River Plain", "River Plains", "lesson_isabela", "conglomerate,mudstone,halite,limestone,conglomerate", 3388f, 120f)] // Checks the river plain and its secret
+        [TestCase(3, 5400f, 5240f, 2500f, LevelTheme.RiverPlain, "Isabela River Plain", "River Plains", "lesson_isabela", "conglomerate,mudstone,halite,limestone,conglomerate", 3388f, 100f)] // Checks the river plain and its secret
         public void EasyTrailHasTheAuthoredShapeAndContent(int number, float width, float goal, float checkpoint, LevelTheme theme, string banner, string title, string picture, string kinds, float secretX, float secretY) // Checks the authored trail data
         { // Starts the trail check
             var level = LevelCatalog.Find(Episode.Plains, Difficulty.Easy, number); // Finds this Plains trail

@@ -1,0 +1,34 @@
+MountainsNormal2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 83.8-83.8 s; pickups 7/7 ; unreachable ledges []; lint []
+   cover MountainsNormal2: fairness PASS, targets not met
+      traps 8 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 2-3)
+      target no combination
+      target no animal
+MountainsNormal3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 99.9-103.6 s; pickups 7/7 ; unreachable ledges []; lint []
+   cover MountainsNormal3: fairness PASS, targets not met
+      traps 8 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 2-3)
+      target no combination
+      target no animal
+MountainsNormal4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 85.4-89.1 s; pickups 7/7 ; unreachable ledges []; lint []
+   ledges that need the vent: 2940; goal without vent: goal
+   cover MountainsNormal4: fairness PASS, targets not met
+      traps 9 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      target no bounce pickup
+      target traps added 0 (want 2-3)
+      target no combination
+      target no animal
+MountainsNormal5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 93.4-97.1 s; pickups 7/7 ; unreachable ledges []; lint [wind on checkpoint 2400]
+   cover MountainsNormal5: fairness FAIL, targets not met
+      traps 14 (added 0); combinations 0 []; final challenge no; animal types 0
+      bounce pickups []; bounce shortcut ledges []; hidden []; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: wind on checkpoint 2400
+      target no bounce pickup
+      target traps added 0 (want 2-3)
+      target no combination
+      target no animal

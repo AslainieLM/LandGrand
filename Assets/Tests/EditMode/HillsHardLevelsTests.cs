@@ -79,7 +79,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
                 float x = flag.X; // Measures from the flag
                 Assert.IsFalse(level.Hazards.Any(h => Overlaps(x - 100f, x + 100f, h.Place.X, h.Width))); // Keeps pits and spikes away
                 Assert.IsFalse(layout.CrumbleLedges.Any(c => Overlaps(x - 100f, x + 100f, c.X, CrumbleLedge.Width))); // Keeps crumbling ledges away
-                Assert.IsFalse(layout.Bats.Any(b => Overlaps(x - 100f, x + 100f, b.Center.X - b.RadiusX - Bat.Width / 2f, b.RadiusX * 2f + Bat.Width))); // Covers each full bat loop
+                Assert.IsFalse(layout.Animals.Any(a => Overlaps(x - 100f, x + 100f, a.X0 - AnimalRun.GroundWidth / 2f, a.X1 - a.X0 + AnimalRun.GroundWidth))); // Covers each full bat loop; bats are animals since D-087
                 Assert.IsFalse(layout.MudZones.Any(m => Overlaps(x - 40f, x + 40f, m.X, m.Width))); // Keeps mud away
                 Assert.IsFalse(layout.WindZones.Any(w => Overlaps(x - 40f, x + 40f, w.X, w.Width))); // Keeps gusts away
                 Assert.IsFalse(layout.Currents.Any(c => Overlaps(x - 40f, x + 40f, c.X, c.Width))); // Keeps currents away
@@ -103,7 +103,7 @@ namespace LandGrand.Rules.Tests // Holds the plain rule tests
         { // Opens the check
             CollectionAssert.AreEqual(new[] { 7, 0, 7, 0, 4, 0, 4 }, All.Select(l => l.Layout.MudZones.Count)); // Counts the mud zones
             CollectionAssert.AreEqual(new[] { 0, 9, 0, 5, 5, 7, 4 }, All.Select(l => l.Layout.Logs.Count)); // Counts the logs
-            CollectionAssert.AreEqual(new[] { 0, 0, 6, 0, 0, 0, 2 }, All.Select(l => l.Layout.Bats.Count)); // Counts the bats
+            CollectionAssert.AreEqual(new[] { 0, 0, 6, 0, 0, 0, 2 }, All.Select(l => l.Layout.Animals.Count(a => a.Kind == AnimalKind.Bat))); // Counts the bats
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 4, 0, 0, 3 }, All.Select(l => l.Layout.WindZones.Count)); // Counts the wind zones
             CollectionAssert.AreEqual(new[] { 0, 0, 11, 0, 0, 0, 8 }, All.Select(l => l.Layout.CrumbleLedges.Count)); // Counts the crumble ledges
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 5, 0, 2 }, All.Select(l => l.Layout.Currents.Count)); // Counts the currents

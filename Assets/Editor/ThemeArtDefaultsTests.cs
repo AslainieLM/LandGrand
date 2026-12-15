@@ -8,11 +8,11 @@ using LandGrand.Play; // Gives the moving platform view
 public class ThemeArtDefaultsTests // Checks the optional roller, bat and ice art in the theme table (D-071)
 { // Opens the tests
     [Test] // Old themes must keep today's art
-    public void OldThemesKeepTheDefaultRollerBatAndIceArt() // Hills logs, Hills bats and Mountains ice stay the same
+    public void OldThemesKeepTheDefaultRollerBatAndIceArt() // Hills logs and Mountains ice stay the same; bats are animals since D-087
     { // Opens the check
         CollectionAssert.IsEmpty(LevelBuilder.OldThemesWithNewArt()); // No older theme sets a new field
-        CollectionAssert.AreEqual(new[] { "log", "log_warn", "sfx_log_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "ice_top" }, LevelBuilder.ObjectArtNames(LevelTheme.RainySlope)); // A log trail keeps the log art
-        CollectionAssert.AreEqual(new[] { "log", "log_warn", "sfx_log_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "ice_top" }, LevelBuilder.ObjectArtNames(LevelTheme.GlacierHorn)); // An ice trail keeps the ice art
+        CollectionAssert.AreEqual(new[] { "log", "log_warn", "sfx_log_roll.wav", "ice_top" }, LevelBuilder.ObjectArtNames(LevelTheme.RainySlope)); // A log trail keeps the log art
+        CollectionAssert.AreEqual(new[] { "log", "log_warn", "sfx_log_roll.wav", "ice_top" }, LevelBuilder.ObjectArtNames(LevelTheme.GlacierHorn)); // An ice trail keeps the ice art
     } // Ends the check
 
     [TestCase(1, "Hill Fort Gate")] // The Deccan goal
@@ -79,14 +79,14 @@ public class ThemeArtDefaultsTests // Checks the optional roller, bat and ice ar
         finally { Object.DestroyImmediate(go); } // Removes the test object from the scene
     } // Ends the placement check
 
-    [TestCase(LevelTheme.Prairie, "hay", "hay_warn", "sfx_hay_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "ice_top")] // Hay bales only
-    [TestCase(LevelTheme.Savanna, "log", "log_warn", "sfx_log_roll.wav", "wildebeest", "3", "sfx_herd_hooves.wav", "2", "True", "ice_top")] // Wildebeest only
-    [TestCase(LevelTheme.Pampas, "hay", "hay_warn", "sfx_hay_roll.wav", "cattle", "3", "sfx_herd_hooves.wav", "2", "True", "ice_top")] // Hay and cattle
-    [TestCase(LevelTheme.FrozenPlain, "log", "log_warn", "sfx_log_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "frost_top")] // Frozen ground only
-    [TestCase(LevelTheme.LimestonePlain, "log", "log_warn", "sfx_log_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "ice_top")] // Bats stay bats
-    [TestCase(LevelTheme.GangesPlain, "log", "log_warn", "sfx_log_roll.wav", "bat", "3", "sfx_bat_flap.wav", "0", "False", "ice_top")] // Default art
-    [TestCase(LevelTheme.Steppe, "hay", "hay_warn", "sfx_hay_roll.wav", "horse", "3", "sfx_herd_hooves.wav", "2", "True", "frost_top")] // Hay, horses and frost
-    [TestCase(LevelTheme.SaltFlat, "log", "log_warn", "sfx_log_roll.wav", "llama", "3", "sfx_llama.wav", "2", "False", "salt_crust_top")] // Keeps the llama art and salt crust on this theme
+    [TestCase(LevelTheme.Prairie, "hay", "hay_warn", "sfx_hay_roll.wav", "ice_top")] // Hay bales only
+    [TestCase(LevelTheme.Savanna, "log", "log_warn", "sfx_log_roll.wav", "ice_top")] // Wildebeest only
+    [TestCase(LevelTheme.Pampas, "hay", "hay_warn", "sfx_hay_roll.wav", "ice_top")] // Hay and cattle
+    [TestCase(LevelTheme.FrozenPlain, "log", "log_warn", "sfx_log_roll.wav", "frost_top")] // Frozen ground only
+    [TestCase(LevelTheme.LimestonePlain, "log", "log_warn", "sfx_log_roll.wav", "ice_top")] // Its bats are animals since D-087
+    [TestCase(LevelTheme.GangesPlain, "log", "log_warn", "sfx_log_roll.wav", "ice_top")] // Default art
+    [TestCase(LevelTheme.Steppe, "hay", "hay_warn", "sfx_hay_roll.wav", "frost_top")] // Hay, horses and frost
+    [TestCase(LevelTheme.SaltFlat, "log", "log_warn", "sfx_log_roll.wav", "salt_crust_top")] // Keeps the llama art and salt crust on this theme
     public void ThemesNameTheirObjectArt(LevelTheme theme, params string[] expected) // Follows the spec section 8 table
     { // Opens the check
         CollectionAssert.AreEqual(expected, LevelBuilder.ObjectArtNames(theme)); // Names the right frames, sounds, lift and facing

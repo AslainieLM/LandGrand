@@ -81,7 +81,7 @@ namespace LandGrand.StartScreen
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] // Runs each time Play mode starts
-        static void Reset() // Forgets the last game when Play mode starts again
+        static void ForgetLastGame() // Forgets the last game when Play mode starts again; not named Reset, which Unity calls on a new component and refuses when static
         {
             musicLoop = ambienceLoop = null; // The old players are gone
             Stopped.Clear(); // Every sound starts at the beginning

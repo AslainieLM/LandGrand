@@ -1,0 +1,9 @@
+   H7 Mauna Kea proposal: pickup ledge 510,88 (from 1932); shortcut ledge 5310,88 width 160
+H7 Mauna Kea proposal: 16/16 start times reach the goal (extra waits needed: 1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2), 120.3-128.1 s; pickups 9/9 ; unreachable ledges []; lint [pit or spikes inside ice 7500; gust 7400 over ice has a pit or spikes within 80 px]
+   needs an animal: gabbro@542
+   ledges that need the vent: 2240; goal without vent: goal
+   cover H7 Mauna Kea proposal: fairness FAIL, targets met
+      traps 29 (added 5); combinations 5 [Nene@480+spikes, Nene@5150+spikes, Nene@7400+spikes, Hawk@6800+spikes, Hawk@4400+ice]; final challenge yes; animal types 2
+      bounce pickups [gabbro@542]; bounce shortcut ledges [5310]; hidden [gabbro@6732]; flees in 16 runs 37; late player caught by an animal 0/16
+      FAIL lint: pit or spikes inside ice 7500
+      FAIL lint: gust 7400 over ice has a pit or spikes within 80 px

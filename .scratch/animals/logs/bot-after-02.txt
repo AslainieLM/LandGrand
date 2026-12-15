@@ -1,0 +1,22 @@
+HillsNormal2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 83.2-86.0 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: 
+HillsNormal4: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 85.4-86.4 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: 
+HillsHard3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 112.4-115.2 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+HillsHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 126.1-135.0 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+PlainsHard2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 112.6-112.7 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+PlainsHard3: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 112.5-113.4 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+PlainsHard5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 112.4-115.2 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+PlainsHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 117.1-117.1 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+PlateausNormal5: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 83.8-83.8 s; pickups 7/7 ; unreachable ledges []; lint []
+   needs an animal: 
+PlateausHard2: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 112.6-112.6 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 
+PlateausHard7: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 118.3-122.0 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: 

@@ -1,0 +1,5 @@
+MountainsHard3: 16/16 start times reach the goal (extra waits needed: 1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0), 132.3-151.4 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: tuff@662
+   cover MountainsHard3: fairness PASS, targets met
+      traps 26 (added 5); combinations 4 [Deer@600+spikes, Deer@3400+pit, Deer@7700+spikes, PhilippineEagle@8600+spikes]; final challenge yes; animal types 2
+      bounce pickups [tuff@662]; bounce shortcut ledges [7860]; hidden []; flees in 16 runs 48; late player caught by an animal 0/16

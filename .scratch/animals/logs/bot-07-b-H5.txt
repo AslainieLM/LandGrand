@@ -1,0 +1,11 @@
+   H5 Matterhorn proposal: pickup ledge 630,88 (from 2032); shortcut ledge 5360,88 width 160
+H5 Matterhorn proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 117.2-120.7 s; pickups 9/9 ; unreachable ledges [5480]; lint [pit or spikes inside ice 600; pit or spikes inside ice 3000; pit or spikes inside ice 6500; pit or spikes inside ice 8000; gust 6500 over ice has a pit or spikes within 80 px]
+   needs an animal: schist@662 schist@5504
+   cover H5 Matterhorn proposal: fairness FAIL, targets met
+      traps 32 (added 5); combinations 5 [Ibex@600+spikes, Ibex@5200+ice, Ibex@7900+spikes, Chough@5850+pit, Chough@3300+spikes]; final challenge yes; animal types 2
+      bounce pickups [schist@662 schist@5504]; bounce shortcut ledges [5360]; hidden [schist@5504]; flees in 16 runs 30; late player caught by an animal 0/16
+      FAIL lint: pit or spikes inside ice 600
+      FAIL lint: pit or spikes inside ice 3000
+      FAIL lint: pit or spikes inside ice 6500
+      FAIL lint: pit or spikes inside ice 8000
+      FAIL lint: gust 6500 over ice has a pit or spikes within 80 px

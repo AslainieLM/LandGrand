@@ -1,0 +1,5 @@
+MountainsHard2: 16/16 start times reach the goal (extra waits needed: 1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0), 105.6-109.4 s; pickups 9/9 ; unreachable ledges []; lint []
+   needs an animal: diorite@692
+   cover MountainsHard2: fairness PASS, targets met
+      traps 31 (added 5); combinations 5 [Monitor@500+gust, Monitor@5700+pit, Monitor@8600+pit, LuzonHornbill@7400+spikes, LuzonHornbill@3300+gust]; final challenge yes; animal types 2
+      bounce pickups [diorite@692]; bounce shortcut ledges [5860]; hidden [gold@7804]; flees in 16 runs 0; late player caught by an animal 0/16

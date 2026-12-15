@@ -39,5 +39,25 @@ namespace LandGrand.Rules.Tests // Tests plain rules
             CollectionAssert.AreEqual(new[] { "sandstone", "clay", "conglomerate", "shale", "basalt", "magnetite", "sulfur", "pyrite", "limestone", "gneiss" }, ItemCatalog.All.Skip(10).Take(10).Select(k => k.Id)); // Exact introduction order
             Assert.IsTrue(ItemCatalog.All.Where(k => k.BelongsTo(Episode.Mountains)).All(k => k.IsDraft)); // Every Mountains kind is a draft
         } // Ends the check
+        [TestCase(2, AnimalKind.WildPig, 3412f)] // Pinatubo: wild pigs, quartz on the bounce ledge
+        [TestCase(3, AnimalKind.Macaque, 662f)] // Matutum: macaques, basalt on the bounce ledge
+        [TestCase(4, AnimalKind.WildPig, 2192f)] // Apo: warty pigs, obsidian on the bounce ledge
+        [TestCase(5, AnimalKind.Yak, 362f)] // Everest: yaks, limestone on the bounce ledge
+        public void RolloutGivesOneAnimalTypeAndABounceLedgePickup(int number, AnimalKind kind, float bounceX) // Ticket 06 (D-087)
+        { // Opens the check
+            var level = LevelCatalog.Find(Episode.Mountains, Difficulty.Normal, number); // The trail
+            Assert.AreEqual(3, level.Layout.Animals.Count); // Three animals
+            Assert.IsTrue(level.Layout.Animals.All(a => a.Kind == kind)); // One animal type
+            var pickup = level.Pickups.Single(p => p.Place.X == bounceX); // The moved pickup
+            Assert.AreEqual(88f, pickup.Place.Y); // High above any jump from the ground
+            Assert.IsTrue(level.Layout.Ledges.Any(l => l.Top == 88f && bounceX >= l.X && bounceX <= l.X + l.Width)); // It lies on the bounce ledge
+        } // Ends the check
+
+        [Test] // Runs this check
+        public void EverestGustEndsFortyPixelsBeforeTheFirstFlag() // Fairness fix (D-087): a gust no longer reaches the flag
+        { // Opens the check
+            var everest = LevelCatalog.Find(Episode.Mountains, Difficulty.Normal, 5); // Mount Everest
+            foreach (var flag in everest.Checkpoints) Assert.IsTrue(everest.Layout.WindZones.All(w => w.X >= flag.X + 40f || w.X + w.Width <= flag.X - 40f)); // Every gust stays 40 px from every flag
+        } // Ends the check
     } // Ends the group
 } // Ends the tests

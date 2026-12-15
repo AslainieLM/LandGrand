@@ -1,0 +1,42 @@
+   H2 Sierra Madre proposal: no shortcut ledge near Monitor 5700
+H2 Sierra Madre proposal: 16/16 start times reach the goal (extra waits needed: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), 123.4-127.1 s; pickups 9/9 ; unreachable ledges []; lint [first LuzonHornbill is not alone on flat ground]
+   needs an animal: diorite@652
+   cover H2 Sierra Madre proposal: fairness FAIL, targets not met
+      traps 31 (added 5); combinations 5 [Monitor@500+gust, Monitor@5700+pit, Monitor@8600+pit, LuzonHornbill@7400+spikes, LuzonHornbill@3300+spikes]; final challenge yes; animal types 2
+      bounce pickups [diorite@652]; bounce shortcut ledges []; hidden [gold@7804]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL lint: first LuzonHornbill is not alone on flat ground
+      target no bounce shortcut
+   H3 Kitanglad proposal: no shortcut ledge near Deer 3400
+H3 Kitanglad proposal: 16/16 start times reach the goal (extra waits needed: 1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0), 132.3-143.4 s; pickups 9/9 ; unreachable ledges []; lint [first PhilippineEagle is not alone on flat ground]
+   needs an animal: tuff@662
+   cover H3 Kitanglad proposal: fairness FAIL, targets not met
+      traps 26 (added 5); combinations 5 [Deer@600+spikes, Deer@3400+pit, Deer@7700+spikes, PhilippineEagle@5900+spikes, PhilippineEagle@8600+spikes]; final challenge yes; animal types 2
+      bounce pickups [tuff@662]; bounce shortcut ledges []; hidden []; flees in 16 runs 48; late player caught by an animal 0/16
+      FAIL lint: first PhilippineEagle is not alone on flat ground
+      target no bounce shortcut
+   H4 Hamiguitan proposal: no shortcut ledge near Macaque 5100
+H4 Hamiguitan proposal: 0/16 start times reach the goal (extra waits needed: 1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1), -; pickups 9/9 ; unreachable ledges []; lint [first MindanaoHornbill is not alone on flat ground]
+   fail t0=0: spikes at x=8714
+   fail t0=0.25: spikes at x=8714
+   fail t0=0.5: spikes at x=8714
+   fail t0=0.75: spikes at x=8714
+   fail t0=1: spikes at x=8714
+   fail t0=1.25: spikes at x=8714
+   fail t0=1.5: spikes at x=8714
+   fail t0=1.75: spikes at x=8714
+   fail t0=2: spikes at x=8714
+   fail t0=2.25: spikes at x=8714
+   fail t0=2.5: spikes at x=8714
+   fail t0=2.75: spikes at x=8714
+   fail t0=3: spikes at x=8714
+   fail t0=3.25: spikes at x=8714
+   fail t0=3.5: spikes at x=8714
+   fail t0=3.75: spikes at x=8714
+   needs an animal: serpentinite@2642
+   cover H4 Hamiguitan proposal: fairness FAIL, targets not met
+      traps 29 (added 5); combinations 5 [Macaque@2550+roller, Macaque@5100+spikes, Macaque@8900+crumble, MindanaoHornbill@4400+pit, MindanaoHornbill@6900+spikes]; final challenge yes; animal types 2
+      bounce pickups [serpentinite@2642]; bounce shortcut ledges []; hidden [serpentinite@4932]; flees in 16 runs 0; late player caught by an animal 0/16
+      FAIL goal from 0/16 start times (spikes at x=8714)
+      FAIL goal without calming fails: spikes at x=8714
+      FAIL lint: first MindanaoHornbill is not alone on flat ground
+      target no bounce shortcut

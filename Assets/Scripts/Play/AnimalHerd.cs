@@ -24,6 +24,7 @@ namespace LandGrand.Play // Level play scripts live here
 
         public SpriteRenderer[] views; // One picture per animal, in layout order
         public SpriteRenderer[] shadows; // One dive shadow per animal; ground animals have none
+        public PickupSpot[] perchSpots; // The hidden pickup each bird lands on; empty for the other animals (D-087)
         public PosePictures[] pictures; // Every pose of every animal in this level
         public Voice[] voices; // One call per animal kind in this level
         public AudioClip bounceSound; // Played when the explorer lands on an animal
@@ -38,10 +39,11 @@ namespace LandGrand.Play // Level play scripts live here
         float lastFeetY; // Feet height at the last frame, to see a fall
         bool trapped; // A dangerous animal touched the explorer
         bool wasRespawning; // The explorer was being sent back last frame
+        bool wasGrounded = true; // The explorer stood on the ground last frame, to hear a landing (D-087)
         bool flashing; // True while this part owns the explorer's colour
         Color bodyColor; // The explorer's colour before the blink
 
-        internal bool IsBuilt => views != null && shadows != null && views.Length == shadows.Length && views.All(v => v != null) && pictures != null && pictures.All(p => p.frames != null && p.frames.Length > 0 && p.frames.All(f => f != null)) && voices != null && voices.All(v => v.call != null) && bounceSound != null; // False for an old or broken scene
+        internal bool IsBuilt => views != null && shadows != null && views.Length == shadows.Length && perchSpots != null && perchSpots.Length == views.Length && views.All(v => v != null) && pictures != null && pictures.All(p => p.frames != null && p.frames.Length > 0 && p.frames.All(f => f != null)) && voices != null && voices.All(v => v.call != null) && bounceSound != null; // False for an old or broken scene
 
         void Start() // Starts the animals once the attempt is ready
         { // Opens the setup
@@ -85,8 +87,11 @@ namespace LandGrand.Play // Level play scripts live here
                 if (warns && Mathf.Abs(runs[i].X - feet.x) < HearingPixels) Call(runs[i]); // Calls only when near
                 if (!respawning && !explorer.Frozen) Meet(runs[i], explorer, feet, falling); // Checks contact while playing
                 Draw(i); // Shows it
+                if (perchSpots[i] != null) perchSpots[i].Revealed = runs[i].Perched; // The bird on a hidden pickup shows it (D-087)
             } // Ends one animal
             lastFeetY = explorer.Position.y; // Remembers for the next frame
+            if (explorer.Grounded && !wasGrounded && !respawning) foreach (var run in runs) run.Startle(explorer.Position.x); // A landing scares shy animals near it (D-087)
+            wasGrounded = explorer.Grounded; // Remembers for the next frame
             Blink(explorer); // Shows or ends the push blink
         } // Ends the frame
 
@@ -99,7 +104,7 @@ namespace LandGrand.Play // Level play scripts live here
                     level.PlaySfx(bounceSound, CallVolume); // Plays the bounce
                     break; // Done
                 case AnimalTouch.Push: // Bumped into a gentle animal
-                    explorer.Push(feet.x < run.X ? -1 : 1, AnimalRun.PushDistance / AnimalRun.PushSeconds, AnimalRun.PushSeconds); // Knocks the explorer away from it
+                    explorer.Push(feet.x < run.X ? -1 : 1, run.Animal.PushDistance / AnimalRun.PushSeconds, AnimalRun.PushSeconds); // Knocks the explorer away from it; a bat pushes less (D-087)
                     if (!flashing) bodyColor = explorer.body.color; // Saves the colour to restore
                     flashing = true; // Starts the blink
                     Call(run); // Plays its call
@@ -122,7 +127,7 @@ namespace LandGrand.Play // Level play scripts live here
             var set = PicturesFor(run.Animal.Kind, run.Pose); // Its frames
             var view = views[i]; // Its picture
             if (set != null) view.sprite = set.frames[(int)(LevelClock.Now / set.frameSeconds) % set.frames.Length]; // Picks the frame
-            float lift = run.Animal.Move == AnimalMove.Swooper ? 0f : view.sprite.rect.height / 2f; // Ground animals stand on their feet
+            float lift = run.Flies ? 0f : view.sprite.rect.height / 2f; // Ground animals stand on their feet; flying ones are drawn by their middle
             view.transform.position = LevelGeometry.ToWorld(Mathf.Round(run.X), Mathf.Round(run.Y) + lift); // Draws it on whole pixels
             view.flipX = run.Facing > 0; // The pictures face left
             if (shadows[i] != null) shadows[i].enabled = run.ShadowShown; // Warns of the dive
